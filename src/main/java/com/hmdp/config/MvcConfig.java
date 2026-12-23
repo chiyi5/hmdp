@@ -55,7 +55,6 @@ public class MvcConfig implements WebMvcConfigurer {
                         "/",
                         "/shop/**",
                         "/voucher/**",
-                        "/upload/**",
                         "/shop-type/**",
                         "/user/code",
                         "/user/login",

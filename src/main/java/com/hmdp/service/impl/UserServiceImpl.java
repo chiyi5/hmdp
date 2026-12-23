@@ -86,6 +86,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
             //不一致，报错
             return Result.fail("验证码错误");
         }
+        // 验证码一次性使用，验证通过后立即销毁防重放
+        stringRedisTemplate.delete(LOGIN_CODE_KEY + phone);
 
         //一致，根据手机号查询用户
         User user = query().eq("phone",phone).one();
@@ -130,6 +132,9 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements IU
         if (!deviceSessionService.isDeviceActive(String.valueOf(claims.getUserId()), claims.getDeviceId())) {
             return Result.fail("设备已下线");
         }
+
+        // Refresh Token Rotation：旧刷新令牌单次消费后立即拉黑，防止泄露重放
+        deviceSessionService.blacklist(claims.getJti(), JwtUtil.REFRESH_TTL_SECONDS);
 
         // 续签：签发新的 access + refresh
         String newAccess = jwtUtil.createAccessToken(

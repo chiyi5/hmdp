@@ -99,7 +99,24 @@ foreach ($command in "java", "mvn", "mysql") {
     if (-not (Get-Command $command -ErrorAction SilentlyContinue)) { Fail "找不到 $command 命令" }
 }
 if (-not (Test-Path $Python)) { Fail "找不到 agent\.venv，请先创建 Python 虚拟环境" }
-if (-not (Test-Path (Join-Path $Root "agent\.env"))) { Fail "找不到 agent\.env，里面要有两个 API key" }
+$agentEnv = Join-Path $Root "agent\.env"
+foreach ($envPath in @($TokenFile, $agentEnv)) {
+    if (-not (Test-Path $envPath)) { continue }
+    foreach ($line in Get-Content $envPath -Encoding UTF8) {
+        $trimmed = $line.Trim().TrimStart([char]0xFEFF)
+        if (-not $trimmed -or $trimmed.StartsWith("#")) { continue }
+        $idx = $trimmed.IndexOf("=")
+        if ($idx -lt 1) { continue }
+        $k = $trimmed.Substring(0, $idx).Trim()
+        $v = $trimmed.Substring($idx + 1).Trim()
+        if ($v -and -not [Environment]::GetEnvironmentVariable($k, "Process")) {
+            [Environment]::SetEnvironmentVariable($k, $v, "Process")
+        }
+    }
+}
+if (-not $env:DEEPSEEK_API_KEY -and ($env:LLM_MODE -ne "mock")) {
+    Fail "缺少 DEEPSEEK_API_KEY：请配置到 $TokenFile（或设置 LLM_MODE=mock 离线启动）"
+}
 $services = [ordered]@{ "Redis" = 6380; "RocketMQ NameServer" = 9876; "RocketMQ Broker" = 10911; "Qdrant" = 6333 }
 foreach ($name in $services.Keys) {
     if (-not (Test-Port $VmIp $services[$name])) {
@@ -168,7 +185,7 @@ $java = Start-Process java -PassThru -WindowStyle Hidden -WorkingDirectory $Root
         "-jar", "target\$($jar.Name)")
 if (-not (Wait-Healthy "http://127.0.0.1:8081/actuator/health" 120 $java)) {
     Show-Log $javaOut, $javaErr
-    Fail "Java 没有启动成功，把上面的日志发给 Claude"
+    Fail "Java 启动失败，请查看上方日志排查原因"
 }
 Write-Host "   Java 已启动" -ForegroundColor Green
 
@@ -180,7 +197,7 @@ $agent = Start-Process $Python -PassThru -WindowStyle Hidden -WorkingDirectory (
         "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8090")
 if (-not (Wait-Healthy "http://127.0.0.1:8090/health" 60 $agent)) {
     Show-Log $agentOut, $agentErr
-    Fail "Python 没有启动成功，把上面的日志发给 Claude"
+    Fail "Python Agent 启动失败，请查看上方日志排查原因"
 }
 Write-Host "   Python Agent 已启动" -ForegroundColor Green
 

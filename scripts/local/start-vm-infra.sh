@@ -19,7 +19,7 @@ ROCKETMQ=apache/rocketmq:5.3.1
 for image in redis:7-alpine $ROCKETMQ qdrant/qdrant:v1.12.4; do
   docker image inspect "$image" >/dev/null 2>&1 && continue
   echo "下载镜像 $image（第一次较慢）..."
-  docker pull "$image" || { echo "[失败] 下载 $image 失败，把上面的报错发给 Claude"; exit 1; }
+  docker pull "$image" || { echo "[失败] 下载 $image 失败，请检查网络或镜像源配置"; exit 1; }
 done
 
 docker network inspect hmdp >/dev/null 2>&1 || docker network create hmdp >/dev/null

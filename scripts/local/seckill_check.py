@@ -169,7 +169,7 @@ def main() -> None:
         passed = asyncio.run(run(args, password))
     except httpx.ConnectError:
         raise SystemExit("[失败] 连不上 Java（127.0.0.1:8081），先运行 start-local.ps1") from None
-    print("\n===== 全部通过 =====" if passed else "\n===== 有不通过的项目，把上面的输出发给 Claude =====")
+    print("\n===== 全部通过 =====" if passed else "\n===== 存在未通过的检查项，请查看上方输出 =====")
     sys.exit(0 if passed else 1)
 
 

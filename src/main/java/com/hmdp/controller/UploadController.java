@@ -11,6 +11,12 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.annotation.Resource;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 
 @Slf4j
@@ -18,16 +24,25 @@ import java.util.UUID;
 @RequestMapping("upload")
 public class UploadController {
 
+    private static final Set<String> ALLOWED_IMAGE_SUFFIXES = new HashSet<>(
+            Arrays.asList("jpg", "jpeg", "png", "webp", "gif"));
+
     @Resource
     private UploadProperties uploadProperties;
 
     @PostMapping("blog")
     public Result uploadImage(@RequestParam("file") MultipartFile image) {
+        if (image == null || image.isEmpty()) {
+            return Result.fail("上传文件不能为空");
+        }
+        String originalFilename = image.getOriginalFilename();
+        String suffix = StrUtil.subAfter(originalFilename, ".", true);
+        if (StrUtil.isBlank(suffix) || !ALLOWED_IMAGE_SUFFIXES.contains(suffix.toLowerCase(Locale.ROOT))) {
+            return Result.fail("仅支持上传 jpg/jpeg/png/webp/gif 图片");
+        }
         try {
-            // 获取原始文件名称
-            String originalFilename = image.getOriginalFilename();
             // 生成新文件名
-            String fileName = createNewFileName(originalFilename);
+            String fileName = createNewFileName(suffix.toLowerCase(Locale.ROOT));
             // 保存文件
             image.transferTo(new File(uploadProperties.getImageDir(), fileName));
             // 返回结果
@@ -40,17 +55,20 @@ public class UploadController {
 
     @GetMapping("/blog/delete")
     public Result deleteBlogImg(@RequestParam("name") String filename) {
-        File file = new File(uploadProperties.getImageDir(), filename);
-        if (file.isDirectory()) {
+        if (StrUtil.isBlank(filename) || filename.contains("..")) {
             return Result.fail("错误的文件名称");
         }
-        FileUtil.del(file);
+        Path baseDir = new File(uploadProperties.getImageDir()).toPath().toAbsolutePath().normalize();
+        String relative = filename.replaceFirst("^[/\\\\]+", "");
+        Path target = baseDir.resolve(relative).normalize();
+        if (!target.startsWith(baseDir) || target.equals(baseDir) || Files.isDirectory(target)) {
+            return Result.fail("错误的文件名称");
+        }
+        FileUtil.del(target.toFile());
         return Result.ok();
     }
 
-    private String createNewFileName(String originalFilename) {
-        // 获取后缀
-        String suffix = StrUtil.subAfter(originalFilename, ".", true);
+    private String createNewFileName(String suffix) {
         // 生成目录
         String name = UUID.randomUUID().toString();
         int hash = name.hashCode();
