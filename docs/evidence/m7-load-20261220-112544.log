@@ -1,0 +1,56 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261220112544
+Username: QUENCHCCCC\86138
+RunAs User: QUENCHCCCC\86138
+Configuration Name: 
+Machine: QUENCHCCCC (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\scripts\load-m7-suite.ps1 -JavaBaseUrl http://127.0.0.1:8081 -AgentBaseUrl http://127.0.0.1:8090 -StabilitySeconds 90
+Process ID: 17364
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+直连 Java 生成 250 个压测用户 token（有效期 15 分钟）...
+已加载测试用户 token：250 个
+
+==== [1/5] 秒杀接单压测：Total=2000 Concurrency=200 Stock=100 ====
+创建秒杀券 voucherId=42 stock=100
+秒杀结果：total=2000 202=695 uniqueRequestIds=100 5xx/err=0 elapsed=1.84s qps=1,087 P50=148.2ms P95=292.0ms P99=1,020.0ms
+[PASS] 秒杀接单无超卖无 5xx (uniqueRequestIds=100 <= stock=100, total202含幂等复用=695)
+[WARN] 秒杀接单 P99=1,020.0ms（单机 Windows 环境下高于 100ms 标称值，记录实际数据）
+
+[PASS] 秒杀落单后 MySQL/Redis/订单三方一致
+
+==== [2/5] 秒杀结果查询压测：500 请求 / 50 并发（目标 P95 < 50ms）====
+结果查询：total=500 5xx=0 P50=23.4ms P95=78.0ms P99=92.2ms
+[WARN] 秒杀结果查询无 5xx，P95=78.0ms
+
+==== [3/5] 对话流式 SSE 压测：100 并发（目标 首字 P95 < 2000ms、无截断）====
+SSE 压测：concurrency=100 done=0/100 5xx=100 elapsed=1.68s TTFT_P50=0.0ms TTFT_P95=0.0ms Total_P95=0.0ms
+[FAIL] SSE 并发压测未达标：done=0/100 5xx=100 ttftP95=0
+
+==== [4/5] RAG 检索压测：50 QPS × 10s（目标 P95 < 300ms）====
+RAG 压测：total=500 ok=0 P50=0.0ms P95=0.0ms P99=0.0ms
+[FAIL] RAG 检索压测存在失败：ok=0/500
+
+==== [5/5] 混合流量稳定性观测：90s（采样 JVM Heap / Hikari / Python Metrics）====
+  [Sample 1/6] JVM_Heap=241.1MB HikariActive=0 batchErrors=25
+  [Sample 2/6] JVM_Heap=222.8MB HikariActive=0 batchErrors=25
+  [Sample 3/6] JVM_Heap=259.4MB HikariActive=0 batchErrors=25
+  [Sample 4/6] JVM_Heap=243.5MB HikariActive=0 batchErrors=25
+  [Sample 5/6] JVM_Heap=220.9MB HikariActive=0 batchErrors=25
+  [Sample 6/6] JVM_Heap=254.5MB HikariActive=0 batchErrors=25
+[FAIL] 混合流量稳定性期间出现 150 次错误
+
+===== M7-04 压测汇总：PASS=2 / WARN=2 / FAIL=3 =====
+日志：docs\evidence\m7-load-20261220-112544.log
+**********************
+Windows PowerShell transcript end
+End time: 20261220112745
+**********************

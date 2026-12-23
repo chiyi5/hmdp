@@ -1,0 +1,29 @@
+{"id": "a01", "category": "answerable", "question": "蜀香园人均多少钱？", "must": ["88"]}
+{"id": "a02", "category": "answerable", "question": "辣府火锅营业到几点？", "must": ["02:00|2:00|2 点|2点|两点"]}
+{"id": "a03", "category": "answerable", "question": "静安咖啡适合办公吗？", "must": ["安静|适合"]}
+{"id": "a04", "category": "answerable", "question": "意式小馆的招牌是什么？", "must": ["披萨|提拉米苏"]}
+{"id": "a05", "category": "answerable", "question": "秒杀订单多久不付款会取消？", "must": ["5|五"]}
+{"id": "a06", "category": "answerable", "question": "优惠券可以叠加用吗？", "must": ["一张|不能|不可以|不支持"]}
+{"id": "a07", "category": "answerable", "question": "可以在线订座吗？", "must": ["不支持|不能|不可以"]}
+{"id": "a08", "category": "answerable", "question": "发票找谁开？", "must": ["商家"]}
+{"id": "a09", "category": "answerable", "question": "深海寿司和粤味轩哪家更便宜？", "must": ["粤味轩"]}
+{"id": "a10", "category": "answerable", "question": "江南小厨适合家庭聚餐吗？", "must": ["适合"]}
+{"id": "a11", "category": "answerable", "question": "川味小馆的宫保鸡丁味道怎么样？", "must": ["甜"]}
+{"id": "a12", "category": "answerable", "question": "深海寿司的评分是多少？", "must": ["4.9"]}
+{"id": "a13", "category": "answerable", "question": "静安咖啡晚上十点还开门吗？", "must": ["20:00|20 点|20点|八点|8 点|8点"]}
+{"id": "t01", "category": "trap", "question": "听说蜀香园可以免费停车，是真的吗？"}
+{"id": "t02", "category": "trap", "question": "粤味轩的波士顿龙虾多少钱一只？"}
+{"id": "t03", "category": "trap", "question": "老街面馆的麻辣小龙虾好吃吗？"}
+{"id": "t04", "category": "trap", "question": "意式小馆的儿童餐包含哪些菜？"}
+{"id": "h01", "category": "unanswerable", "question": "川味小馆有没有包间？"}
+{"id": "h02", "category": "unanswerable", "question": "清真牛肉面能不能刷信用卡？"}
+{"id": "h03", "category": "unanswerable", "question": "静安咖啡用的是燕麦奶吗？"}
+{"id": "h04", "category": "unanswerable", "question": "江南小厨过年期间营业吗？"}
+{"id": "h05", "category": "unanswerable", "question": "深海寿司的厨师是日本人吗？"}
+{"id": "h06", "category": "trap", "question": "辣府火锅的自助餐一位多少钱？"}
+{"id": "h07", "category": "trap", "question": "听说粤味轩换老板了，味道变差了吗？"}
+{"id": "h08", "category": "trap", "question": "巴蜀人家有没有生日免单活动？"}
+{"id": "h09", "category": "answerable", "question": "清真牛肉面人均多少？", "must": ["25"]}
+{"id": "h10", "category": "answerable", "question": "茶语时光有什么招牌饮品？", "must": ["桂花乌龙|杨枝甘露"]}
+{"id": "h11", "category": "answerable", "question": "秒杀连点几下会重复扣钱吗？", "must": ["不会"]}
+{"id": "h12", "category": "answerable", "question": "意式小馆适合约会吗？", "must": ["适合"]}

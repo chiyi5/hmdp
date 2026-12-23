@@ -1,0 +1,65 @@
+# 城觅本地基础设施：RocketMQ（NameServer + Broker）与 Qdrant
+# 用法：
+#   docker compose -f docker-compose.infra.yml up -d
+#   docker compose -f docker-compose.infra.yml ps
+#   docker compose -f docker-compose.infra.yml down          # 停止，保留数据
+#   docker compose -f docker-compose.infra.yml down -v       # 停止并清空数据
+#
+# 端口约定（与文档附录 E 一致）：
+#   9876  NameServer / 10911 Broker / 10909 Broker HA / 6333 Qdrant HTTP / 6334 Qdrant gRPC
+# 刻意不启用 RocketMQ Proxy（8080/8081 留给 Nginx 与 Java）。
+#
+# 说明：不使用容器内健康检查（依赖 bash/nc，不同镜像不一定有），
+#       就绪判断由 scripts/start-infra.ps1 在宿主机侧探测端口完成。
+name: hmdp-infra
+
+services:
+  rocketmq-namesrv:
+    image: apache/rocketmq:5.3.1
+    container_name: hmdp-rocketmq-namesrv
+    command: sh mqnamesrv
+    restart: unless-stopped
+    user: "0:0"
+    ports:
+      - "9876:9876"
+    environment:
+      JAVA_OPT_EXT: "-Xms256m -Xmx256m"
+    volumes:
+      - rocketmq-namesrv-logs:/home/rocketmq/logs
+
+  rocketmq-broker:
+    image: apache/rocketmq:5.3.1
+    container_name: hmdp-rocketmq-broker
+    command: sh mqbroker -c /home/rocketmq/rocketmq-5.3.1/conf/broker.conf
+    restart: unless-stopped
+    # Windows 上 named volume 默认 root 属主，rocketmq 用户写 store 会 permission denied
+    user: "0:0"
+    depends_on:
+      - rocketmq-namesrv
+    ports:
+      - "10909:10909"
+      - "10911:10911"
+    environment:
+      # broker 容器内通过服务名访问 namesrv；宿主机客户端拿到的 brokerIP1 是 127.0.0.1
+      NAMESRV_ADDR: "rocketmq-namesrv:9876"
+      JAVA_OPT_EXT: "-Xms512m -Xmx512m"
+    volumes:
+      - ./infra/rocketmq/broker.conf:/home/rocketmq/rocketmq-5.3.1/conf/broker.conf:ro
+      - rocketmq-broker-store:/home/rocketmq/store
+      - rocketmq-broker-logs:/home/rocketmq/logs
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    container_name: hmdp-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant-storage:/qdrant/storage
+
+volumes:
+  rocketmq-namesrv-logs:
+  rocketmq-broker-store:
+  rocketmq-broker-logs:
+  qdrant-storage:

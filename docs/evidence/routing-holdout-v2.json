@@ -1,0 +1,620 @@
+{
+  "generatedAt": "2026-12-22T03:10:47.241715+00:00",
+  "golden": "golden_routing_holdout.jsonl",
+  "prompts": "current",
+  "model": "deepseek-flash",
+  "thinking": false,
+  "timeoutSeconds": 3.0,
+  "metrics": {
+    "route": {
+      "total": 28,
+      "byRule": 1,
+      "ruleOnlyCorrect": 6,
+      "correct": 28
+    },
+    "rewrite": {
+      "total": 10,
+      "byRule": 0,
+      "ruleOnlyCorrect": 3,
+      "correct": 10
+    },
+    "llmCalls": 37,
+    "llmFailures": 0,
+    "latencyP50Ms": 530,
+    "latencyP95Ms": 945,
+    "tokens": {
+      "input": 16264,
+      "output": 2572
+    }
+  },
+  "details": [
+    {
+      "id": "h01",
+      "type": "route",
+      "text": "公司团建二十个人坐得下的店",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 737.6347000099486,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h02",
+      "type": "route",
+      "text": "带老人去，不想爬楼梯的",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 936.0667000000831,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h03",
+      "type": "route",
+      "text": "有露台能看江景的西餐厅",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=RECOMMEND，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 512.3833999969065,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h04",
+      "type": "route",
+      "text": "求婚去哪家餐厅气氛好",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=RECOMMEND，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 630.5428999912692,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h05",
+      "type": "route",
+      "text": "哪家店上菜快不用排队",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=ORDER，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 544.0892000042368,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h06",
+      "type": "route",
+      "text": "我没付钱的单子会不会自己取消",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 464.17880000080913,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h07",
+      "type": "route",
+      "text": "两张券能一起用吗",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=COUPON，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 502.03309999778867,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h08",
+      "type": "route",
+      "text": "吃完饭可以开发票吗",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 477.4904000078095,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h09",
+      "type": "route",
+      "text": "抢购的时候一直转圈是怎么回事",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=ORDER，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 602.279799990356,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h10",
+      "type": "route",
+      "text": "我刚才抢的那个成功没有",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 ORDER"
+      ],
+      "latencyMs": 525.3242999897338,
+      "error": "",
+      "result": {
+        "intent": "ORDER",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h11",
+      "type": "route",
+      "text": "绿茶餐厅几点打烊",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 529.894699997385,
+      "error": "",
+      "result": {
+        "intent": "DETAIL",
+        "keyword": "绿茶餐厅",
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h12",
+      "type": "route",
+      "text": "楼外楼在什么位置",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 DETAIL",
+        "关键词=None，应为 楼外楼"
+      ],
+      "latencyMs": 509.46570000087377,
+      "error": "",
+      "result": {
+        "intent": "DETAIL",
+        "keyword": "楼外楼",
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h13",
+      "type": "route",
+      "text": "知味观有什么活动能便宜点",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 COUPON",
+        "关键词=None，应为 知味观"
+      ],
+      "latencyMs": 826.0891999962041,
+      "error": "",
+      "result": {
+        "intent": "COUPON",
+        "keyword": "知味观",
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h14",
+      "type": "route",
+      "text": "西贝有代金券卖吗",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 562.6079999929061,
+      "error": "",
+      "result": {
+        "intent": "COUPON",
+        "keyword": "西贝",
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h15",
+      "type": "route",
+      "text": "来点便宜的粤菜",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 650.6875000050059,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": "粤菜",
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h16",
+      "type": "route",
+      "text": "一百五以内的日料有推荐吗",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "预算=None，应为 150"
+      ],
+      "latencyMs": 906.6340999997919,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": "日料",
+        "price": 150
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h17",
+      "type": "route",
+      "text": "三个人三百块钱吃烤肉",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "预算=None，应为 100"
+      ],
+      "latencyMs": 593.3280999888666,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": "烤肉",
+        "price": 100
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h18",
+      "type": "route",
+      "text": "除了湘菜都行，帮我挑一家",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 1120.2368000085698,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h19",
+      "type": "route",
+      "text": "不想再吃川菜了，有别的吗",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 899.7909000026993,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h20",
+      "type": "route",
+      "text": "杭州口碑最好的面馆",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": "面馆",
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h21",
+      "type": "route",
+      "text": "东坡肉哪家做得最地道",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=RECOMMEND，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 592.0925000100397,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h22",
+      "type": "route",
+      "text": "那家网红蛋糕店到底值不值得排队",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=ORDER，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 525.8383000036702,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h23",
+      "type": "route",
+      "text": "帮我订一张去北京的高铁票",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 OUT_OF_SCOPE"
+      ],
+      "latencyMs": 546.1391999997431,
+      "error": "",
+      "result": {
+        "intent": "OUT_OF_SCOPE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h24",
+      "type": "route",
+      "text": "这道数学题怎么解",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 OUT_OF_SCOPE"
+      ],
+      "latencyMs": 458.50130000326317,
+      "error": "",
+      "result": {
+        "intent": "OUT_OF_SCOPE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h25",
+      "type": "route",
+      "text": "晚安",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 CHITCHAT"
+      ],
+      "latencyMs": 835.6071999878623,
+      "error": "",
+      "result": {
+        "intent": "CHITCHAT",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h26",
+      "type": "route",
+      "text": "你是真人还是机器人",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 CHITCHAT"
+      ],
+      "latencyMs": 722.5548999995226,
+      "error": "",
+      "result": {
+        "intent": "CHITCHAT",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h27",
+      "type": "route",
+      "text": "刚刚说错了，不好意思",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 CHITCHAT"
+      ],
+      "latencyMs": 944.60839999374,
+      "error": "",
+      "result": {
+        "intent": "CHITCHAT",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "h28",
+      "type": "route",
+      "text": "最近金价多少",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 OUT_OF_SCOPE"
+      ],
+      "latencyMs": 548.9889999880688,
+      "error": "",
+      "result": {
+        "intent": "OUT_OF_SCOPE",
+        "keyword": null,
+        "price": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "v01",
+      "type": "rewrite",
+      "text": "吃腻了，来点别的菜系",
+      "source": "llm",
+      "latencyMs": 326.1978999944404,
+      "error": "",
+      "result": "川菜吃腻了，推荐几家别的菜系的店",
+      "ruleOnlyMistakes": [],
+      "mistakes": []
+    },
+    {
+      "id": "v02",
+      "type": "rewrite",
+      "text": "要能坐十个人的",
+      "source": "llm",
+      "latencyMs": 474.7968000010587,
+      "error": "",
+      "result": "推荐的川菜馆里，要能坐十个人的。",
+      "ruleOnlyMistakes": [
+        "缺少“川菜”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "v03",
+      "type": "rewrite",
+      "text": "要提前订位吗",
+      "source": "llm",
+      "latencyMs": 236.67160001059528,
+      "error": "",
+      "result": "深海寿司要提前订位吗",
+      "ruleOnlyMistakes": [
+        "缺少“深海寿司”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "v04",
+      "type": "rewrite",
+      "text": "太贵了",
+      "source": "llm",
+      "latencyMs": 320.894499993301,
+      "error": "",
+      "result": "深海寿司人均200元太贵了",
+      "ruleOnlyMistakes": [
+        "缺少“日料|深海寿司”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "v05",
+      "type": "rewrite",
+      "text": "好停车吗",
+      "source": "llm",
+      "latencyMs": 309.7419000114314,
+      "error": "",
+      "result": "静安咖啡好停车吗？",
+      "ruleOnlyMistakes": [
+        "缺少“静安咖啡”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "v06",
+      "type": "rewrite",
+      "text": "你好厉害",
+      "source": "llm",
+      "latencyMs": 264.3314999877475,
+      "error": "",
+      "result": "你好厉害",
+      "ruleOnlyMistakes": [],
+      "mistakes": []
+    },
+    {
+      "id": "v07",
+      "type": "rewrite",
+      "text": "帮我写首诗",
+      "source": "llm",
+      "latencyMs": 327.5847999902908,
+      "error": "",
+      "result": "帮我写首诗",
+      "ruleOnlyMistakes": [],
+      "mistakes": []
+    },
+    {
+      "id": "v08",
+      "type": "rewrite",
+      "text": "节假日通用吗",
+      "source": "llm",
+      "latencyMs": 457.0476999942912,
+      "error": "",
+      "result": "粤味轩的满200减50优惠券节假日通用吗",
+      "ruleOnlyMistakes": [
+        "缺少“粤味轩|券”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "v09",
+      "type": "rewrite",
+      "text": "预算降到一百",
+      "source": "llm",
+      "latencyMs": 265.2718999888748,
+      "error": "",
+      "result": "适合约会的西餐，预算降到一百元。",
+      "ruleOnlyMistakes": [
+        "缺少“西餐|意式”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "v10",
+      "type": "rewrite",
+      "text": "辣不辣",
+      "source": "llm",
+      "latencyMs": 495.7340999972075,
+      "error": "",
+      "result": "外婆家的菜辣不辣？",
+      "ruleOnlyMistakes": [
+        "缺少“外婆家”"
+      ],
+      "mistakes": []
+    }
+  ]
+}

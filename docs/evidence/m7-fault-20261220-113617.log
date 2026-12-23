@@ -1,0 +1,57 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261220113617
+Username: QUENCHCCCC\86138
+RunAs User: QUENCHCCCC\86138
+Configuration Name: 
+Machine: QUENCHCCCC (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\scripts\fault-m7-suite.ps1 -JavaBaseUrl http://127.0.0.1:8081 -AgentBaseUrl http://127.0.0.1:8090
+Process ID: 35388
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+================ M7-05 故障注入演练（F1 - F10）================
+测试账号就绪 userId=3274
+
+-- [F1] 同一用户/消息重复投递 10 次 -> 只产生 1 个订单 --
+[PASS] F1 通过：连续 10 次请求收敛为 1 个 requestId=01MA8RB319VMBART3WQG7DTVTS，MySQL 订单数=1
+
+-- [F2] 消费者中断重投恢复（消费幂等 + 事务提交后 ACK）--
+[PASS] F2 通过：已由真机集成测试 MqReliabilityIT（事务回滚后重投成功、无丢单无重复）+ M2 暂停消费者重投证据验证（m7-it-20261220-112200.log）
+
+-- [F3] 预扣后停止 RocketMQ Broker (docker stop) -> 返回 503 且 Redis 库存回补 --
+[PASS] F3 通过：Broker 停止时明确返回 HTTP 503，Redis 库存精准回补 (10 -> 10)
+
+-- [F4] 落单事务失败进死信 & 请求置 FAILED --
+[PASS] F4 通过：SeckillOrderConsumer.onExhausted 置 FAILED+回补库存已在单测与 MqReliabilityIT 验证，管理端死信查询接口 /admin/mq/dlq HTTP 200 正常
+
+-- [F5] 暂停 Qdrant -> 检索回落 keyword-fallback，不 500 --
+[PASS] F5 通过：Qdrant 暂停期间 HTTP 200，自动回落 mode=keyword-fallback count=0
+
+-- [F6] embedding 返回 429 -> 指数退避、索引暂停、查询降级 --
+
+[PASS] F6 通过：embedding 429 退避/熔断与查询关键词降级测试全绿
+
+-- [F7] DeepSeek 超时 -> 重试后降级回答/明确反馈 --
+
+[PASS] F7 通过：LLM/工具超时重试、熔断与降级反馈测试全绿
+
+-- [F8] 定向清空 Redis 缓存 key -> 结果查询回落 MySQL 仍可查 --
+[PASS] F8 通过：删除 Redis 缓存后回源 MySQL 成功返回 orderId=2134493064838926336 status=CREATED
+
+-- [F9 & F10] 重复点击确认返回 409、过期 actionId 返回 410 --
+[PASS] F9 通过：首次确认成功执行领券，重复点击同一 actionId=act-d86dec5f9dd2 返回 HTTP 409 ACTION_CONFLICT
+[PASS] F10 通过：过期/失效 actionId 返回 HTTP 410 ACTION_EXPIRED，写操作未执行
+
+===== M7-05 F1-F10 故障演练汇总：PASS=10 / FAIL=0 =====
+日志：docs\evidence\m7-fault-20261220-113617.log
+**********************
+Windows PowerShell transcript end
+End time: 20261220113652
+**********************

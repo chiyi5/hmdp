@@ -1,0 +1,38 @@
+{"id": "h01", "type": "route", "text": "公司团建二十个人坐得下的店", "intents": ["KNOWLEDGE"]}
+{"id": "h02", "type": "route", "text": "带老人去，不想爬楼梯的", "intents": ["KNOWLEDGE"]}
+{"id": "h03", "type": "route", "text": "有露台能看江景的西餐厅", "intents": ["KNOWLEDGE"]}
+{"id": "h04", "type": "route", "text": "求婚去哪家餐厅气氛好", "intents": ["KNOWLEDGE"]}
+{"id": "h05", "type": "route", "text": "哪家店上菜快不用排队", "intents": ["KNOWLEDGE"]}
+{"id": "h06", "type": "route", "text": "我没付钱的单子会不会自己取消", "intents": ["KNOWLEDGE"]}
+{"id": "h07", "type": "route", "text": "两张券能一起用吗", "intents": ["KNOWLEDGE"]}
+{"id": "h08", "type": "route", "text": "吃完饭可以开发票吗", "intents": ["KNOWLEDGE"]}
+{"id": "h09", "type": "route", "text": "抢购的时候一直转圈是怎么回事", "intents": ["KNOWLEDGE"]}
+{"id": "h10", "type": "route", "text": "我刚才抢的那个成功没有", "intents": ["ORDER"]}
+{"id": "h11", "type": "route", "text": "绿茶餐厅几点打烊", "intents": ["DETAIL"], "keyword": "绿茶"}
+{"id": "h12", "type": "route", "text": "楼外楼在什么位置", "intents": ["DETAIL"], "keyword": "楼外楼"}
+{"id": "h13", "type": "route", "text": "知味观有什么活动能便宜点", "intents": ["COUPON"], "keyword": "知味观"}
+{"id": "h14", "type": "route", "text": "西贝有代金券卖吗", "intents": ["COUPON"], "keyword": "西贝"}
+{"id": "h15", "type": "route", "text": "来点便宜的粤菜", "intents": ["RECOMMEND", "SEARCH"], "keyword": "粤菜"}
+{"id": "h16", "type": "route", "text": "一百五以内的日料有推荐吗", "intents": ["RECOMMEND", "SEARCH"], "keyword": "日料", "price": 150}
+{"id": "h17", "type": "route", "text": "三个人三百块钱吃烤肉", "intents": ["RECOMMEND", "SEARCH"], "keyword": "烤肉", "price": 100}
+{"id": "h18", "type": "route", "text": "除了湘菜都行，帮我挑一家", "intents": ["RECOMMEND", "SEARCH"], "keyword": null}
+{"id": "h19", "type": "route", "text": "不想再吃川菜了，有别的吗", "intents": ["RECOMMEND", "SEARCH"], "keyword": null}
+{"id": "h20", "type": "route", "text": "杭州口碑最好的面馆", "intents": ["RECOMMEND", "SEARCH", "KNOWLEDGE"]}
+{"id": "h21", "type": "route", "text": "东坡肉哪家做得最地道", "intents": ["KNOWLEDGE"]}
+{"id": "h22", "type": "route", "text": "那家网红蛋糕店到底值不值得排队", "intents": ["KNOWLEDGE"]}
+{"id": "h23", "type": "route", "text": "帮我订一张去北京的高铁票", "intents": ["OUT_OF_SCOPE"]}
+{"id": "h24", "type": "route", "text": "这道数学题怎么解", "intents": ["OUT_OF_SCOPE"]}
+{"id": "h25", "type": "route", "text": "晚安", "intents": ["CHITCHAT"]}
+{"id": "h26", "type": "route", "text": "你是真人还是机器人", "intents": ["CHITCHAT"]}
+{"id": "h27", "type": "route", "text": "刚刚说错了，不好意思", "intents": ["CHITCHAT"]}
+{"id": "h28", "type": "route", "text": "最近金价多少", "intents": ["OUT_OF_SCOPE"]}
+{"id": "v01", "type": "rewrite", "history": [{"role": "用户", "text": "推荐几家川菜"}, {"role": "助手", "text": "找到 3 家店：蜀香园、巴蜀人家、川味小馆。"}], "text": "吃腻了，来点别的菜系", "include": ["别|其他|其它|换"], "exclude": ["推荐几家川菜"]}
+{"id": "v02", "type": "rewrite", "history": [{"role": "用户", "text": "推荐几家川菜"}, {"role": "助手", "text": "找到 3 家店：蜀香园、巴蜀人家、川味小馆。"}], "text": "要能坐十个人的", "include": ["川菜", "十|10"], "exclude": []}
+{"id": "v03", "type": "rewrite", "history": [{"role": "用户", "text": "深海寿司的评价怎么样"}, {"role": "助手", "text": "评价说三文鱼很新鲜 [1]。"}], "text": "要提前订位吗", "include": ["深海寿司", "订|预约"], "exclude": []}
+{"id": "v04", "type": "rewrite", "history": [{"role": "用户", "text": "人均200以内的日料"}, {"role": "助手", "text": "找到 1 家店：深海寿司，人均 200 元。"}], "text": "太贵了", "include": ["日料|深海寿司", "便宜|低|贵"], "exclude": []}
+{"id": "v05", "type": "rewrite", "history": [{"role": "用户", "text": "静安咖啡在哪"}, {"role": "助手", "text": "静安咖啡的信息如下。地址在静安某路 3 号。"}], "text": "好停车吗", "include": ["静安咖啡", "停车"], "exclude": []}
+{"id": "v06", "type": "rewrite", "history": [{"role": "用户", "text": "附近的火锅"}, {"role": "助手", "text": "找到 2 家店：辣府火锅、蜀香园。"}], "text": "你好厉害", "include": ["厉害"], "exclude": ["火锅"]}
+{"id": "v07", "type": "rewrite", "history": [{"role": "用户", "text": "附近的火锅"}, {"role": "助手", "text": "找到 2 家店：辣府火锅、蜀香园。"}], "text": "帮我写首诗", "include": ["诗"], "exclude": ["火锅"]}
+{"id": "v08", "type": "rewrite", "history": [{"role": "用户", "text": "粤味轩有什么优惠券"}, {"role": "助手", "text": "查到 1 张券：满200减50。"}], "text": "节假日通用吗", "include": ["粤味轩|券", "节假日"], "exclude": ["帮我领", "领取"]}
+{"id": "v09", "type": "rewrite", "history": [{"role": "用户", "text": "推荐适合约会的西餐"}, {"role": "助手", "text": "可以看看意式小馆。"}], "text": "预算降到一百", "include": ["西餐|意式", "一百|100"], "exclude": []}
+{"id": "v10", "type": "rewrite", "history": [{"role": "用户", "text": "外婆家好吃吗"}, {"role": "助手", "text": "多数评价说性价比高 [1]。"}], "text": "辣不辣", "include": ["外婆家", "辣"], "exclude": []}

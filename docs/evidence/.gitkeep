@@ -1,0 +1,4 @@
+# 验收证据目录
+
+- `m1-it-*.log`：`scripts/run-m1-it.ps1` 成功执行后自动复制的 Surefire 输出，用于 G1-A 签字。
+- 每个证据文件必须包含 `用例：run=5 failures=0 errors=0 skipped=0`。

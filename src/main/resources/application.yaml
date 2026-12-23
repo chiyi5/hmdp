@@ -1,0 +1,140 @@
+server:
+  port: ${SERVER_PORT:8081}
+  shutdown: graceful
+  tomcat:
+    threads:
+      max: ${TOMCAT_MAX_THREADS:200}
+      min-spare: ${TOMCAT_MIN_SPARE:20}
+    accept-count: ${TOMCAT_ACCEPT_COUNT:500}
+    max-connections: ${TOMCAT_MAX_CONNECTIONS:4096}
+
+spring:
+  application:
+    name: hmpd
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/hmpd?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=utf8}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      pool-name: hmdp-pool
+      maximum-pool-size: ${DB_POOL_MAX:32}
+      minimum-idle: ${DB_POOL_MIN_IDLE:4}
+      connection-timeout: 3000
+      validation-timeout: 2000
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+    database: ${REDIS_DB:0}
+    timeout: 2s
+    lettuce:
+      pool:
+        max-active: ${REDIS_POOL_MAX_ACTIVE:32}
+        max-idle: ${REDIS_POOL_MAX_IDLE:32}
+        min-idle: ${REDIS_POOL_MIN_IDLE:4}
+        time-between-eviction-runs: 10s
+  jackson:
+    default-property-inclusion: non_null # JSON处理时忽略非空字段
+
+rocketmq:
+  name-server: ${ROCKETMQ_NAME_SERVER:127.0.0.1:9876}
+  producer:
+    group: ${ROCKETMQ_PRODUCER_GROUP:hmdp-producer}
+    send-message-timeout: 3000
+    retry-times-when-send-failed: 1
+    retry-times-when-send-async-failed: 1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  health:
+    redis:
+      enabled: true
+
+mybatis-plus:
+  type-aliases-package: com.hmdp.entity # 别名扫描包
+  configuration:
+    map-underscore-to-camel-case: true
+
+hmdp:
+  upload:
+    # 指向 Nginx 静态目录；不同机器用 IMAGE_UPLOAD_DIR 覆盖
+    image-dir: ${IMAGE_UPLOAD_DIR:D:/BaiduNetdiskDownload/nginx-1.18.0/html/hmdp/imgs}
+  admin:
+    # 管理接口（死信查询/重放）令牌；未配置时 /admin/** 一律 403
+    token: ${ADMIN_TOKEN:}
+  db:
+    # M1 建表脚本，幂等；生产环境应换成 Flyway
+    auto-migrate: ${DB_AUTO_MIGRATE:true}
+  seckill:
+    # 5 分钟对应 RocketMQ 延迟级别 9；测试可设 3（10 秒）
+    timeout-delay-level: ${SECKILL_TIMEOUT_DELAY_LEVEL:9}
+    pay-timeout-minutes: ${SECKILL_PAY_TIMEOUT_MINUTES:5}
+    # 每 IP 每秒令牌数；本地压测可临时调高
+    rate-limit-per-second: ${SECKILL_RATE_LIMIT:2}
+    rate-capacity: ${SECKILL_RATE_CAPACITY:2}
+    timeout-task:
+      enabled: ${SECKILL_TIMEOUT_TASK_ENABLED:true}
+  jwt:
+    # 密钥不在仓库内，默认放在用户目录，首次启动前由 scripts/init-env.ps1 生成
+    private-key-path: ${JWT_PRIVATE_KEY_PATH:${user.home}/.hmdp/keys/jwt_private.pem}
+    public-key-path: ${JWT_PUBLIC_KEY_PATH:${user.home}/.hmdp/keys/jwt_public.pem}
+  agent:
+    delegation:
+      # 委托令牌专用密钥：与用户 access token 隔离，泄露面互不影响
+      private-key-path: ${AGENT_DELEGATION_PRIVATE_KEY_PATH:${user.home}/.hmdp/keys/agent_delegation_private.pem}
+      public-key-path: ${AGENT_DELEGATION_PUBLIC_KEY_PATH:${user.home}/.hmdp/keys/agent_delegation_public.pem}
+      issuer: ${AGENT_DELEGATION_ISSUER:hmdp-java}
+      audience: ${AGENT_DELEGATION_AUDIENCE:hmdp-agent-tools}
+      ttl-seconds: ${AGENT_DELEGATION_TTL:300}
+      blacklist-prefix: ${AGENT_DELEGATION_BLACKLIST_PREFIX:agent:delegation:blacklist:}
+    idempotency:
+      # 同一 Idempotency-Key 的最终响应保留 24 小时
+      ttl-seconds: ${AGENT_IDEMPOTENCY_TTL:86400}
+      lock-ttl-seconds: ${AGENT_IDEMPOTENCY_LOCK_TTL:60}
+  profile:
+    min-weight: ${PROFILE_MIN_WEIGHT:0.05}
+    decay-enabled: ${PROFILE_DECAY_ENABLED:true}
+    decay-cron: ${PROFILE_DECAY_CRON:0 0 3 * * ?}
+  audit:
+    retention-days: ${AUDIT_RETENTION_DAYS:90}
+    retention-cron: ${AUDIT_RETENTION_CRON:0 30 3 * * ?}
+  trace:
+    header-name: ${TRACE_HEADER_NAME:X-Trace-Id}
+    sample-rate: ${TRACE_SAMPLE_RATE:1.0}
+
+agent:
+  base-url: ${AGENT_BASE_URL:http://127.0.0.1:8090}
+  internal-token: ${AGENT_INTERNAL_TOKEN:}
+  connect-timeout-ms: ${AGENT_CONNECT_TIMEOUT_MS:300}
+  read-timeout-ms: ${AGENT_READ_TIMEOUT_MS:1500}
+  chat-path: ${AGENT_CHAT_PATH:/v1/chat/stream}
+  resume-path: ${AGENT_RESUME_PATH:/v1/chat/resume}
+  chat-timeout-seconds: ${AGENT_CHAT_TIMEOUT_SECONDS:300}
+  rate-limit-per-minute: ${AGENT_RATE_LIMIT_PER_MINUTE:20}
+  daily-token-quota: ${AGENT_DAILY_TOKEN_QUOTA:200000}
+  session-lock-ttl-seconds: ${AGENT_SESSION_LOCK_TTL_SECONDS:120}
+  confirm-ttl-seconds: ${AGENT_CONFIRM_TTL_SECONDS:120}
+  sse:
+    core-size: ${AGENT_SSE_CORE_SIZE:16}
+    max-size: ${AGENT_SSE_MAX_SIZE:64}
+    queue-capacity: ${AGENT_SSE_QUEUE_CAPACITY:200}
+
+logging:
+  level:
+    root: info
+    com.hmdp: debug
+    com.hmdp.mapper: info
+  # 只定义级别；appender 与 traceId 格式在 logback-spring.xml
+  hmdp:
+    log-dir: ${LOG_DIR:target/logs}

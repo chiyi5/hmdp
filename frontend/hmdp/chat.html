@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+  <title>城觅探店助手</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --primary: #ff6633;
+      --primary-dark: #e65122;
+      --primary-soft: #fff2ec;
+      --ok: #15803d;
+      --ok-bg: #ecfdf3;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b42318;
+      --danger-bg: #fff2f0;
+      --text: #1f2329;
+      --muted: #646a73;
+      --border: #e5e7eb;
+      --shadow: 0 2px 8px rgba(15, 23, 42, .06);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; overflow-x: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+    }
+    .app {
+      width: 100%;
+      max-width: 720px;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .offline-bar {
+      display: none;
+      background: var(--warn-bg);
+      color: var(--warn);
+      font-size: 12px;
+      text-align: center;
+      padding: 6px 10px;
+      border-bottom: 1px solid #fde68a;
+    }
+    .offline-bar.show { display: block; }
+    .header {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      z-index: 3;
+    }
+    .header .title {
+      font-size: 15px;
+      font-weight: 700;
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hdr-btn {
+      min-height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      font-size: 12px;
+      color: var(--text);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .hdr-btn.primary {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .messages {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 12px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+    }
+    .msg-row.user { align-items: flex-end; }
+    .msg-row.assistant { align-items: flex-start; }
+    .bubble {
+      max-width: 88%;
+      padding: 10px 12px;
+      border-radius: 14px;
+      line-height: 1.58;
+      font-size: 14px;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      animation: fade .16s ease-out;
+    }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .bubble.user {
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+      white-space: pre-wrap;
+    }
+    .bubble.assistant {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      box-shadow: var(--shadow);
+    }
+    .bubble.error {
+      background: var(--danger-bg);
+      border-color: #ffccc7;
+      color: var(--danger);
+    }
+    .bubble a { color: var(--primary-dark); text-decoration: underline; }
+    .feedback-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .fb-btn {
+      min-width: 36px;
+      min-height: 32px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0 10px;
+    }
+    .fb-btn.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .tool-status {
+      flex: 0 0 auto;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 12px;
+      display: none;
+      background: #fafafa;
+      border-top: 1px solid var(--border);
+    }
+    .tool-status.show { display: block; }
+    /* ---- 五类结构化卡片 ---- */
+    .card-group {
+      width: 100%;
+      max-width: 94%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .badge {
+      flex: 0 0 auto;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.danger { background: var(--danger-bg); color: var(--danger); }
+    .badge.primary { background: var(--primary-soft); color: var(--primary); }
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .confirm-card {
+      border-color: #fdba74;
+      background: #fffaf5;
+    }
+    .confirm-card.expired {
+      opacity: .68;
+      border-color: var(--border);
+      background: #f9fafb;
+    }
+    .countdown {
+      font-size: 12px;
+      color: var(--warn);
+      font-weight: 600;
+    }
+    .sources-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-width: 94%;
+    }
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .welcome {
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      padding: 16px;
+    }
+    .welcome strong { color: var(--text); display: block; font-size: 17px; margin-bottom: 6px; }
+    .quick-bar {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 6px 10px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+    .quick-chip {
+      flex: 0 0 auto;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .composer {
+      flex: 0 0 auto;
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+    .composer textarea {
+      flex: 1;
+      min-width: 0;
+      resize: none;
+      max-height: 96px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: #fafafa;
+    }
+    .composer textarea:focus { border-color: var(--primary); background: #fff; }
+    .composer button {
+      flex: 0 0 auto;
+      min-width: 58px;
+      height: 44px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .composer button.stop { background: #374151; }
+    .composer button:disabled { opacity: .5; cursor: not-allowed; }
+    .scroll-bottom-btn {
+      position: absolute;
+      right: 14px;
+      bottom: 118px;
+      display: none;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, .95);
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      color: var(--primary);
+      cursor: pointer;
+      z-index: 4;
+    }
+    .scroll-bottom-btn.show { display: inline-flex; align-items: center; }
+    /* ---- 抽屉：历史会话 & 个人偏好 ---- */
+    .drawer-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .4);
+      display: none;
+      z-index: 20;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .drawer-mask.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 720px;
+      max-height: 75vh;
+      background: #fff;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .drawer-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      min-width: 0;
+    }
+    .drawer-item-title {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pref-tag {
+      padding: 4px 10px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12px;
+      border: 1px solid #ffd5c2;
+    }
+    @media (max-width: 360px) {
+      .header { gap: 4px; padding: 6px 8px; }
+      .header .title { font-size: 14px; }
+      .hdr-btn { padding: 0 7px; font-size: 11px; }
+      .bubble { max-width: 92%; font-size: 13.5px; }
+      .card-group { max-width: 100%; }
+      .composer { padding: 6px 8px; gap: 6px; }
+      .composer button { padding: 0 10px; min-width: 52px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="offline-bar" id="offlineBar">网络已断开，恢复后可重新发送</div>
+  <div class="header">
+    <a class="hdr-btn" href="/index.html" aria-label="返回首页">首页</a>
+    <div class="title">城觅探店助手</div>
+    <button class="hdr-btn" id="historyBtn" type="button">历史</button>
+    <button class="hdr-btn" id="prefBtn" type="button">偏好</button>
+    <button class="hdr-btn primary" id="newChat" type="button">新对话</button>
+  </div>
+
+  <div class="messages" id="messages" aria-live="polite" aria-atomic="false">
+    <div class="welcome" id="welcome">
+      <strong>想吃什么？</strong>
+      试试「附近人均 100 以内的火锅」「店铺 1 的优惠券」<br>
+      支持店铺/优惠券/秒杀卡片、评价引用与人工确认写操作
+    </div>
+  </div>
+
+  <button class="scroll-bottom-btn" id="scrollBottomBtn" type="button">回到最新 ↓</button>
+  <div class="tool-status" id="toolStatus"></div>
+
+  <div class="quick-bar" id="quickBar">
+    <button class="quick-chip" type="button" data-q="附近人均 100 以内的火锅">附近好吃的</button>
+    <button class="quick-chip" type="button" data-q="店铺 1 有什么优惠券">有什么券</button>
+    <button class="quick-chip" type="button" data-q="招牌菜和评价怎么样">看评价招牌</button>
+    <button class="quick-chip" type="button" data-q="帮我领券 1">体验领券确认</button>
+  </div>
+
+  <div class="composer">
+    <textarea id="input" rows="1" maxlength="2000" placeholder="问问我：推荐附近餐厅、查评价或领券…"></textarea>
+    <button id="send" type="button">发送</button>
+  </div>
+</div>
+
+<!-- 历史会话抽屉 -->
+<div class="drawer-mask" id="historyDrawer" role="dialog" aria-modal="true" aria-label="历史会话">
+  <div class="drawer">
+    <div class="drawer-head">
+      <span>历史会话</span>
+      <button class="hdr-btn" type="button" data-close="historyDrawer">关闭</button>
+    </div>
+    <div class="drawer-body" id="historyList"></div>
+  </div>
+</div>
+
+<!-- 我的偏好抽屉 -->
+<div class="drawer-mask" id="prefDrawer" role="dialog" aria-modal="true" aria-label="我的偏好">
+  <div class="drawer">
+    <div class="drawer-head">
+      <span>我的口味偏好</span>
+      <button class="hdr-btn" type="button" data-close="prefDrawer">关闭</button>
+    </div>
+    <div class="drawer-body" id="prefBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var messagesEl = document.getElementById("messages");
+  var welcomeEl = document.getElementById("welcome");
+  var inputEl = document.getElementById("input");
+  var sendBtn = document.getElementById("send");
+  var newChatBtn = document.getElementById("newChat");
+  var historyBtn = document.getElementById("historyBtn");
+  var prefBtn = document.getElementById("prefBtn");
+  var toolStatusEl = document.getElementById("toolStatus");
+  var scrollBottomBtn = document.getElementById("scrollBottomBtn");
+  var offlineBar = document.getElementById("offlineBar");
+  var historyDrawer = document.getElementById("historyDrawer");
+  var historyListEl = document.getElementById("historyList");
+  var prefDrawer = document.getElementById("prefDrawer");
+  var prefBodyEl = document.getElementById("prefBody");
+
+  var sessionId = null;
+  var streaming = false;
+  var abortController = null;
+  var lastText = null;
+  var autoScroll = true;
+  var token = sessionStorage.getItem("token") || sessionStorage.getItem("accessToken");
+  var activeTimers = [];
+
+  function escapeHtml(text) {
+    return String(text == null ? "" : text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  /** 安全 Markdown 子集：仅允许粗体、换行与 http/https/相对路径链接，严禁裸 HTML。 */
+  function renderSafeMarkdown(el, rawText) {
+    var escaped = escapeHtml(rawText || "");
+    escaped = escaped.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    escaped = escaped.replace(/\[([^\]]+)\]\(((?:https?:\/\/|\/)[^\s)]+)\)/g, function (_, label, url) {
+      return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + "</a>";
+    });
+    escaped = escaped.replace(/\n/g, "<br>");
+    el.innerHTML = escaped;
+  }
+
+  function safeUrl(url) {
+    var s = String(url || "").trim();
+    if (/^(https?:\/\/|\/)/i.test(s)) return s;
+    return "#";
+  }
+
+  function isNearBottom() {
+    return messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 64;
+  }
+
+  function scrollToBottom(force) {
+    if (force || autoScroll) {
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      scrollBottomBtn.classList.remove("show");
+    }
+  }
+
+  messagesEl.addEventListener("scroll", function () {
+    autoScroll = isNearBottom();
+    if (autoScroll) scrollBottomBtn.classList.remove("show");
+    else scrollBottomBtn.classList.add("show");
+  });
+  scrollBottomBtn.addEventListener("click", function () {
+    autoScroll = true;
+    scrollToBottom(true);
+  });
+
+  function hideWelcome() {
+    if (welcomeEl) {
+      welcomeEl.remove();
+      welcomeEl = null;
+    }
+  }
+
+  function createRow(role) {
+    hideWelcome();
+    var row = document.createElement("div");
+    row.className = "msg-row " + role;
+    messagesEl.appendChild(row);
+    return row;
+  }
+
+  function addBubble(role, text, parentRow) {
+    var row = parentRow || createRow(role.indexOf("user") === 0 ? "user" : "assistant");
+    var bubble = document.createElement("div");
+    bubble.className = "bubble " + role;
+    if (role === "user") bubble.textContent = text || "";
+    else renderSafeMarkdown(bubble, text || "");
+    row.appendChild(bubble);
+    scrollToBottom(false);
+    return { row: row, bubble: bubble };
+  }
+
+  function addError(text, retryText) {
+    var created = addBubble("assistant error", text);
+    if (retryText) {
+      var btn = document.createElement("button");
+      btn.className = "btn";
+      btn.type = "button";
+      btn.textContent = "重试";
+      btn.addEventListener("click", function () {
+        created.row.remove();
+        send(retryText);
+      });
+      created.row.appendChild(btn);
+    }
+    return created;
+  }
+
+  function setToolStatus(text) {
+    if (!text) {
+      toolStatusEl.classList.remove("show");
+      toolStatusEl.textContent = "";
+      return;
+    }
+    toolStatusEl.textContent = text;
+    toolStatusEl.classList.add("show");
+  }
+
+  function setStreaming(active) {
+    streaming = active;
+    if (active) {
+      sendBtn.textContent = "停止";
+      sendBtn.classList.add("stop");
+      sendBtn.disabled = false;
+    } else {
+      sendBtn.textContent = "发送";
+      sendBtn.classList.remove("stop");
+      sendBtn.disabled = false;
+    }
+  }
+
+  function formatPriceYuan(value) {
+    if (value == null) return "—";
+    var num = Number(value);
+    if (isNaN(num)) return String(value);
+    // tb_voucher 金额统一按分（整数 Long）存储（如 4750 = 47.5 元，5000 = 50 元，990 = 9.9 元）
+    var yuan = Number.isInteger(num) ? (num / 100) : num;
+    return "¥" + yuan.toFixed(2).replace(/\.?0+$/, "");
+  }
+
+  /* ---- 1) 店铺卡片 ---- */
+  function renderShopCards(row, payload) {
+    var items = (payload && payload.items) || [];
+    if (!items.length) return;
+    var group = document.createElement("div");
+    group.className = "card-group";
+    items.slice(0, 5).forEach(function (shop) {
+      var card = document.createElement("div");
+      card.className = "card";
+      var scoreText = shop.score != null ? ("⭐ " + (Number(shop.score) > 10 ? (Number(shop.score) / 10).toFixed(1) : shop.score)) : "";
+      var head = document.createElement("div");
+      head.className = "card-head";
+      var title = document.createElement("div");
+      title.className = "card-title";
+      title.textContent = shop.name || "未命名店铺";
+      head.appendChild(title);
+      if (scoreText) {
+        var badge = document.createElement("span");
+        badge.className = "badge primary";
+        badge.textContent = scoreText;
+        head.appendChild(badge);
+      }
+      card.appendChild(head);
+
+      var meta = document.createElement("div");
+      meta.className = "card-meta";
+      var parts = [];
+      if (shop.avgPrice != null) parts.push("人均 ¥" + shop.avgPrice);
+      if (shop.area) parts.push(shop.area);
+      if (shop.openHours) parts.push("营业 " + shop.openHours);
+      if (shop.address) parts.push(shop.address);
+      meta.textContent = parts.join(" · ");
+      card.appendChild(meta);
+
+      var actions = document.createElement("div");
+      actions.className = "card-actions";
+      if (shop.shopId) {
+        var detailLink = document.createElement("a");
+        detailLink.className = "btn";
+        detailLink.href = "/shop-detail.html?id=" + encodeURIComponent(shop.shopId);
+        detailLink.textContent = "查看详情";
+        actions.appendChild(detailLink);
+
+        var voucherBtn = document.createElement("button");
+        voucherBtn.type = "button";
+        voucherBtn.className = "btn primary";
+        voucherBtn.textContent = "看优惠券";
+        voucherBtn.addEventListener("click", function () {
+          send("店铺 " + shop.shopId + " 有什么优惠券");
+        });
+        actions.appendChild(voucherBtn);
+      }
+      card.appendChild(actions);
+      group.appendChild(card);
+    });
+    row.appendChild(group);
+    scrollToBottom(false);
+  }
+
+  /* ---- 2) 券卡片（列表 / 领取结果） ---- */
+  function renderVoucherCards(row, payload) {
+    var items = (payload && payload.items) || [];
+    if (!items.length) return;
+    var group = document.createElement("div");
+    group.className = "card-group";
+    items.slice(0, 5).forEach(function (v) {
+      var card = document.createElement("div");
+      card.className = "card";
+      var isSeckill = v.type === 1;
+      var head = document.createElement("div");
+      head.className = "card-head";
+      var title = document.createElement("div");
+      title.className = "card-title";
+      title.textContent = v.title || ("优惠券 #" + v.voucherId);
+      head.appendChild(title);
+      var badge = document.createElement("span");
+      badge.className = "badge " + (isSeckill ? "warn" : "primary");
+      badge.textContent = isSeckill ? "秒杀券" : "普通券";
+      head.appendChild(badge);
+      card.appendChild(head);
+
+      var meta = document.createElement("div");
+      meta.className = "card-meta";
+      var parts = [];
+      if (v.payValue != null && v.actualValue != null) {
+        parts.push("实付 " + formatPriceYuan(v.payValue) + " 抵 " + formatPriceYuan(v.actualValue));
+      }
+      if (v.subTitle) parts.push(v.subTitle);
+      if (isSeckill && v.stock != null) parts.push("剩余库存 " + v.stock);
+      meta.textContent = parts.join(" · ");
+      card.appendChild(meta);
+
+      if (v.voucherId) {
+        var actions = document.createElement("div");
+        actions.className = "card-actions";
+        var actBtn = document.createElement("button");
+        actBtn.type = "button";
+        actBtn.className = "btn primary";
+        actBtn.textContent = isSeckill ? "参与秒杀" : "立即领取";
+        actBtn.addEventListener("click", function () {
+          send((isSeckill ? "帮我秒杀券 " : "帮我领券 ") + v.voucherId);
+        });
+        actions.appendChild(actBtn);
+        card.appendChild(actions);
+      }
+      group.appendChild(card);
+    });
+    row.appendChild(group);
+    scrollToBottom(false);
+  }
+
+  function renderVoucherResultCard(row, payload) {
+    if (!payload) return;
+    var group = document.createElement("div");
+    group.className = "card-group";
+    var card = document.createElement("div");
+    card.className = "card";
+    var head = document.createElement("div");
+    head.className = "card-head";
+    var title = document.createElement("div");
+    title.className = "card-title";
+    title.textContent = payload.title || ("优惠券 #" + (payload.voucherId || ""));
+    head.appendChild(title);
+    var badge = document.createElement("span");
+    badge.className = "badge " + (payload.ok ? "ok" : "danger");
+    badge.textContent = payload.ok ? "已领取" : (payload.code || "未成功");
+    head.appendChild(badge);
+    card.appendChild(head);
+
+    var meta = document.createElement("div");
+    meta.className = "card-meta";
+    meta.textContent = payload.message || (payload.ok ? "领取成功，可在卡包查看" : "领取失败");
+    card.appendChild(meta);
+    group.appendChild(card);
+    row.appendChild(group);
+    scrollToBottom(false);
+  }
+
+  /* ---- 3) 订单/秒杀卡片（带 500ms 轮询至终态） ---- */
+  function renderOrderCard(row, payload) {
+    if (!payload) return;
+    var group = document.createElement("div");
+    group.className = "card-group";
+    var card = document.createElement("div");
+    card.className = "card";
+    var head = document.createElement("div");
+    head.className = "card-head";
+    var title = document.createElement("div");
+    title.className = "card-title";
+    title.textContent = payload.title ? ("秒杀订单 · " + payload.title) : "秒杀订单状态";
+    head.appendChild(title);
+
+    var badge = document.createElement("span");
+    head.appendChild(badge);
+    card.appendChild(head);
+
+    var meta = document.createElement("div");
+    meta.className = "card-meta";
+    card.appendChild(meta);
+
+    function applyState(state) {
+      var st = String(state.status || "").toUpperCase();
+      var cls = "warn";
+      if (st === "CREATED") cls = "ok";
+      else if (st === "FAILED" || st === "CANCELLED") cls = "danger";
+      badge.className = "badge " + cls;
+      badge.textContent = state.statusText || st || "处理中";
+      var lines = [];
+      if (state.requestId) lines.push("请求号：" + state.requestId);
+      if (state.orderId) lines.push("订单号：" + state.orderId);
+      if (state.reason) lines.push("说明：" + state.reason);
+      else if (state.message && !state.ok && !state.requestId) lines.push(state.message);
+      meta.textContent = lines.join(" · ");
+    }
+
+    applyState(payload);
+    group.appendChild(card);
+    row.appendChild(group);
+    scrollToBottom(false);
+
+    var reqId = payload.requestId;
+    var initialStatus = String(payload.status || "").toUpperCase();
+    if (reqId && (initialStatus === "QUEUED" || initialStatus === "SENDING_UNKNOWN")) {
+      pollOrderResult(reqId, applyState);
+    }
+  }
+
+  function pollOrderResult(requestId, onUpdate) {
+    var attempts = 0;
+    var timer = setInterval(async function () {
+      attempts++;
+      if (attempts > 20) {
+        clearInterval(timer);
+        return;
+      }
+      try {
+        var resp = await fetch("/api/voucher-order/result/" + encodeURIComponent(requestId), {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        if (!resp.ok) return;
+        var body = await resp.json();
+        var data = body && body.data;
+        if (!data) return;
+        onUpdate(data);
+        var st = String(data.status || "").toUpperCase();
+        if (st === "CREATED" || st === "FAILED" || st === "CANCELLED") {
+          clearInterval(timer);
+        }
+      } catch (e) {
+        /* 忽略瞬断继续轮询 */
+      }
+    }, 500);
+    activeTimers.push(timer);
+  }
+
+  /* ---- 4) 来源胶囊 ---- */
+  function renderSources(row, payload) {
+    var items = (payload && payload.items) || [];
+    if (!items.length) return;
+    var wrap = document.createElement("div");
+    wrap.className = "sources-wrap";
+    items.forEach(function (src) {
+      var a = document.createElement("a");
+      a.className = "source-pill";
+      a.href = safeUrl(src.url);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = "[" + src.index + "] " + (src.title || src.docType || "来源");
+      wrap.appendChild(a);
+    });
+    row.appendChild(wrap);
+    scrollToBottom(false);
+  }
+
+  /* ---- 5) 写操作确认卡片（120s 倒计时 + 恢复 SSE） ---- */
+  function renderConfirmCard(row, data) {
+    if (!data || !data.actionId) return;
+    var group = document.createElement("div");
+    group.className = "card-group";
+    var card = document.createElement("div");
+    card.className = "card confirm-card";
+
+    var head = document.createElement("div");
+    head.className = "card-head";
+    var title = document.createElement("div");
+    title.className = "card-title";
+    title.textContent = data.summary || "请确认执行此操作";
+    head.appendChild(title);
+    var timerEl = document.createElement("span");
+    timerEl.className = "countdown";
+    head.appendChild(timerEl);
+    card.appendChild(head);
+
+    var details = data.details || {};
+    var meta = document.createElement("div");
+    meta.className = "card-meta";
+    var lines = [];
+    if (details.title) lines.push("优惠券：" + details.title);
+    if (details.payValue != null && details.actualValue != null) {
+      lines.push("实付 " + formatPriceYuan(details.payValue) + " 抵 " + formatPriceYuan(details.actualValue));
+    }
+    if (details.stock != null) lines.push("剩余库存：" + details.stock);
+    if (details.consequence) lines.push(details.consequence);
+    meta.textContent = lines.join(" · ");
+    card.appendChild(meta);
+
+    var actions = document.createElement("div");
+    actions.className = "card-actions";
+    var okBtn = document.createElement("button");
+    okBtn.type = "button";
+    okBtn.className = "btn primary";
+    okBtn.textContent = "确认执行";
+    var cancelBtn = document.createElement("button");
+    cancelBtn.type = "button";
+    cancelBtn.className = "btn";
+    cancelBtn.textContent = "取消";
+    actions.appendChild(okBtn);
+    actions.appendChild(cancelBtn);
+    card.appendChild(actions);
+
+    var remaining = Number(data.expiresIn || 120);
+    var resolved = false;
+    var expired = false;
+    timerEl.textContent = remaining + "s";
+
+    var interval = setInterval(function () {
+      if (resolved) {
+        clearInterval(interval);
+        return;
+      }
+      remaining--;
+      if (remaining <= 0) {
+        expired = true;
+        clearInterval(interval);
+        timerEl.textContent = "已过期";
+        card.classList.add("expired");
+      } else {
+        timerEl.textContent = remaining + "s";
+      }
+    }, 1000);
+    activeTimers.push(interval);
+
+    function submitDecision(approved) {
+      if (resolved) return;
+      if (expired) {
+        addError("操作已过期，请重新发起。", null);
+        return;
+      }
+      resolved = true;
+      clearInterval(interval);
+      okBtn.disabled = true;
+      cancelBtn.disabled = true;
+      okBtn.textContent = approved ? "提交中…" : "已取消";
+      timerEl.textContent = approved ? "已确认" : "已拒绝";
+      resumeAction(data.actionId, approved);
+    }
+
+    okBtn.addEventListener("click", function () { submitDecision(true); });
+    cancelBtn.addEventListener("click", function () { submitDecision(false); });
+
+    group.appendChild(card);
+    row.appendChild(group);
+    scrollToBottom(true);
+  }
+
+  function addFeedbackBar(row, messageId) {
+    if (!messageId || !sessionId) return;
+    var bar = document.createElement("div");
+    bar.className = "feedback-bar";
+    var up = document.createElement("button");
+    up.type = "button";
+    up.className = "fb-btn";
+    up.textContent = "👍 有帮助";
+    var down = document.createElement("button");
+    down.type = "button";
+    down.className = "fb-btn";
+    down.textContent = "👎 需改进";
+
+    async function vote(rating, activeBtn, otherBtn) {
+      activeBtn.classList.add("active");
+      otherBtn.classList.remove("active");
+      try {
+        await fetch("/api/agent/feedback", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify({
+            sessionId: sessionId,
+            messageId: messageId,
+            rating: rating
+          })
+        });
+      } catch (e) {
+        /* 反馈失败不阻断阅读 */
+      }
+    }
+    up.addEventListener("click", function () { vote(1, up, down); });
+    down.addEventListener("click", function () { vote(-1, down, up); });
+    bar.appendChild(up);
+    bar.appendChild(down);
+    row.appendChild(bar);
+  }
+
+  function parseBlock(block) {
+    var event = "message";
+    var dataLines = [];
+    block.split(/\r?\n/).forEach(function (line) {
+      if (line.indexOf("event:") === 0) event = line.slice(6).trim();
+      else if (line.indexOf("data:") === 0) dataLines.push(line.slice(5).replace(/^ /, ""));
+    });
+    var data = null;
+    if (dataLines.length) {
+      try { data = JSON.parse(dataLines.join("\n")); } catch (e) { data = null; }
+    }
+    return { event: event, data: data };
+  }
+
+  function scheduleRender(ctx) {
+    if (ctx.rafId) return;
+    ctx.rafId = requestAnimationFrame(function () {
+      ctx.rafId = 0;
+      renderSafeMarkdown(ctx.bubble, ctx.answer);
+      scrollToBottom(false);
+    });
+  }
+
+  function handleEvent(event, data, ctx) {
+    if (event === "meta") {
+      if (data && data.messageId) ctx.messageId = data.messageId;
+      if (data && data.sessionId) sessionId = data.sessionId;
+      return;
+    }
+    if (event === "tool_start") {
+      setToolStatus((data && data.displayName) || "正在查询…");
+      return;
+    }
+    if (event === "tool_end") {
+      setTimeout(function () { setToolStatus(""); }, 250);
+      return;
+    }
+    if (event === "card") {
+      ctx.hasVisual = true;
+      var cardType = data && data.cardType;
+      if (cardType === "shop_list") renderShopCards(ctx.row, data.payload);
+      else if (cardType === "voucher_list") renderVoucherCards(ctx.row, data.payload);
+      else if (cardType === "voucher_result") renderVoucherResultCard(ctx.row, data.payload);
+      else if (cardType === "order_status") renderOrderCard(ctx.row, data.payload);
+      return;
+    }
+    if (event === "sources") {
+      ctx.hasVisual = true;
+      renderSources(ctx.row, data);
+      return;
+    }
+    if (event === "need_confirm") {
+      ctx.hasVisual = true;
+      if (!ctx.answer) {
+        ctx.bubble.textContent = "已为你核对优惠券信息，请在下方卡片确认后再执行：";
+        ctx.answer = ctx.bubble.textContent;
+      }
+      renderConfirmCard(ctx.row, data);
+      return;
+    }
+    if (event === "delta") {
+      var text = data && data.text ? data.text : "";
+      if (ctx.slowTimer) { clearTimeout(ctx.slowTimer); ctx.slowTimer = null; }
+      ctx.answer += text;
+      scheduleRender(ctx);
+      return;
+    }
+    if (event === "error") {
+      ctx.failed = true;
+      setToolStatus("");
+      var message = (data && data.message) || "助手暂时不可用";
+      if (!ctx.answer && !ctx.hasVisual) {
+        ctx.row.remove();
+        addError(message, ctx.retryText);
+      } else {
+        ctx.answer += "\n\n（生成中断：" + message + "）";
+        renderSafeMarkdown(ctx.bubble, ctx.answer);
+      }
+      return;
+    }
+    if (event === "done") {
+      setToolStatus("");
+      if (ctx.rafId) { cancelAnimationFrame(ctx.rafId); ctx.rafId = 0; }
+      if (ctx.answer) {
+        renderSafeMarkdown(ctx.bubble, ctx.answer);
+      } else if (!ctx.hasVisual) {
+        ctx.bubble.textContent = "（没有生成内容，请换个问法试试）";
+      }
+      if (ctx.messageId && (!data || data.finishReason !== "need_confirm")) {
+        addFeedbackBar(ctx.row, ctx.messageId);
+      }
+      ctx.done = true;
+    }
+  }
+
+  async function consumeSse(url, bodyObj, retryText) {
+    abortController = new AbortController();
+    setStreaming(true);
+    var created = addBubble("assistant", "正在思考…");
+    var ctx = {
+      row: created.row,
+      bubble: created.bubble,
+      answer: "",
+      done: false,
+      failed: false,
+      hasVisual: false,
+      messageId: null,
+      retryText: retryText,
+      rafId: 0,
+      slowTimer: setTimeout(function () {
+        if (!ctx.answer && !ctx.done && !ctx.failed) {
+          ctx.bubble.textContent = "正在整理结果，请稍候…";
+        }
+      }, 5000)
+    };
+
+    try {
+      var response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token
+        },
+        body: JSON.stringify(bodyObj),
+        signal: abortController.signal
+      });
+
+      if (!response.ok) {
+        var errorBody = {};
+        try { errorBody = await response.json(); } catch (e) { /* ignore */ }
+        created.row.remove();
+        var errMsg = (errorBody && errorBody.errorMsg) || "请求失败，请稍后重试。";
+        if (response.status === 401) addError("登录已过期，请重新登录。", null);
+        else if (response.status === 429) addError(errMsg || "说得太快了，休息一下再试。", retryText);
+        else if (response.status === 410) addError("确认已过期，请重新发起。", null);
+        else if (response.status === 409) addError("该操作已处理，请勿重复确认。", null);
+        else addError(errMsg, retryText);
+        return;
+      }
+
+      ctx.bubble.textContent = "";
+      var reader = response.body.getReader();
+      var decoder = new TextDecoder("utf-8");
+      var buffer = "";
+      while (true) {
+        var chunk = await reader.read();
+        if (chunk.done) break;
+        buffer += decoder.decode(chunk.value, { stream: true });
+        var index;
+        while ((index = buffer.indexOf("\n\n")) >= 0) {
+          var block = buffer.slice(0, index);
+          buffer = buffer.slice(index + 2);
+          if (!block.trim() || block.trim().indexOf(":") === 0) continue;
+          var parsed = parseBlock(block);
+          if (parsed.data) handleEvent(parsed.event, parsed.data, ctx);
+        }
+      }
+      if (!ctx.done && !ctx.failed && !ctx.answer && !ctx.hasVisual) {
+        ctx.bubble.textContent = "（连接结束，没有收到回答）";
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        if (ctx.answer) {
+          ctx.answer += "\n\n（已停止生成）";
+          renderSafeMarkdown(ctx.bubble, ctx.answer);
+        } else {
+          ctx.bubble.textContent = "（已停止生成）";
+        }
+      } else {
+        if (!ctx.answer && !ctx.hasVisual) {
+          created.row.remove();
+          addError("网络异常，回答可能中断。", retryText);
+        } else {
+          ctx.answer += "\n\n（网络中断，已保留已生成内容）";
+          renderSafeMarkdown(ctx.bubble, ctx.answer);
+        }
+      }
+    } finally {
+      if (ctx.slowTimer) clearTimeout(ctx.slowTimer);
+      if (ctx.rafId) cancelAnimationFrame(ctx.rafId);
+      abortController = null;
+      setStreaming(false);
+      setToolStatus("");
+      scrollToBottom(false);
+    }
+  }
+
+  async function send(text) {
+    if (streaming) return;
+    var message = (text || "").trim();
+    if (!message) return;
+    if (!token) {
+      addError("请先登录后再使用探店助手。", null);
+      return;
+    }
+    lastText = message;
+    inputEl.value = "";
+    inputEl.style.height = "auto";
+    addBubble("user", message);
+    var clientMessageId = "c-" + Date.now() + "-" + Math.random().toString(16).slice(2, 8);
+    await consumeSse("/api/agent/chat", {
+      sessionId: sessionId,
+      message: message,
+      clientMessageId: clientMessageId
+    }, message);
+  }
+
+  async function resumeAction(actionId, approved) {
+    if (!token || !sessionId) return;
+    if (streaming && abortController) abortController.abort();
+    await consumeSse("/api/agent/chat/resume", {
+      sessionId: sessionId,
+      actionId: actionId,
+      approved: approved
+    }, null);
+  }
+
+  function clearTimers() {
+    activeTimers.forEach(function (id) { clearInterval(id); });
+    activeTimers = [];
+  }
+
+  function resetChatView() {
+    clearTimers();
+    sessionId = null;
+    if (streaming && abortController) abortController.abort();
+    setStreaming(false);
+    messagesEl.innerHTML = "";
+    var welcome = document.createElement("div");
+    welcome.className = "welcome";
+    welcome.id = "welcome";
+    welcome.innerHTML = "<strong>想吃什么？</strong>试试「附近人均 100 以内的火锅」「店铺 1 的优惠券」<br>支持店铺/优惠券/秒杀卡片、评价引用与人工确认写操作";
+    messagesEl.appendChild(welcome);
+    welcomeEl = welcome;
+  }
+
+  async function loadSessionMessages(targetSessionId) {
+    clearTimers();
+    sessionId = targetSessionId;
+    messagesEl.innerHTML = "";
+    welcomeEl = null;
+    try {
+      var resp = await fetch("/api/agent/sessions/" + encodeURIComponent(sessionId) + "/messages?limit=100", {
+        headers: { "Authorization": "Bearer " + token }
+      });
+      if (!resp.ok) return;
+      var body = await resp.json();
+      var items = (body && body.data) || [];
+      items.forEach(function (item) {
+        var created = addBubble(item.role === "user" ? "user" : "assistant", item.content);
+        if (item.role !== "user" && item.citations) {
+          try {
+            var parsed = typeof item.citations === "string" ? JSON.parse(item.citations) : item.citations;
+            renderSources(created.row, parsed);
+          } catch (e) { /* ignore */ }
+        }
+        if (item.role !== "user" && item.messageId) {
+          addFeedbackBar(created.row, item.messageId);
+        }
+      });
+      scrollToBottom(true);
+    } catch (e) {
+      /* 历史加载失败不阻塞对话 */
+    }
+  }
+
+  async function openHistoryDrawer() {
+    historyDrawer.classList.add("open");
+    historyListEl.innerHTML = '<div class="card-meta">加载中…</div>';
+    if (!token) {
+      historyListEl.innerHTML = '<div class="card-meta">请先登录</div>';
+      return;
+    }
+    try {
+      var resp = await fetch("/api/agent/sessions", { headers: { "Authorization": "Bearer " + token } });
+      var body = await resp.json();
+      var sessions = (body && body.data) || [];
+      historyListEl.innerHTML = "";
+      if (!sessions.length) {
+        historyListEl.innerHTML = '<div class="card-meta">暂无历史会话</div>';
+        return;
+      }
+      sessions.forEach(function (s) {
+        var row = document.createElement("div");
+        row.className = "drawer-item";
+        var title = document.createElement("div");
+        title.className = "drawer-item-title";
+        title.textContent = (s.sessionId === sessionId ? "● " : "") + (s.title || s.sessionId);
+        title.addEventListener("click", function () {
+          historyDrawer.classList.remove("open");
+          loadSessionMessages(s.sessionId);
+        });
+        var del = document.createElement("button");
+        del.type = "button";
+        del.className = "btn";
+        del.textContent = "删除";
+        del.addEventListener("click", async function () {
+          del.disabled = true;
+          try {
+            var r = await fetch("/api/agent/sessions/" + encodeURIComponent(s.sessionId), {
+              method: "DELETE",
+              headers: { "Authorization": "Bearer " + token }
+            });
+            if (r.ok) {
+              row.remove();
+              if (s.sessionId === sessionId) resetChatView();
+            }
+          } finally {
+            del.disabled = false;
+          }
+        });
+        row.appendChild(title);
+        row.appendChild(del);
+        historyListEl.appendChild(row);
+      });
+    } catch (e) {
+      historyListEl.innerHTML = '<div class="card-meta">加载失败</div>';
+    }
+  }
+
+  async function openPrefDrawer() {
+    prefDrawer.classList.add("open");
+    prefBodyEl.innerHTML = '<div class="card-meta">加载中…</div>';
+    if (!token) {
+      prefBodyEl.innerHTML = '<div class="card-meta">请先登录</div>';
+      return;
+    }
+    try {
+      var resp = await fetch("/api/agent/preferences", { headers: { "Authorization": "Bearer " + token } });
+      var body = await resp.json();
+      var items = (body && body.data && body.data.items) || [];
+      prefBodyEl.innerHTML = "";
+      if (!items.length) {
+        prefBodyEl.innerHTML = '<div class="card-meta">当前还没有记录个人偏好。你可以在聊天里说“我不吃辣”或浏览店铺，系统会自动记住。</div>';
+        return;
+      }
+      var list = document.createElement("div");
+      list.className = "tag-list";
+      items.forEach(function (p) {
+        var span = document.createElement("span");
+        span.className = "pref-tag";
+        span.textContent = p.tag + " (" + Number(p.weight || 0).toFixed(2) + ")";
+        list.appendChild(span);
+      });
+      prefBodyEl.appendChild(list);
+
+      var note = document.createElement("div");
+      note.className = "card-meta";
+      note.textContent = "偏好仅包含口味/预算标签，不包含手机号、地址或原始对话，可随时清空。";
+      prefBodyEl.appendChild(note);
+
+      var clearBtn = document.createElement("button");
+      clearBtn.type = "button";
+      clearBtn.className = "btn danger";
+      clearBtn.textContent = "清空我的全部偏好";
+      clearBtn.addEventListener("click", async function () {
+        clearBtn.disabled = true;
+        try {
+          var r = await fetch("/api/agent/preferences", {
+            method: "DELETE",
+            headers: { "Authorization": "Bearer " + token }
+          });
+          if (r.ok) {
+            prefBodyEl.innerHTML = '<div class="card-meta">已清空全部偏好，后续推荐将不再使用历史标签。</div>';
+          }
+        } finally {
+          clearBtn.disabled = false;
+        }
+      });
+      prefBodyEl.appendChild(clearBtn);
+    } catch (e) {
+      prefBodyEl.innerHTML = '<div class="card-meta">加载偏好失败</div>';
+    }
+  }
+
+  async function loadLatestSession() {
+    if (!token) return;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var presetShopId = params.get("shopId");
+      var presetQuestion = params.get("q");
+      var resp = await fetch("/api/agent/sessions", {
+        headers: { "Authorization": "Bearer " + token }
+      });
+      if (resp.ok) {
+        var body = await resp.json();
+        var sessions = (body && body.data) || [];
+        if (sessions.length && !presetQuestion) {
+          await loadSessionMessages(sessions[0].sessionId);
+        }
+      }
+      if (presetQuestion) {
+        send(presetQuestion);
+      } else if (presetShopId) {
+        inputEl.value = "店铺 " + presetShopId + " 的评价和优惠券怎么样？";
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  sendBtn.addEventListener("click", function () {
+    if (streaming && abortController) {
+      abortController.abort();
+      return;
+    }
+    send(inputEl.value);
+  });
+  inputEl.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      if (!streaming) send(inputEl.value);
+    }
+  });
+  inputEl.addEventListener("input", function () {
+    inputEl.style.height = "auto";
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 96) + "px";
+  });
+  newChatBtn.addEventListener("click", resetChatView);
+  historyBtn.addEventListener("click", openHistoryDrawer);
+  prefBtn.addEventListener("click", openPrefDrawer);
+
+  document.querySelectorAll("[data-close]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-close");
+      var el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    });
+  });
+  document.querySelectorAll(".quick-chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var q = chip.getAttribute("data-q");
+      if (q) send(q);
+    });
+  });
+
+  window.addEventListener("online", function () { offlineBar.classList.remove("show"); });
+  window.addEventListener("offline", function () { offlineBar.classList.add("show"); });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", function () {
+      document.getElementById("app").style.height = window.visualViewport.height + "px";
+      scrollToBottom(false);
+    });
+  }
+
+  loadLatestSession();
+})();
+</script>
+</body>
+</html>

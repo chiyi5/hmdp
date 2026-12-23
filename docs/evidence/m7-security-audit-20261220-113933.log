@@ -1,0 +1,39 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261220113933
+Username: QUENCHCCCC\86138
+RunAs User: QUENCHCCCC\86138
+Configuration Name: 
+Machine: QUENCHCCCC (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\scripts\security-audit-m7.ps1
+Process ID: 13188
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== [1/4] 仓库明文密钥与敏感文件扫描 ==
+[PASS] git 跟踪文件中未发现明文 API Key (sk-*) 或 PEM 私钥
+[PASS] git 未跟踪任何 .env / local.env / .pem / .key 文件
+
+== [2/4] 日志 PII 泄露检查（target/logs/*.log）==
+[PASS] 日志文件中未发现明文 API Key、JWT Bearer Token 或真实手机号泄露（共检查 6 个日志）
+
+== [3/4] 关键安全配置检查（fail-closed / 密钥外置 / 内网隔离）==
+[PASS] application.yaml 中 ADMIN_TOKEN 与 DB_PASSWORD 均无硬编码默认值
+[PASS] Python Agent 默认仅绑定回环地址 127.0.0.1，不对公网直接暴露
+
+== [4/4] 依赖版本与已知高危 CVE 核查 ==
+[WARN] Java 依赖基线：Spring Boot 2.3.12.RELEASE + mysql-connector-java 5.1.47 为原课程 JDK8 历史基线（已知 EOL，生产升级路线：Spring Boot 3.3+ / JDK 17+ / mysql-connector-j 8.4+，已记录风险处置方案）
+[PASS] Python 依赖锁定为现代版本（FastAPI 0.115.6 / httpx 0.28.1 / pydantic-settings 2.7.1 / langgraph 0.2.60）
+
+===== M7-06 安全自查汇总：PASS=6 / WARN=1 / FAIL=0 =====
+日志：docs\evidence\m7-security-audit-20261220-113933.log
+**********************
+Windows PowerShell transcript end
+End time: 20261220113934
+**********************

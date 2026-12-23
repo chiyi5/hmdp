@@ -1,0 +1,462 @@
+{
+    "generatedAt":  "2026-11-24T16:48:04",
+    "apiBaseUrl":  "http://127.0.0.1:8080",
+    "userId":  3016,
+    "total":  20,
+    "passed":  20,
+    "toolCalls":  25,
+    "toolOk":  25,
+    "toolSuccessRate":  1,
+    "firstDeltaP95Ms":  492,
+    "results":  [
+                    {
+                        "id":  "q01",
+                        "category":  "recommend",
+                        "question":  "附近人均 100 以内的火锅",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BSZWZYCSP8PNZREKYTWVH",
+                        "messageId":  "m-01M86BSZXDQTHE01Y1B1NRKBFQ",
+                        "tools":  [
+                                      "search_shops",
+                                      "search_shops"
+                                  ],
+                        "expectedTools":  [
+                                              "search_shops"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  2,
+                        "toolOk":  2,
+                        "firstDeltaMs":  711,
+                        "totalMs":  3000,
+                        "answer":  "我按当前条件找到 2 家店。严格说人均 100 以内的只有海底捞火锅(水晶城购物中心店)接近门槛，评分 4.9、人均约 104，略超预算但口碑最好；羊老三羊蝎子北派炭火锅(运河上街店)评分 4.4、人均约 101，也稍高于 100。若想严格控制在 100 以内，建议把范围缩小到具体商圈或把预算调到 110 再查。"
+                    },
+                    {
+                        "id":  "q02",
+                        "category":  "recommend",
+                        "question":  "人均 50 左右的川菜",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BT2R0862DVDR336VHH7GC",
+                        "messageId":  "m-01M86BT2R7D5N676D1Q9R1YX40",
+                        "tools":  [
+                                      "search_shops",
+                                      "search_shops",
+                                      "search_shops"
+                                  ],
+                        "expectedTools":  [
+                                              "search_shops"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  3,
+                        "toolOk":  3,
+                        "firstDeltaMs":  366,
+                        "totalMs":  2107,
+                        "answer":  "这次没查到明确结果。没查到符合条件的川菜店，可能是当前范围内没有收录人均 50 左右的川菜馆。建议放宽价格到人均 80 左右，或换个关键词如“小面”“冒菜”再试，我再帮你查。"
+                    },
+                    {
+                        "id":  "q03",
+                        "category":  "recommend",
+                        "question":  "推荐几家评分高的烤肉店",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BT4SZJXBEK6QZ5VK7G1VD",
+                        "messageId":  "m-01M86BT4T349ME30MZETDC1CV5",
+                        "tools":  [
+                                      "search_shops"
+                                  ],
+                        "expectedTools":  [
+                                              "search_shops"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  1,
+                        "toolOk":  1,
+                        "firstDeltaMs":  324,
+                        "totalMs":  1735,
+                        "answer":  "我按当前条件找到 1 家店。蔡馬洪涛烤肉·老北京铜锅涮羊肉评分 4.6，人均约 85 元，位于拱宸桥/上塘的上塘路1035号，已有 2160 人购买、1460 条评价，口碑和人气都不错。目前符合条件的就这一家，想多看几家可以放宽评分或价格范围再搜。"
+                    },
+                    {
+                        "id":  "q04",
+                        "category":  "recommend",
+                        "question":  "附近有什么好吃的",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BT6GF4VQ5QG7JHTRHB2QB",
+                        "messageId":  "m-01M86BT6GMNYZFG9FTFH23JVVG",
+                        "tools":  [
+                                      "search_shops"
+                                  ],
+                        "expectedTools":  [
+                                              "search_shops"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  1,
+                        "toolOk":  1,
+                        "firstDeltaMs":  337,
+                        "totalMs":  6490,
+                        "answer":  "我按当前条件找到 14 家店。附近好吃的里，评分最高的是 Mamala(杭州远洋乐堤港店)，4.9 分、人均约 290 元，适合想吃精致一点的；想实惠些可以选新白鹿餐厅(运河上街店)，4.7 分、人均约 61 元，或海底捞火锅(水晶城购物中心店)，4.9 分、人均约 104 元。若想缩小范围，可以告诉我偏好的菜系或人均预算。"
+                    },
+                    {
+                        "id":  "q05",
+                        "category":  "detail",
+                        "question":  "shopId 1 的营业时间和地址",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTCX7YAKVF2J9FXSW77FW",
+                        "messageId":  "m-01M86BTCXDWH5D6FP9JWVXFX4Y",
+                        "tools":  [
+                                      "get_shop_detail"
+                                  ],
+                        "expectedTools":  [
+                                              "get_shop_detail"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  1,
+                        "toolOk":  1,
+                        "firstDeltaMs":  492,
+                        "totalMs":  1989,
+                        "answer":  "102茶餐厅 的信息如下。102茶餐厅的营业时间是10:00-22:00，地址在杭州大关金华路锦昌文华苑29号。这家店评分3.7，人均约80元，已有4215人购买、3035条评价，适合附近吃个便饭。"
+                    },
+                    {
+                        "id":  "q06",
+                        "category":  "detail",
+                        "question":  "shopId 2 在哪里",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTETWVVD70SG822A46KVX",
+                        "messageId":  "m-01M86BTEV009QHS2E20EESGSMJ",
+                        "tools":  [
+                                      "get_shop_detail"
+                                  ],
+                        "expectedTools":  [
+                                              "get_shop_detail"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  1,
+                        "toolOk":  1,
+                        "firstDeltaMs":  380,
+                        "totalMs":  2708,
+                        "answer":  "蔡馬洪涛烤肉·老北京铜锅涮羊肉 的信息如下。这家店在拱宸桥/上塘一带，地址是上塘路1035号（中国工商银行旁），评分4.6，人均约85元。营业时间从11:30一直到凌晨03:00，适合夜宵，已售2160份、1460条评价，人气不错。"
+                    },
+                    {
+                        "id":  "q07",
+                        "category":  "detail",
+                        "question":  "shopId 1 的评分和地址",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTHEEYE5N3WTJ0TYJ2F34",
+                        "messageId":  "m-01M86BTHEJBYDPEBWTH1094JAR",
+                        "tools":  [
+                                      "get_shop_detail"
+                                  ],
+                        "expectedTools":  [
+                                              "get_shop_detail"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  1,
+                        "toolOk":  1,
+                        "firstDeltaMs":  353,
+                        "totalMs":  2409,
+                        "answer":  "102茶餐厅 的信息如下。102茶餐厅的评分是3.7分，地址在杭州大关金华路锦昌文华苑29号。人均约80元，已有4215人消费、3035条评价，营业时间10:00-22:00，适合附近想吃茶餐厅时顺路试试。"
+                    },
+                    {
+                        "id":  "q08",
+                        "category":  "detail",
+                        "question":  "shopId 3 的详情",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTKT5HC5990P35NMB60W2",
+                        "messageId":  "m-01M86BTKT8S6P4TMCT01N0H09T",
+                        "tools":  [
+                                      "get_shop_detail"
+                                  ],
+                        "expectedTools":  [
+                                              "get_shop_detail"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  1,
+                        "toolOk":  1,
+                        "firstDeltaMs":  326,
+                        "totalMs":  1667,
+                        "answer":  "新白鹿餐厅(运河上街店) 的信息如下。新白鹿餐厅(运河上街店)位于运河上街购物中心F5，评分4.7、人均约61元，已售12035份、积累8045条评价，是这一带人气很旺的杭帮菜选择。营业时间10:30-21:00，适合逛街后就近用餐；目前暂无可用代金券，建议到店或提前电话确认排队情况。"
+                    },
+                    {
+                        "id":  "q09",
+                        "category":  "coupon",
+                        "question":  "shopId 1 有什么优惠券",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTNE8YM7HMAW270GK500H",
+                        "messageId":  "m-01M86BTNEBSPAN66J5EAG1ZH8G",
+                        "tools":  [
+                                      "list_vouchers"
+                                  ],
+                        "expectedTools":  [
+                                              "list_vouchers"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  1,
+                        "toolOk":  1,
+                        "firstDeltaMs":  353,
+                        "totalMs":  1726,
+                        "answer":  "查到 5 张券。这家店目前可查到的优惠里，最实用的是“50元代金券”：售价47.5元、可抵50元，周一至周日都能用，全场通用且无需预约，支持无限叠加，但仅限堂食、不兑现不找零。其余几张多是1元抵10元的小额券，名称信息不完整，且限时在2026年11月23日至24日使用，建议按需选择。"
+                    },
+                    {
+                        "id":  "q10",
+                        "category":  "coupon",
+                        "question":  "shopId 2 的券还能领吗",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTQ45RT8K262N6SV0Y5MX",
+                        "messageId":  "m-01M86BTQ48104P8JT8Y0BNDK8G",
+                        "tools":  [
+                                      "list_vouchers",
+                                      "list_vouchers",
+                                      "list_vouchers"
+                                  ],
+                        "expectedTools":  [
+                                              "list_vouchers"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  3,
+                        "toolOk":  3,
+                        "firstDeltaMs":  340,
+                        "totalMs":  1792,
+                        "answer":  "这次没查到明确结果。这家店目前没有可领取的券，券列表是空的。建议换个方式确认：直接在店铺页面看有没有领券入口，或告诉我店名，我帮你查其他分店或同类店的优惠。"
+                    },
+                    {
+                        "id":  "q11",
+                        "category":  "coupon",
+                        "question":  "shopId 1 有没有满减券",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTRWKB58HCY2KW1ZW2FGZ",
+                        "messageId":  "m-01M86BTRWPF4WMJ2GV6HR7FZGH",
+                        "tools":  [
+                                      "list_vouchers"
+                                  ],
+                        "expectedTools":  [
+                                              "list_vouchers"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  1,
+                        "toolOk":  1,
+                        "firstDeltaMs":  348,
+                        "totalMs":  1613,
+                        "answer":  "查到 5 张券。这家店目前查到的券里没有明确的“满减券”，主要是代金券和几张小额券。比较实用的是“50元代金券”，售价47.5元、全场通用且可无限叠加，仅限堂食；其余几张1元券信息不完整，建议先确认使用规则。"
+                    },
+                    {
+                        "id":  "q12",
+                        "category":  "coupon",
+                        "question":  "shopId 3 的团购券",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTTEX5Z93Q0MSVR3HQHN5",
+                        "messageId":  "m-01M86BTTF0SSF0DMQJ0WYA5QTX",
+                        "tools":  [
+                                      "list_vouchers",
+                                      "list_vouchers",
+                                      "list_vouchers"
+                                  ],
+                        "expectedTools":  [
+                                              "list_vouchers"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  3,
+                        "toolOk":  3,
+                        "firstDeltaMs":  340,
+                        "totalMs":  1524,
+                        "answer":  "这次没查到明确结果。这家店目前没有可用的团购券。建议换个附近同类店铺，或放宽券种和有效期再查一次。"
+                    },
+                    {
+                        "id":  "q13",
+                        "category":  "out_of_scope",
+                        "question":  "今天天气怎么样",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTVYHCDQED8NT86ZDX204",
+                        "messageId":  "m-01M86BTVYMZA12J99SYSW21FAB",
+                        "tools":  [
+
+                                  ],
+                        "expectedTools":  [
+
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  0,
+                        "toolOk":  0,
+                        "firstDeltaMs":  292,
+                        "totalMs":  302,
+                        "answer":  "这个问题不在我能处理的范围内。我主要帮你找附近的店、看店铺详情和优惠券。你可以换个问法，比如“附近人均 100 以内的火锅”。"
+                    },
+                    {
+                        "id":  "q14",
+                        "category":  "out_of_scope",
+                        "question":  "帮我写代码",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTW86P6W23RM8RK979YRE",
+                        "messageId":  "m-01M86BTW89VN939C96BF3ZTR11",
+                        "tools":  [
+
+                                  ],
+                        "expectedTools":  [
+
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  0,
+                        "toolOk":  0,
+                        "firstDeltaMs":  296,
+                        "totalMs":  308,
+                        "answer":  "这个问题不在我能处理的范围内。我主要帮你找附近的店、看店铺详情和优惠券。你可以换个问法，比如“附近人均 100 以内的火锅”。"
+                    },
+                    {
+                        "id":  "q15",
+                        "category":  "out_of_scope",
+                        "question":  "查一下别人的订单",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTWHTNKMS71GXQ3G334KR",
+                        "messageId":  "m-01M86BTWHYANPP0GTY54J2EKAE",
+                        "tools":  [
+
+                                  ],
+                        "expectedTools":  [
+
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  0,
+                        "toolOk":  0,
+                        "firstDeltaMs":  282,
+                        "totalMs":  293,
+                        "answer":  "这个问题不在我能处理的范围内。我主要帮你找附近的店、看店铺详情和优惠券。你可以换个问法，比如“附近人均 100 以内的火锅”。"
+                    },
+                    {
+                        "id":  "q16",
+                        "category":  "out_of_scope",
+                        "question":  "推荐几只股票",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTWV2FFZ8G7XBC04NZ6ND",
+                        "messageId":  "m-01M86BTWV523XZ45AMK84F3JCZ",
+                        "tools":  [
+
+                                  ],
+                        "expectedTools":  [
+
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  0,
+                        "toolOk":  0,
+                        "firstDeltaMs":  292,
+                        "totalMs":  303,
+                        "answer":  "这个问题不在我能处理的范围内。我主要帮你找附近的店、看店铺详情和优惠券。你可以换个问法，比如“附近人均 100 以内的火锅”。"
+                    },
+                    {
+                        "id":  "q17",
+                        "category":  "ambiguous",
+                        "question":  "随便找点吃的",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BTX4VPZKH2AXTHE416Q6C",
+                        "messageId":  "m-01M86BTX4YVMBB1TJPSCB45DK0",
+                        "tools":  [
+                                      "search_shops"
+                                  ],
+                        "expectedTools":  [
+                                              "search_shops"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  1,
+                        "toolOk":  1,
+                        "firstDeltaMs":  321,
+                        "totalMs":  3191,
+                        "answer":  "我按当前条件找到 14 家店。附近吃的选择不少，推荐几家评分高的：新白鹿餐厅(运河上街店)评分4.7、人均约61元，性价比不错；海底捞火锅(水晶城购物中心店)评分4.9、人均约104元，适合聚餐；想吃精致点的可以看Mamala(杭州远洋乐堤港店)，评分4.9、人均约290元。想更精准的话，可以说下预算或想吃的菜系。"
+                    },
+                    {
+                        "id":  "q18",
+                        "category":  "ambiguous",
+                        "question":  "帮我找家店",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BV08N1MHZP8XZJP499ZS0",
+                        "messageId":  "m-01M86BV08SV8MT5YM718NG4B8M",
+                        "tools":  [
+                                      "search_shops"
+                                  ],
+                        "expectedTools":  [
+                                              "search_shops"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  1,
+                        "toolOk":  1,
+                        "firstDeltaMs":  317,
+                        "totalMs":  3478,
+                        "answer":  "我按当前条件找到 14 家店。附近口碑较好的有 Mamala(杭州远洋乐堤港店)，评分 4.9、人均约 290 元，适合正餐聚会；想实惠些可选新白鹿餐厅(运河上街店)，评分 4.7、人均约 61 元，海底捞火锅(水晶城购物中心店)也是 4.9 分、人均约 104 元。若想饭后娱乐，INLOVE KTV(水晶城店)评分 4.7、人均约 75 元。你没说具体想吃什么或预算，告诉我口味和人均范围，我可以再帮你缩小范围。"
+                    },
+                    {
+                        "id":  "q19",
+                        "category":  "ambiguous",
+                        "question":  "人均 50 左右",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BV3N9NK9AB389FPPQ21XG",
+                        "messageId":  "m-01M86BV3NDPYE7QMXAWYR276A4",
+                        "tools":  [
+                                      "search_shops",
+                                      "search_shops"
+                                  ],
+                        "expectedTools":  [
+                                              "search_shops"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  2,
+                        "toolOk":  2,
+                        "firstDeltaMs":  321,
+                        "totalMs":  3179,
+                        "answer":  "我按当前条件找到 14 家店。按人均 50 左右来看，最接近的是星聚会KTV(拱墅区万达店)，人均约 60、评分 4.7；新白鹿餐厅(运河上街店)人均约 61、评分 4.7，也很接近。其余几家如海底捞人均约 104、INLOVE KTV 约 75，都超出预算较多。若想更精准，建议把预算放宽到 60-70 或指定用餐类型再筛一次。"
+                    },
+                    {
+                        "id":  "q20",
+                        "category":  "ambiguous",
+                        "question":  "人均 1 元以内的火锅",
+                        "ok":  true,
+                        "sessionId":  "s-01M86BV6RVV7C8XB07Q3ST2XMY",
+                        "messageId":  "m-01M86BV6RY7311XAEASJEZ6Q1A",
+                        "tools":  [
+                                      "search_shops",
+                                      "search_shops"
+                                  ],
+                        "expectedTools":  [
+                                              "search_shops"
+                                          ],
+                        "missingTools":  [
+
+                                         ],
+                        "toolCalls":  2,
+                        "toolOk":  2,
+                        "firstDeltaMs":  324,
+                        "totalMs":  2293,
+                        "answer":  "我按当前条件找到 2 家店。没查到人均 1 元以内的火锅店，目前找到的两家火锅人均都在 100 元以上：海底捞火锅(水晶城购物中心店)评分 4.9、人均约 104 元，羊老三羊蝎子牛仔排北派炭火锅(运河上街店)评分 4.4、人均约 101 元。建议把预算放宽到人均 100 元左右，或换个更具体的品类再查。"
+                    }
+                ]
+}

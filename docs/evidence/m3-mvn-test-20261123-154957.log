@@ -1,0 +1,853 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.hmdp:hm-dianping >------------------------
+[INFO] Building hm-dianping 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ hm-dianping ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 14 resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ hm-dianping ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ hm-dianping ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ hm-dianping ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ hm-dianping ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.agent.bff.AgentBffServiceTest
+15:50:13.520 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'baseUrl' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@3738449f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [http://127.0.0.1:8090]
+15:50:13.540 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'internalToken' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@3738449f] or target class [class com.hmdp.agent.bff.AgentBffService] to value []
+15:50:13.540 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'connectTimeoutMs' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@3738449f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [500]
+15:50:13.541 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'readTimeoutMs' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@3738449f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [1000]
+15:50:13.541 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'chatPath' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@3738449f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [/v1/chat/stream]
+15:50:13.541 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'chatTimeoutSeconds' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@3738449f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [10]
+15:50:14.884 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@3738449f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [com.fasterxml.jackson.databind.ObjectMapper@2ad48653]
+15:50:17.644 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'delegationTokenService' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@3738449f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [Mock for DelegationTokenService, hashCode: 1009326765]
+15:50:17.785 [main] DEBUG io.netty.util.internal.logging.InternalLoggerFactory - Using SLF4J as the default logging framework
+15:50:17.912 [main] DEBUG io.netty.util.internal.PlatformDependent0 - -Dio.netty.noUnsafe: false
+15:50:17.913 [main] DEBUG io.netty.util.internal.PlatformDependent0 - Java version: 11
+15:50:17.918 [main] DEBUG io.netty.util.internal.PlatformDependent0 - sun.misc.Unsafe.theUnsafe: available
+15:50:17.922 [main] DEBUG io.netty.util.internal.PlatformDependent0 - sun.misc.Unsafe.copyMemory: available
+15:50:17.926 [main] DEBUG io.netty.util.internal.PlatformDependent0 - java.nio.Buffer.address: available
+15:50:17.929 [main] DEBUG io.netty.util.internal.PlatformDependent0 - direct buffer constructor: unavailable: Reflective setAccessible(true) disabled
+15:50:17.932 [main] DEBUG io.netty.util.internal.PlatformDependent0 - java.nio.Bits.unaligned: available, true
+15:50:17.938 [main] DEBUG io.netty.util.internal.PlatformDependent0 - jdk.internal.misc.Unsafe.allocateUninitializedArray(int): unavailable: class io.netty.util.internal.PlatformDependent0$6 cannot access class jdk.internal.misc.Unsafe (in module java.base) because module java.base does not export jdk.internal.misc to unnamed module @12365c88
+15:50:17.942 [main] DEBUG io.netty.util.internal.PlatformDependent0 - java.nio.DirectByteBuffer.<init>(long, int): unavailable
+15:50:17.942 [main] DEBUG io.netty.util.internal.PlatformDependent - sun.misc.Unsafe: available
+15:50:17.943 [main] DEBUG io.netty.util.internal.PlatformDependent - maxDirectMemory: 1027604480 bytes (maybe)
+15:50:17.944 [main] DEBUG io.netty.util.internal.PlatformDependent - -Dio.netty.tmpdir: /tmp (java.io.tmpdir)
+15:50:17.944 [main] DEBUG io.netty.util.internal.PlatformDependent - -Dio.netty.bitMode: 64 (sun.arch.data.model)
+15:50:17.953 [main] DEBUG io.netty.util.internal.PlatformDependent - -Dio.netty.maxDirectMemory: -1 bytes
+15:50:17.954 [main] DEBUG io.netty.util.internal.PlatformDependent - -Dio.netty.uninitializedArrayAllocationThreshold: -1
+15:50:17.960 [main] DEBUG io.netty.util.internal.CleanerJava9 - java.nio.ByteBuffer.cleaner(): available
+15:50:17.961 [main] DEBUG io.netty.util.internal.PlatformDependent - -Dio.netty.noPreferDirect: false
+15:50:17.971 [main] DEBUG io.netty.util.NetUtil - -Djava.net.preferIPv4Stack: false
+15:50:17.971 [main] DEBUG io.netty.util.NetUtil - -Djava.net.preferIPv6Addresses: false
+15:50:17.983 [main] DEBUG io.netty.util.NetUtilInitializations - Loopback interface: lo (lo, 0:0:0:0:0:0:0:1%lo)
+15:50:17.989 [main] DEBUG io.netty.util.NetUtil - /proc/sys/net/core/somaxconn: 4096
+15:50:18.044 [main] DEBUG reactor.util.Loggers$LoggerFactory - Using Slf4j logging framework
+15:50:18.116 [main] DEBUG reactor.netty.tcp.TcpResources - [http] resources will use the default LoopResources: DefaultLoopResources {prefix=reactor-http, daemon=true, selectCount=4, workerCount=4}
+15:50:18.116 [main] DEBUG reactor.netty.tcp.TcpResources - [http] resources will use the default ConnectionProvider: reactor.netty.resources.PooledConnectionProvider@72889280
+15:50:19.965 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'baseUrl' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4ba380c7] or target class [class com.hmdp.agent.bff.AgentBffService] to value [http://127.0.0.1:45365]
+15:50:19.967 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'internalToken' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4ba380c7] or target class [class com.hmdp.agent.bff.AgentBffService] to value [secret]
+15:50:19.967 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'connectTimeoutMs' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4ba380c7] or target class [class com.hmdp.agent.bff.AgentBffService] to value [500]
+15:50:19.967 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'readTimeoutMs' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4ba380c7] or target class [class com.hmdp.agent.bff.AgentBffService] to value [1000]
+15:50:19.967 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'chatPath' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4ba380c7] or target class [class com.hmdp.agent.bff.AgentBffService] to value [/v1/chat/stream]
+15:50:19.967 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'chatTimeoutSeconds' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4ba380c7] or target class [class com.hmdp.agent.bff.AgentBffService] to value [10]
+15:50:19.968 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4ba380c7] or target class [class com.hmdp.agent.bff.AgentBffService] to value [com.fasterxml.jackson.databind.ObjectMapper@784c5ef5]
+15:50:19.968 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'delegationTokenService' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4ba380c7] or target class [class com.hmdp.agent.bff.AgentBffService] to value [Mock for DelegationTokenService, hashCode: 823343982]
+15:50:20.321 [main] DEBUG reactor.netty.resources.DefaultLoopKQueue - Default KQueue support : false
+15:50:20.347 [main] DEBUG io.netty.util.internal.NativeLibraryLoader - -Dio.netty.native.workdir: /tmp (io.netty.tmpdir)
+15:50:20.347 [main] DEBUG io.netty.util.internal.NativeLibraryLoader - -Dio.netty.native.deleteLibAfterLoading: true
+15:50:20.347 [main] DEBUG io.netty.util.internal.NativeLibraryLoader - -Dio.netty.native.tryPatchShadedId: true
+15:50:20.377 [main] DEBUG io.netty.util.internal.NativeLibraryLoader - Successfully loaded the library /tmp/libnetty_transport_native_epoll_x86_6415143624683322086925.so
+15:50:20.396 [main] DEBUG reactor.netty.resources.DefaultLoopEpoll - Default Epoll support : true
+15:50:20.432 [main] DEBUG io.netty.channel.MultithreadEventLoopGroup - -Dio.netty.eventLoopThreads: 4
+15:50:20.521 [main] DEBUG io.netty.util.internal.InternalThreadLocalMap - -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+15:50:20.521 [main] DEBUG io.netty.util.internal.InternalThreadLocalMap - -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+15:50:20.609 [main] DEBUG io.netty.util.internal.PlatformDependent - org.jctools-core.MpscChunkedArrayQueue: available
+15:50:20.863 [main] DEBUG org.springframework.web.reactive.function.client.ExchangeFunctions - [39008c9f] HTTP POST http://127.0.0.1:45365/v1/chat/stream
+15:50:21.016 [main] DEBUG io.netty.util.ResourceLeakDetector - -Dio.netty.leakDetection.level: simple
+15:50:21.017 [main] DEBUG io.netty.util.ResourceLeakDetector - -Dio.netty.leakDetection.targetRecords: 4
+15:50:21.042 [main] DEBUG reactor.netty.resources.PooledConnectionProvider - Creating a new [http] client pool [PoolFactory{evictionInterval=PT0S, leasingStrategy=fifo, maxConnections=500, maxIdleTime=-1, maxLifeTime=-1, metricsEnabled=false, pendingAcquireMaxCount=-1, pendingAcquireTimeout=45000}] for [/127.0.0.1:45365]
+15:50:28.604 [main] DEBUG io.netty.channel.DefaultChannelId - -Dio.netty.processId: 48 (auto-detected)
+15:50:28.617 [main] DEBUG io.netty.channel.DefaultChannelId - -Dio.netty.machineId: 5a:94:ef:ff:fe:e4:0c:dd (auto-detected)
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.numHeapArenas: 4
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.numDirectArenas: 4
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.pageSize: 8192
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.maxOrder: 11
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.chunkSize: 16777216
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.smallCacheSize: 256
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.normalCacheSize: 64
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.cacheTrimInterval: 8192
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.useCacheForAllThreads: true
+15:50:28.769 [main] DEBUG io.netty.buffer.PooledByteBufAllocator - -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+15:50:28.846 [main] DEBUG io.netty.buffer.ByteBufUtil - -Dio.netty.allocator.type: pooled
+15:50:28.847 [main] DEBUG io.netty.buffer.ByteBufUtil - -Dio.netty.threadLocalDirectBufferSize: 0
+15:50:28.847 [main] DEBUG io.netty.buffer.ByteBufUtil - -Dio.netty.maxThreadLocalCharBufferSize: 16384
+15:50:28.894 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e] Created a new pooled channel, now 0 active connections and 0 inactive connections
+15:50:29.016 [reactor-http-epoll-1] DEBUG io.netty.buffer.AbstractByteBuf - -Dio.netty.buffer.checkAccessible: true
+15:50:29.016 [reactor-http-epoll-1] DEBUG io.netty.buffer.AbstractByteBuf - -Dio.netty.buffer.checkBounds: true
+15:50:29.025 [reactor-http-epoll-1] DEBUG io.netty.util.ResourceLeakDetectorFactory - Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@7d0492a
+15:50:29.044 [reactor-http-epoll-1] DEBUG reactor.netty.channel.BootstrapHandlers - [id: 0x6240511e] Initialized pipeline DefaultChannelPipeline{(BootstrapHandlers$BootstrapInitializerHandler#0 = reactor.netty.channel.BootstrapHandlers$BootstrapInitializerHandler), (PooledConnectionProvider$PooledConnectionAllocator$PooledConnectionInitializer#0 = reactor.netty.resources.PooledConnectionProvider$PooledConnectionAllocator$PooledConnectionInitializer), (reactor.left.httpCodec = io.netty.handler.codec.http.HttpClientCodec), (reactor.right.reactiveBridge = reactor.netty.channel.ChannelOperationsHandler)}
+15:50:29.115 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] Registering pool release on close event for channel
+15:50:29.115 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] Channel connected, now 1 active connections and 0 inactive connections
+15:50:29.119 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] onStateChange(PooledConnection{channel=[id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365]}, [connected])
+15:50:29.217 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] onStateChange(GET{uri=/, connection=PooledConnection{channel=[id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365]}}, [configured])
+15:50:29.226 [reactor-http-epoll-1] DEBUG reactor.netty.http.client.HttpClientConnect - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] Handler is being applied: {uri=http://127.0.0.1:45365/v1/chat/stream, method=POST}
+15:50:29.240 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365]}}, [request_prepared])
+15:50:29.300 [reactor-http-epoll-1] DEBUG org.springframework.core.codec.CharSequenceEncoder - [39008c9f] Writing "{"message":"hi"}"
+15:50:29.334 [reactor-http-epoll-1] DEBUG io.netty.util.Recycler - -Dio.netty.recycler.maxCapacityPerThread: 4096
+15:50:29.334 [reactor-http-epoll-1] DEBUG io.netty.util.Recycler - -Dio.netty.recycler.maxSharedCapacityFactor: 2
+15:50:29.334 [reactor-http-epoll-1] DEBUG io.netty.util.Recycler - -Dio.netty.recycler.linkCapacity: 16
+15:50:29.334 [reactor-http-epoll-1] DEBUG io.netty.util.Recycler - -Dio.netty.recycler.ratio: 8
+15:50:29.334 [reactor-http-epoll-1] DEBUG io.netty.util.Recycler - -Dio.netty.recycler.delayedQueue.ratio: 8
+15:50:29.472 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365]}}, [request_sent])
+15:50:29.499 [reactor-http-epoll-1] DEBUG reactor.netty.ReactorNetty - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] Added encoder [reactor.left.responseTimeoutHandler] at the beginning of the user pipeline, full pipeline: [reactor.left.httpCodec, reactor.left.responseTimeoutHandler, reactor.right.reactiveBridge, DefaultChannelPipeline$TailContext#0]
+15:50:29.528 [reactor-http-epoll-1] DEBUG reactor.netty.http.client.HttpClientOperations - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] Received response (auto-read:false) : [Date=Mon, 23 Nov 2026 07:50:29 GMT, content-length=4]
+15:50:29.528 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365]}}, [response_received])
+15:50:29.533 [reactor-http-epoll-1] DEBUG org.springframework.web.reactive.function.client.ExchangeFunctions - [39008c9f] Response 503 SERVICE_UNAVAILABLE
+15:50:29.982 [reactor-http-epoll-1] DEBUG reactor.netty.channel.FluxReceive - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] FluxReceive{pending=0, cancelled=false, inboundDone=false, inboundError=null}: subscribing inbound receiver
+15:50:30.007 [reactor-http-epoll-1] DEBUG reactor.netty.http.client.HttpClientOperations - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] Received last HTTP packet
+15:50:30.013 [reactor-http-epoll-1] DEBUG org.springframework.core.codec.StringDecoder - [39008c9f] Decoded "boom"
+15:50:30.022 [reactor-http-epoll-1] WARN com.hmdp.agent.bff.AgentBffService - BFF SSE 失败 traceId=t sessionId=s error=com.hmdp.agent.bff.AgentCallException: Python Agent 返回 503：boom
+15:50:30.022 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365]}}, [response_completed])
+15:50:30.022 [reactor-http-epoll-1] DEBUG reactor.netty.ReactorNetty - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] Removed handler: reactor.left.responseTimeoutHandler, pipeline: DefaultChannelPipeline{(reactor.left.httpCodec = io.netty.handler.codec.http.HttpClientCodec), (reactor.right.reactiveBridge = reactor.netty.channel.ChannelOperationsHandler)}
+15:50:30.023 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365]}}, [disconnecting])
+15:50:30.023 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] Releasing channel
+15:50:30.033 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 - R:127.0.0.1/127.0.0.1:45365] Channel cleaned, now 0 active connections and 1 inactive connections
+15:50:30.038 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'baseUrl' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@6b1dc20f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [http://127.0.0.1:46635]
+15:50:30.038 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'internalToken' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@6b1dc20f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [secret]
+15:50:30.039 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'connectTimeoutMs' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@6b1dc20f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [500]
+15:50:30.040 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'readTimeoutMs' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@6b1dc20f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [1000]
+15:50:30.040 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'chatPath' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@6b1dc20f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [/v1/chat/stream]
+15:50:30.040 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'chatTimeoutSeconds' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@6b1dc20f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [10]
+15:50:30.040 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@6b1dc20f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [com.fasterxml.jackson.databind.ObjectMapper@4613311f]
+15:50:30.041 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'delegationTokenService' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@6b1dc20f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [Mock for DelegationTokenService, hashCode: 1698746141]
+15:50:30.043 [main] DEBUG org.springframework.web.reactive.function.client.ExchangeFunctions - [bc042d5] HTTP POST http://127.0.0.1:46635/v1/chat/stream
+15:50:30.043 [main] DEBUG reactor.netty.resources.PooledConnectionProvider - Creating a new [http] client pool [PoolFactory{evictionInterval=PT0S, leasingStrategy=fifo, maxConnections=500, maxIdleTime=-1, maxLifeTime=-1, metricsEnabled=false, pendingAcquireMaxCount=-1, pendingAcquireTimeout=45000}] for [/127.0.0.1:46635]
+15:50:30.046 [reactor-http-epoll-2] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x1a07ba56] Created a new pooled channel, now 0 active connections and 0 inactive connections
+15:50:30.046 [reactor-http-epoll-2] DEBUG reactor.netty.channel.BootstrapHandlers - [id: 0x1a07ba56] Initialized pipeline DefaultChannelPipeline{(BootstrapHandlers$BootstrapInitializerHandler#0 = reactor.netty.channel.BootstrapHandlers$BootstrapInitializerHandler), (PooledConnectionProvider$PooledConnectionAllocator$PooledConnectionInitializer#0 = reactor.netty.resources.PooledConnectionProvider$PooledConnectionAllocator$PooledConnectionInitializer), (reactor.left.httpCodec = io.netty.handler.codec.http.HttpClientCodec), (reactor.right.reactiveBridge = reactor.netty.channel.ChannelOperationsHandler)}
+15:50:30.050 [reactor-http-epoll-1] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x6240511e, L:/127.0.0.1:41822 ! R:127.0.0.1/127.0.0.1:45365] onStateChange(PooledConnection{channel=[id: 0x6240511e, L:/127.0.0.1:41822 ! R:127.0.0.1/127.0.0.1:45365]}, [disconnecting])
+15:50:30.061 [reactor-http-epoll-2] WARN com.hmdp.agent.bff.AgentBffService - BFF SSE 失败 traceId=t sessionId=s error=com.hmdp.agent.bff.AgentCallException: Python Agent 请求失败：AnnotatedConnectException
+15:50:30.064 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'baseUrl' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@7724704f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [http://127.0.0.1:33347]
+15:50:30.065 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'internalToken' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@7724704f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [secret]
+15:50:30.065 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'connectTimeoutMs' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@7724704f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [500]
+15:50:30.065 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'readTimeoutMs' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@7724704f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [1000]
+15:50:30.065 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'chatPath' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@7724704f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [/v1/chat/stream]
+15:50:30.065 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'chatTimeoutSeconds' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@7724704f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [10]
+15:50:30.065 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@7724704f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [com.fasterxml.jackson.databind.ObjectMapper@3dfa819]
+15:50:30.066 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'delegationTokenService' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@7724704f] or target class [class com.hmdp.agent.bff.AgentBffService] to value [Mock for DelegationTokenService, hashCode: 1290358063]
+15:50:30.081 [main] DEBUG org.springframework.web.reactive.function.client.ExchangeFunctions - [68ab0936] HTTP POST http://127.0.0.1:33347/v1/chat/stream
+15:50:30.081 [main] DEBUG reactor.netty.resources.PooledConnectionProvider - Creating a new [http] client pool [PoolFactory{evictionInterval=PT0S, leasingStrategy=fifo, maxConnections=500, maxIdleTime=-1, maxLifeTime=-1, metricsEnabled=false, pendingAcquireMaxCount=-1, pendingAcquireTimeout=45000}] for [/127.0.0.1:33347]
+15:50:30.082 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e] Created a new pooled channel, now 0 active connections and 0 inactive connections
+15:50:30.082 [reactor-http-epoll-3] DEBUG reactor.netty.channel.BootstrapHandlers - [id: 0x46fa5e5e] Initialized pipeline DefaultChannelPipeline{(BootstrapHandlers$BootstrapInitializerHandler#0 = reactor.netty.channel.BootstrapHandlers$BootstrapInitializerHandler), (PooledConnectionProvider$PooledConnectionAllocator$PooledConnectionInitializer#0 = reactor.netty.resources.PooledConnectionProvider$PooledConnectionAllocator$PooledConnectionInitializer), (reactor.left.httpCodec = io.netty.handler.codec.http.HttpClientCodec), (reactor.right.reactiveBridge = reactor.netty.channel.ChannelOperationsHandler)}
+15:50:30.084 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] Registering pool release on close event for channel
+15:50:30.085 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] Channel connected, now 1 active connections and 0 inactive connections
+15:50:30.085 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] onStateChange(PooledConnection{channel=[id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347]}, [connected])
+15:50:30.085 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] onStateChange(GET{uri=/, connection=PooledConnection{channel=[id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347]}}, [configured])
+15:50:30.085 [reactor-http-epoll-3] DEBUG reactor.netty.http.client.HttpClientConnect - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] Handler is being applied: {uri=http://127.0.0.1:33347/v1/chat/stream, method=POST}
+15:50:30.085 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347]}}, [request_prepared])
+15:50:30.085 [reactor-http-epoll-3] DEBUG org.springframework.core.codec.CharSequenceEncoder - [68ab0936] Writing "{"message":"hi"}"
+15:50:30.099 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347]}}, [request_sent])
+15:50:30.100 [reactor-http-epoll-3] DEBUG reactor.netty.ReactorNetty - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] Added encoder [reactor.left.responseTimeoutHandler] at the beginning of the user pipeline, full pipeline: [reactor.left.httpCodec, reactor.left.responseTimeoutHandler, reactor.right.reactiveBridge, DefaultChannelPipeline$TailContext#0]
+15:50:30.102 [reactor-http-epoll-3] DEBUG reactor.netty.http.client.HttpClientOperations - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] Received response (auto-read:false) : [Date=Mon, 23 Nov 2026 07:50:30 GMT, Transfer-encoding=chunked, Content-type=text/event-stream]
+15:50:30.102 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347]}}, [response_received])
+15:50:30.102 [reactor-http-epoll-3] DEBUG org.springframework.web.reactive.function.client.ExchangeFunctions - [68ab0936] Response 200 OK
+15:50:30.124 [reactor-http-epoll-3] DEBUG reactor.netty.channel.FluxReceive - [id: 0x46fa5e5e, L:/127.0.0.1:33550 - R:127.0.0.1/127.0.0.1:33347] FluxReceive{pending=0, cancelled=false, inboundDone=false, inboundError=null}: subscribing inbound receiver
+15:50:30.126 [reactor-http-epoll-3] DEBUG org.springframework.core.codec.StringDecoder - [68ab0936] Decoded "event: delta"
+15:50:30.126 [reactor-http-epoll-3] DEBUG org.springframework.core.codec.StringDecoder - [68ab0936] Decoded "data: {"text":"a"}"
+15:50:30.126 [reactor-http-epoll-3] DEBUG org.springframework.core.codec.StringDecoder - [68ab0936] Decoded ""
+15:50:30.129 [reactor-http-epoll-3] INFO com.hmdp.agent.bff.AgentBffService - BFF 取消上游 SSE traceId=t sessionId=s
+15:50:30.130 [reactor-http-epoll-3] DEBUG org.springframework.web.reactive.function.client.ExchangeFunctions - [68ab0936] Cancel signal (to close connection)
+15:50:30.137 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 ! R:127.0.0.1/127.0.0.1:33347] Channel closed, now 0 active connections and 0 inactive connections
+15:50:30.138 [reactor-http-epoll-3] DEBUG reactor.netty.ReactorNetty - [id: 0x46fa5e5e, L:/127.0.0.1:33550 ! R:127.0.0.1/127.0.0.1:33347] Non Removed handler: reactor.left.responseTimeoutHandler, context: ChannelHandlerContext(reactor.left.responseTimeoutHandler, [id: 0x46fa5e5e, L:/127.0.0.1:33550 ! R:127.0.0.1/127.0.0.1:33347]), pipeline: DefaultChannelPipeline{(reactor.left.httpCodec = io.netty.handler.codec.http.HttpClientCodec), (reactor.left.responseTimeoutHandler = io.netty.handler.timeout.ReadTimeoutHandler), (reactor.right.reactiveBridge = reactor.netty.channel.ChannelOperationsHandler)}
+15:50:30.140 [reactor-http-epoll-3] DEBUG reactor.netty.http.client.HttpClientOperations - [id: 0x46fa5e5e, L:/127.0.0.1:33550 ! R:127.0.0.1/127.0.0.1:33347] Received last HTTP packet
+15:50:30.141 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 ! R:127.0.0.1/127.0.0.1:33347] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x46fa5e5e, L:/127.0.0.1:33550 ! R:127.0.0.1/127.0.0.1:33347]}}, [response_completed])
+15:50:30.141 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 ! R:127.0.0.1/127.0.0.1:33347] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x46fa5e5e, L:/127.0.0.1:33550 ! R:127.0.0.1/127.0.0.1:33347]}}, [disconnecting])
+15:50:30.141 [reactor-http-epoll-3] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x46fa5e5e, L:/127.0.0.1:33550 ! R:127.0.0.1/127.0.0.1:33347] onStateChange(PooledConnection{channel=[id: 0x46fa5e5e, L:/127.0.0.1:33550 ! R:127.0.0.1/127.0.0.1:33347]}, [disconnecting])
+15:50:30.149 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'baseUrl' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4c1bdcc2] or target class [class com.hmdp.agent.bff.AgentBffService] to value [http://127.0.0.1:37425]
+15:50:30.149 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'internalToken' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4c1bdcc2] or target class [class com.hmdp.agent.bff.AgentBffService] to value [secret]
+15:50:30.150 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'connectTimeoutMs' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4c1bdcc2] or target class [class com.hmdp.agent.bff.AgentBffService] to value [500]
+15:50:30.150 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'readTimeoutMs' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4c1bdcc2] or target class [class com.hmdp.agent.bff.AgentBffService] to value [1000]
+15:50:30.150 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'chatPath' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4c1bdcc2] or target class [class com.hmdp.agent.bff.AgentBffService] to value [/v1/chat/stream]
+15:50:30.150 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'chatTimeoutSeconds' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4c1bdcc2] or target class [class com.hmdp.agent.bff.AgentBffService] to value [10]
+15:50:30.150 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4c1bdcc2] or target class [class com.hmdp.agent.bff.AgentBffService] to value [com.fasterxml.jackson.databind.ObjectMapper@762637be]
+15:50:30.150 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'delegationTokenService' of type [null] on target object [com.hmdp.agent.bff.AgentBffService@4c1bdcc2] or target class [class com.hmdp.agent.bff.AgentBffService] to value [Mock for DelegationTokenService, hashCode: 1268237485]
+15:50:30.152 [main] DEBUG org.springframework.web.reactive.function.client.ExchangeFunctions - [7640a5b1] HTTP POST http://127.0.0.1:37425/v1/chat/stream
+15:50:30.152 [main] DEBUG reactor.netty.resources.PooledConnectionProvider - Creating a new [http] client pool [PoolFactory{evictionInterval=PT0S, leasingStrategy=fifo, maxConnections=500, maxIdleTime=-1, maxLifeTime=-1, metricsEnabled=false, pendingAcquireMaxCount=-1, pendingAcquireTimeout=45000}] for [/127.0.0.1:37425]
+15:50:30.154 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33] Created a new pooled channel, now 0 active connections and 0 inactive connections
+15:50:30.154 [reactor-http-epoll-4] DEBUG reactor.netty.channel.BootstrapHandlers - [id: 0x9c5d7d33] Initialized pipeline DefaultChannelPipeline{(BootstrapHandlers$BootstrapInitializerHandler#0 = reactor.netty.channel.BootstrapHandlers$BootstrapInitializerHandler), (PooledConnectionProvider$PooledConnectionAllocator$PooledConnectionInitializer#0 = reactor.netty.resources.PooledConnectionProvider$PooledConnectionAllocator$PooledConnectionInitializer), (reactor.left.httpCodec = io.netty.handler.codec.http.HttpClientCodec), (reactor.right.reactiveBridge = reactor.netty.channel.ChannelOperationsHandler)}
+15:50:30.157 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] Registering pool release on close event for channel
+15:50:30.157 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] Channel connected, now 1 active connections and 0 inactive connections
+15:50:30.157 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] onStateChange(PooledConnection{channel=[id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425]}, [connected])
+15:50:30.158 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] onStateChange(GET{uri=/, connection=PooledConnection{channel=[id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425]}}, [configured])
+15:50:30.158 [reactor-http-epoll-4] DEBUG reactor.netty.http.client.HttpClientConnect - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] Handler is being applied: {uri=http://127.0.0.1:37425/v1/chat/stream, method=POST}
+15:50:30.158 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425]}}, [request_prepared])
+15:50:30.158 [reactor-http-epoll-4] DEBUG org.springframework.core.codec.CharSequenceEncoder - [7640a5b1] Writing "{"message":"hi"}"
+15:50:30.173 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425]}}, [request_sent])
+15:50:30.173 [reactor-http-epoll-4] DEBUG reactor.netty.ReactorNetty - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] Added encoder [reactor.left.responseTimeoutHandler] at the beginning of the user pipeline, full pipeline: [reactor.left.httpCodec, reactor.left.responseTimeoutHandler, reactor.right.reactiveBridge, DefaultChannelPipeline$TailContext#0]
+15:50:30.176 [reactor-http-epoll-4] DEBUG reactor.netty.http.client.HttpClientOperations - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] Received response (auto-read:false) : [Date=Mon, 23 Nov 2026 07:50:30 GMT, Transfer-encoding=chunked, Content-type=text/event-stream]
+15:50:30.176 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425]}}, [response_received])
+15:50:30.176 [reactor-http-epoll-4] DEBUG org.springframework.web.reactive.function.client.ExchangeFunctions - [7640a5b1] Response 200 OK
+15:50:30.177 [reactor-http-epoll-4] DEBUG reactor.netty.channel.FluxReceive - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] FluxReceive{pending=0, cancelled=false, inboundDone=false, inboundError=null}: subscribing inbound receiver
+15:50:30.177 [reactor-http-epoll-4] DEBUG org.springframework.core.codec.StringDecoder - [7640a5b1] Decoded "event: meta"
+15:50:30.177 [reactor-http-epoll-4] DEBUG org.springframework.core.codec.StringDecoder - [7640a5b1] Decoded "data: {"traceId":"t-1"}"
+15:50:30.177 [reactor-http-epoll-4] DEBUG org.springframework.core.codec.StringDecoder - [7640a5b1] Decoded ""
+15:50:30.177 [reactor-http-epoll-4] DEBUG org.springframework.core.codec.StringDecoder - [7640a5b1] Decoded "event: done"
+15:50:30.177 [reactor-http-epoll-4] DEBUG org.springframework.core.codec.StringDecoder - [7640a5b1] Decoded "data: {"messageId":"m-1"}"
+15:50:30.177 [reactor-http-epoll-4] DEBUG org.springframework.core.codec.StringDecoder - [7640a5b1] Decoded ""
+15:50:30.177 [reactor-http-epoll-4] DEBUG reactor.netty.http.client.HttpClientOperations - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] Received last HTTP packet
+15:50:30.178 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425]}}, [response_completed])
+15:50:30.178 [reactor-http-epoll-4] DEBUG reactor.netty.ReactorNetty - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] Removed handler: reactor.left.responseTimeoutHandler, pipeline: DefaultChannelPipeline{(reactor.left.httpCodec = io.netty.handler.codec.http.HttpClientCodec), (reactor.right.reactiveBridge = reactor.netty.channel.ChannelOperationsHandler)}
+15:50:30.178 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] onStateChange(POST{uri=/v1/chat/stream, connection=PooledConnection{channel=[id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425]}}, [disconnecting])
+15:50:30.178 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] Releasing channel
+15:50:30.178 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 - R:127.0.0.1/127.0.0.1:37425] Channel cleaned, now 0 active connections and 1 inactive connections
+15:50:30.179 [reactor-http-epoll-4] DEBUG reactor.netty.resources.PooledConnectionProvider - [id: 0x9c5d7d33, L:/127.0.0.1:49290 ! R:127.0.0.1/127.0.0.1:37425] onStateChange(PooledConnection{channel=[id: 0x9c5d7d33, L:/127.0.0.1:49290 ! R:127.0.0.1/127.0.0.1:37425]}, [disconnecting])
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.365 s - in com.hmdp.agent.bff.AgentBffServiceTest
+[INFO] Running com.hmdp.agent.bff.InternalHmacSignerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s - in com.hmdp.agent.bff.InternalHmacSignerTest
+[INFO] Running com.hmdp.config.AdminAuthInterceptorTest
+15:50:30.322 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'adminToken' of type [null] on target object [com.hmdp.config.AdminAuthInterceptor@74ea46e2] or target class [class com.hmdp.config.AdminAuthInterceptor] to value [secret-token]
+15:50:30.351 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'adminToken' of type [null] on target object [com.hmdp.config.AdminAuthInterceptor@6cf0a747] or target class [class com.hmdp.config.AdminAuthInterceptor] to value [secret-token]
+15:50:30.353 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'adminToken' of type [null] on target object [com.hmdp.config.AdminAuthInterceptor@21505815] or target class [class com.hmdp.config.AdminAuthInterceptor] to value []
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s - in com.hmdp.config.AdminAuthInterceptorTest
+[INFO] Running com.hmdp.config.TraceIdFilterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s - in com.hmdp.config.TraceIdFilterTest
+[INFO] Running com.hmdp.HmDianPingApplicationTests
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.013 s - in com.hmdp.HmDianPingApplicationTests
+[INFO] Running com.hmdp.internal.api.InternalAgentControllerContractTest
+15:50:31.404 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'idempotencyKeyResolver' of type [null] on target object [com.hmdp.internal.api.InternalAgentController@316acbb5] or target class [class com.hmdp.internal.api.InternalAgentController] to value [com.hmdp.internal.api.IdempotencyKeyResolver@56f730b2]
+15:50:32.464 [main] DEBUG org.jboss.logging - Logging Provider: org.jboss.logging.Log4j2LoggerProvider
+15:50:32.464 [main] INFO org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+15:50:32.606 [main] DEBUG org.hibernate.validator.messageinterpolation.ResourceBundleMessageInterpolator - Loaded expression factory via original TCCL
+15:50:32.608 [main] DEBUG org.hibernate.validator.internal.engine.AbstractConfigurationImpl - Setting custom MessageInterpolator of type org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator
+15:50:32.611 [main] DEBUG org.hibernate.validator.internal.engine.AbstractConfigurationImpl - Setting custom ParameterNameProvider of type org.springframework.validation.beanvalidation.LocalValidatorFactoryBean$1
+15:50:32.632 [main] DEBUG org.hibernate.validator.internal.xml.config.ValidationXmlParser - Trying to load META-INF/validation.xml for XML based Validator configuration.
+15:50:32.637 [main] DEBUG org.hibernate.validator.internal.xml.config.ResourceLoaderHelper - Trying to load META-INF/validation.xml via TCCL
+15:50:32.642 [main] DEBUG org.hibernate.validator.internal.xml.config.ResourceLoaderHelper - Trying to load META-INF/validation.xml via Hibernate Validator's class loader
+15:50:32.645 [main] DEBUG org.hibernate.validator.internal.xml.config.ValidationXmlParser - No META-INF/validation.xml found. Using annotation based configuration only.
+15:50:32.672 [main] DEBUG org.hibernate.validator.internal.engine.resolver.TraversableResolvers - Cannot find javax.persistence.Persistence on classpath. Assuming non JPA 2 environment. All properties will per default be traversable.
+15:50:33.717 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000252: Using org.hibernate.validator.internal.engine.DefaultPropertyNodeNameProvider as property node name provider.
+15:50:33.776 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator as ValidatorFactory-scoped message interpolator.
+15:50:33.777 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.resolver.TraverseAllTraversableResolver as ValidatorFactory-scoped traversable resolver.
+15:50:33.777 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.util.ExecutableParameterNameProvider as ValidatorFactory-scoped parameter name provider.
+15:50:33.777 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.DefaultClockProvider as ValidatorFactory-scoped clock provider.
+15:50:33.777 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.scripting.DefaultScriptEvaluatorFactory as ValidatorFactory-scoped script evaluator factory.
+15:50:34.365 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 7 mappings in <unknown>
+15:50:34.636 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 2 ResponseBodyAdvice
+15:50:34.860 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 1 @ExceptionHandler, 2 ResponseBodyAdvice
+15:50:34.972 [main] INFO org.springframework.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+15:50:34.972 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet - Initializing Servlet ''
+15:50:34.995 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected AcceptHeaderLocaleResolver
+15:50:34.995 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected FixedThemeResolver
+15:50:34.998 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@34a20f16
+15:50:34.998 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected org.springframework.web.servlet.support.SessionFlashMapManager@496cc217
+15:50:34.998 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+15:50:34.998 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet - Completed initialization in 26 ms
+15:50:35.106 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - GET "/internal/agent/orders/result/r-404", parameters={}
+15:50:35.123 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to com.hmdp.internal.api.InternalAgentController#orderResult(String, HttpServletRequest)
+15:50:35.267 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - Using @ExceptionHandler com.hmdp.internal.api.InternalApiExceptionAdvice#handleApi(InternalApiException)
+15:50:35.461 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+15:50:35.462 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor - Writing [InternalApiResponse(code=ORDER_NOT_FOUND, message=未找到该秒杀请求, data=null, traceId=)]
+15:50:35.496 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - Resolved [com.hmdp.internal.api.InternalApiException: 未找到该秒杀请求]
+15:50:35.496 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Completed 404 NOT_FOUND
+15:50:35.899 [main] DEBUG com.jayway.jsonpath.internal.path.CompiledPath - Evaluating path: $['code']
+15:50:35.980 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'idempotencyKeyResolver' of type [null] on target object [com.hmdp.internal.api.InternalAgentController@26fadd98] or target class [class com.hmdp.internal.api.InternalAgentController] to value [com.hmdp.internal.api.IdempotencyKeyResolver@66451058]
+15:50:35.991 [main] DEBUG org.hibernate.validator.messageinterpolation.ResourceBundleMessageInterpolator - Loaded expression factory via original TCCL
+15:50:35.991 [main] DEBUG org.hibernate.validator.internal.engine.AbstractConfigurationImpl - Setting custom MessageInterpolator of type org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator
+15:50:35.991 [main] DEBUG org.hibernate.validator.internal.engine.AbstractConfigurationImpl - Setting custom ParameterNameProvider of type org.springframework.validation.beanvalidation.LocalValidatorFactoryBean$1
+15:50:35.997 [main] DEBUG org.hibernate.validator.internal.xml.config.ValidationXmlParser - Trying to load META-INF/validation.xml for XML based Validator configuration.
+15:50:35.997 [main] DEBUG org.hibernate.validator.internal.xml.config.ResourceLoaderHelper - Trying to load META-INF/validation.xml via TCCL
+15:50:36.001 [main] DEBUG org.hibernate.validator.internal.xml.config.ResourceLoaderHelper - Trying to load META-INF/validation.xml via Hibernate Validator's class loader
+15:50:36.007 [main] DEBUG org.hibernate.validator.internal.xml.config.ValidationXmlParser - No META-INF/validation.xml found. Using annotation based configuration only.
+15:50:36.027 [main] DEBUG org.hibernate.validator.internal.engine.resolver.TraversableResolvers - Cannot find javax.persistence.Persistence on classpath. Assuming non JPA 2 environment. All properties will per default be traversable.
+15:50:36.045 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000252: Using org.hibernate.validator.internal.engine.DefaultPropertyNodeNameProvider as property node name provider.
+15:50:36.053 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator as ValidatorFactory-scoped message interpolator.
+15:50:36.053 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.resolver.TraverseAllTraversableResolver as ValidatorFactory-scoped traversable resolver.
+15:50:36.053 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.util.ExecutableParameterNameProvider as ValidatorFactory-scoped parameter name provider.
+15:50:36.053 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.DefaultClockProvider as ValidatorFactory-scoped clock provider.
+15:50:36.053 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.scripting.DefaultScriptEvaluatorFactory as ValidatorFactory-scoped script evaluator factory.
+15:50:36.065 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 7 mappings in <unknown>
+15:50:36.106 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 2 ResponseBodyAdvice
+15:50:36.122 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 1 @ExceptionHandler, 2 ResponseBodyAdvice
+15:50:36.123 [main] INFO org.springframework.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+15:50:36.123 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet - Initializing Servlet ''
+15:50:36.123 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected AcceptHeaderLocaleResolver
+15:50:36.123 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected FixedThemeResolver
+15:50:36.123 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@734ce281
+15:50:36.123 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected org.springframework.web.servlet.support.SessionFlashMapManager@49b89425
+15:50:36.123 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+15:50:36.123 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet - Completed initialization in 0 ms
+15:50:36.165 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - GET "/internal/agent/shops/search", parameters={}
+15:50:36.165 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to com.hmdp.internal.api.InternalAgentController#searchShops(String, Long, Double, Double, Long, String, int)
+15:50:36.192 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+15:50:36.192 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor - Writing [InternalApiResponse(code=OK, message=success, data=ListResult(items=[ShopSummary(shopId=12, name=蜀香园 (truncated)...]
+15:50:36.212 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Completed 200 OK
+15:50:36.216 [main] DEBUG com.jayway.jsonpath.internal.path.CompiledPath - Evaluating path: $['code']
+15:50:36.222 [main] DEBUG com.jayway.jsonpath.internal.path.CompiledPath - Evaluating path: $['data']['items'][0]['shopId']
+15:50:36.223 [main] DEBUG com.jayway.jsonpath.internal.path.CompiledPath - Evaluating path: $['data']['total']
+15:50:36.225 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'idempotencyKeyResolver' of type [null] on target object [com.hmdp.internal.api.InternalAgentController@70b33256] or target class [class com.hmdp.internal.api.InternalAgentController] to value [com.hmdp.internal.api.IdempotencyKeyResolver@33d230ce]
+15:50:36.229 [main] DEBUG org.hibernate.validator.messageinterpolation.ResourceBundleMessageInterpolator - Loaded expression factory via original TCCL
+15:50:36.229 [main] DEBUG org.hibernate.validator.internal.engine.AbstractConfigurationImpl - Setting custom MessageInterpolator of type org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator
+15:50:36.229 [main] DEBUG org.hibernate.validator.internal.engine.AbstractConfigurationImpl - Setting custom ParameterNameProvider of type org.springframework.validation.beanvalidation.LocalValidatorFactoryBean$1
+15:50:36.232 [main] DEBUG org.hibernate.validator.internal.xml.config.ValidationXmlParser - Trying to load META-INF/validation.xml for XML based Validator configuration.
+15:50:36.232 [main] DEBUG org.hibernate.validator.internal.xml.config.ResourceLoaderHelper - Trying to load META-INF/validation.xml via TCCL
+15:50:36.238 [main] DEBUG org.hibernate.validator.internal.xml.config.ResourceLoaderHelper - Trying to load META-INF/validation.xml via Hibernate Validator's class loader
+15:50:36.241 [main] DEBUG org.hibernate.validator.internal.xml.config.ValidationXmlParser - No META-INF/validation.xml found. Using annotation based configuration only.
+15:50:36.252 [main] DEBUG org.hibernate.validator.internal.engine.resolver.TraversableResolvers - Cannot find javax.persistence.Persistence on classpath. Assuming non JPA 2 environment. All properties will per default be traversable.
+15:50:36.264 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000252: Using org.hibernate.validator.internal.engine.DefaultPropertyNodeNameProvider as property node name provider.
+15:50:36.267 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator as ValidatorFactory-scoped message interpolator.
+15:50:36.268 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.resolver.TraverseAllTraversableResolver as ValidatorFactory-scoped traversable resolver.
+15:50:36.268 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.util.ExecutableParameterNameProvider as ValidatorFactory-scoped parameter name provider.
+15:50:36.268 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.DefaultClockProvider as ValidatorFactory-scoped clock provider.
+15:50:36.268 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.scripting.DefaultScriptEvaluatorFactory as ValidatorFactory-scoped script evaluator factory.
+15:50:36.273 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 7 mappings in <unknown>
+15:50:36.312 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 2 ResponseBodyAdvice
+15:50:36.331 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 1 @ExceptionHandler, 2 ResponseBodyAdvice
+15:50:36.331 [main] INFO org.springframework.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+15:50:36.331 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet - Initializing Servlet ''
+15:50:36.331 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected AcceptHeaderLocaleResolver
+15:50:36.331 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected FixedThemeResolver
+15:50:36.331 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@69b3886f
+15:50:36.331 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected org.springframework.web.servlet.support.SessionFlashMapManager@53d30d23
+15:50:36.331 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+15:50:36.331 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet - Completed initialization in 0 ms
+15:50:36.334 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - GET "/internal/agent/shops/search", parameters={masked}
+15:50:36.334 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to com.hmdp.internal.api.InternalAgentController#searchShops(String, Long, Double, Double, Long, String, int)
+15:50:36.339 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - Using @ExceptionHandler com.hmdp.internal.api.InternalApiExceptionAdvice#handleApi(InternalApiException)
+15:50:36.342 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+15:50:36.345 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor - Writing [InternalApiResponse(code=INVALID_ARGUMENT, message=page 必须在 1-1000 之间, data=null, traceId=)]
+15:50:36.345 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - Resolved [com.hmdp.internal.api.InternalApiException: page 必须在 1-1000 之间]
+15:50:36.346 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Completed 400 BAD_REQUEST
+15:50:36.346 [main] DEBUG com.jayway.jsonpath.internal.path.CompiledPath - Evaluating path: $['code']
+15:50:36.349 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'idempotencyKeyResolver' of type [null] on target object [com.hmdp.internal.api.InternalAgentController@76a6f045] or target class [class com.hmdp.internal.api.InternalAgentController] to value [com.hmdp.internal.api.IdempotencyKeyResolver@633ddc0c]
+15:50:36.354 [main] DEBUG org.hibernate.validator.messageinterpolation.ResourceBundleMessageInterpolator - Loaded expression factory via original TCCL
+15:50:36.354 [main] DEBUG org.hibernate.validator.internal.engine.AbstractConfigurationImpl - Setting custom MessageInterpolator of type org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator
+15:50:36.355 [main] DEBUG org.hibernate.validator.internal.engine.AbstractConfigurationImpl - Setting custom ParameterNameProvider of type org.springframework.validation.beanvalidation.LocalValidatorFactoryBean$1
+15:50:36.359 [main] DEBUG org.hibernate.validator.internal.xml.config.ValidationXmlParser - Trying to load META-INF/validation.xml for XML based Validator configuration.
+15:50:36.359 [main] DEBUG org.hibernate.validator.internal.xml.config.ResourceLoaderHelper - Trying to load META-INF/validation.xml via TCCL
+15:50:36.362 [main] DEBUG org.hibernate.validator.internal.xml.config.ResourceLoaderHelper - Trying to load META-INF/validation.xml via Hibernate Validator's class loader
+15:50:36.365 [main] DEBUG org.hibernate.validator.internal.xml.config.ValidationXmlParser - No META-INF/validation.xml found. Using annotation based configuration only.
+15:50:36.375 [main] DEBUG org.hibernate.validator.internal.engine.resolver.TraversableResolvers - Cannot find javax.persistence.Persistence on classpath. Assuming non JPA 2 environment. All properties will per default be traversable.
+15:50:36.384 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000252: Using org.hibernate.validator.internal.engine.DefaultPropertyNodeNameProvider as property node name provider.
+15:50:36.387 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator as ValidatorFactory-scoped message interpolator.
+15:50:36.388 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.resolver.TraverseAllTraversableResolver as ValidatorFactory-scoped traversable resolver.
+15:50:36.388 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.util.ExecutableParameterNameProvider as ValidatorFactory-scoped parameter name provider.
+15:50:36.388 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.DefaultClockProvider as ValidatorFactory-scoped clock provider.
+15:50:36.388 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.scripting.DefaultScriptEvaluatorFactory as ValidatorFactory-scoped script evaluator factory.
+15:50:36.393 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 7 mappings in <unknown>
+15:50:36.434 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 2 ResponseBodyAdvice
+15:50:36.451 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 1 @ExceptionHandler, 2 ResponseBodyAdvice
+15:50:36.452 [main] INFO org.springframework.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+15:50:36.452 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet - Initializing Servlet ''
+15:50:36.452 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected AcceptHeaderLocaleResolver
+15:50:36.452 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected FixedThemeResolver
+15:50:36.452 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@1132baa3
+15:50:36.452 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected org.springframework.web.servlet.support.SessionFlashMapManager@2fdf22f7
+15:50:36.452 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+15:50:36.452 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet - Completed initialization in 0 ms
+15:50:36.460 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - POST "/internal/agent/vouchers/10/claim", parameters={}
+15:50:36.461 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to com.hmdp.internal.api.InternalAgentController#claim(Long, String, HttpServletRequest)
+15:50:36.465 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+15:50:36.465 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor - Writing [InternalApiResponse(code=OK, message=success, data={voucherId=10}, traceId=)]
+15:50:36.465 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Completed 200 OK
+15:50:36.466 [main] DEBUG com.jayway.jsonpath.internal.path.CompiledPath - Evaluating path: $['code']
+15:50:36.466 [main] DEBUG com.jayway.jsonpath.internal.path.CompiledPath - Evaluating path: $['data']['voucherId']
+15:50:36.468 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'idempotencyKeyResolver' of type [null] on target object [com.hmdp.internal.api.InternalAgentController@554566a8] or target class [class com.hmdp.internal.api.InternalAgentController] to value [com.hmdp.internal.api.IdempotencyKeyResolver@66020d69]
+15:50:36.472 [main] DEBUG org.hibernate.validator.messageinterpolation.ResourceBundleMessageInterpolator - Loaded expression factory via original TCCL
+15:50:36.472 [main] DEBUG org.hibernate.validator.internal.engine.AbstractConfigurationImpl - Setting custom MessageInterpolator of type org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator
+15:50:36.472 [main] DEBUG org.hibernate.validator.internal.engine.AbstractConfigurationImpl - Setting custom ParameterNameProvider of type org.springframework.validation.beanvalidation.LocalValidatorFactoryBean$1
+15:50:36.475 [main] DEBUG org.hibernate.validator.internal.xml.config.ValidationXmlParser - Trying to load META-INF/validation.xml for XML based Validator configuration.
+15:50:36.475 [main] DEBUG org.hibernate.validator.internal.xml.config.ResourceLoaderHelper - Trying to load META-INF/validation.xml via TCCL
+15:50:36.478 [main] DEBUG org.hibernate.validator.internal.xml.config.ResourceLoaderHelper - Trying to load META-INF/validation.xml via Hibernate Validator's class loader
+15:50:36.481 [main] DEBUG org.hibernate.validator.internal.xml.config.ValidationXmlParser - No META-INF/validation.xml found. Using annotation based configuration only.
+15:50:36.492 [main] DEBUG org.hibernate.validator.internal.engine.resolver.TraversableResolvers - Cannot find javax.persistence.Persistence on classpath. Assuming non JPA 2 environment. All properties will per default be traversable.
+15:50:36.504 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000252: Using org.hibernate.validator.internal.engine.DefaultPropertyNodeNameProvider as property node name provider.
+15:50:36.509 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.springframework.validation.beanvalidation.LocaleContextMessageInterpolator as ValidatorFactory-scoped message interpolator.
+15:50:36.509 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.resolver.TraverseAllTraversableResolver as ValidatorFactory-scoped traversable resolver.
+15:50:36.509 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.util.ExecutableParameterNameProvider as ValidatorFactory-scoped parameter name provider.
+15:50:36.509 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.DefaultClockProvider as ValidatorFactory-scoped clock provider.
+15:50:36.510 [main] DEBUG org.hibernate.validator.internal.engine.ValidatorFactoryConfigurationHelper - HV000234: Using org.hibernate.validator.internal.engine.scripting.DefaultScriptEvaluatorFactory as ValidatorFactory-scoped script evaluator factory.
+15:50:36.512 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - 7 mappings in <unknown>
+15:50:36.556 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 2 ResponseBodyAdvice
+15:50:36.571 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 1 @ExceptionHandler, 2 ResponseBodyAdvice
+15:50:36.571 [main] INFO org.springframework.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+15:50:36.571 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet - Initializing Servlet ''
+15:50:36.571 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected AcceptHeaderLocaleResolver
+15:50:36.571 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected FixedThemeResolver
+15:50:36.572 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@68c34db2
+15:50:36.572 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Detected org.springframework.web.servlet.support.SessionFlashMapManager@7b95bdb0
+15:50:36.572 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+15:50:36.572 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet - Completed initialization in 1 ms
+15:50:36.573 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - POST "/internal/agent/vouchers/10/claim", parameters={}
+15:50:36.574 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping - Mapped to com.hmdp.internal.api.InternalAgentController#claim(Long, String, HttpServletRequest)
+15:50:36.576 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - Using @ExceptionHandler com.hmdp.internal.api.InternalApiExceptionAdvice#handleApi(InternalApiException)
+15:50:36.577 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor - Using 'application/json', given [*/*] and supported [application/json, application/*+json]
+15:50:36.577 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.HttpEntityMethodProcessor - Writing [InternalApiResponse(code=INVALID_ARGUMENT, message=写接口必须携带 Idempotency-Key, data=null, traceId=)]
+15:50:36.579 [main] DEBUG org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver - Resolved [com.hmdp.internal.api.InternalApiException: 写接口必须携带 Idempotency-Key]
+15:50:36.579 [main] DEBUG org.springframework.test.web.servlet.TestDispatcherServlet - Completed 400 BAD_REQUEST
+15:50:36.579 [main] DEBUG com.jayway.jsonpath.internal.path.CompiledPath - Evaluating path: $['code']
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6 s - in com.hmdp.internal.api.InternalAgentControllerContractTest
+[INFO] Running com.hmdp.internal.audit.AuditArgsSummarizerTest
+15:50:36.614 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.internal.audit.AuditArgsSummarizer@664db2ca] or target class [class com.hmdp.internal.audit.AuditArgsSummarizer] to value [com.fasterxml.jackson.databind.ObjectMapper@1491cd6c]
+15:50:36.693 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.internal.audit.AuditArgsSummarizer@4e67cfe1] or target class [class com.hmdp.internal.audit.AuditArgsSummarizer] to value [com.fasterxml.jackson.databind.ObjectMapper@55bf35e5]
+15:50:36.696 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.internal.audit.AuditArgsSummarizer@25567581] or target class [class com.hmdp.internal.audit.AuditArgsSummarizer] to value [com.fasterxml.jackson.databind.ObjectMapper@179ee36b]
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s - in com.hmdp.internal.audit.AuditArgsSummarizerTest
+[INFO] Running com.hmdp.internal.audit.ToolNameResolverTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s - in com.hmdp.internal.audit.ToolNameResolverTest
+[INFO] Running com.hmdp.internal.auth.DelegationTokenServiceTest
+15:50:37.343 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30517a57] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@3dde5f38]
+15:50:37.344 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30517a57] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:37.344 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30517a57] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:37.344 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30517a57] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:37.344 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30517a57] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:37.345 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30517a57] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 105856166]
+15:50:37.453 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@3df77dfa] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@721fc2e3]
+15:50:37.453 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@3df77dfa] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:37.453 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@3df77dfa] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [someone-else]
+15:50:37.453 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@3df77dfa] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:37.453 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@3df77dfa] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:37.453 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@3df77dfa] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 105856166]
+15:50:37.826 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@ce655b9] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@721fc2e3]
+15:50:37.827 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@ce655b9] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:37.827 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@ce655b9] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:37.827 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@ce655b9] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:37.827 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@ce655b9] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:37.827 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@ce655b9] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 105856166]
+15:50:37.903 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@e881e46] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@721fc2e3]
+15:50:37.903 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@e881e46] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [other-issuer]
+15:50:37.903 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@e881e46] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:37.903 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@e881e46] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:37.903 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@e881e46] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:37.904 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@e881e46] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 105856166]
+15:50:38.043 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2cea921a] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@65753724]
+15:50:38.043 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2cea921a] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:38.043 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2cea921a] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:38.043 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2cea921a] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:38.043 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2cea921a] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:38.044 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2cea921a] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 734097378]
+15:50:38.095 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@d66502] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@78545d40]
+15:50:38.096 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@d66502] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:38.096 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@d66502] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:38.096 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@d66502] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:38.096 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@d66502] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:38.096 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@d66502] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 877959545]
+15:50:38.169 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2707c790] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@7de3206d]
+15:50:38.170 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2707c790] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:38.170 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2707c790] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:38.170 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2707c790] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:38.170 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2707c790] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:38.170 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@2707c790] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 1844240889]
+15:50:38.259 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'jwtKeyPair' of type [null] on target object [com.hmdp.utils.JwtUtil@32b112a1] or target class [class com.hmdp.utils.JwtUtil] to value [java.security.KeyPair@5635bcd2]
+15:50:38.299 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@41582899] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@595814a1]
+15:50:38.299 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@41582899] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:38.300 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@41582899] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:38.300 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@41582899] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:38.300 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@41582899] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:38.300 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@41582899] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 2112194333]
+15:50:38.384 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@49d42faf] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@4948daec]
+15:50:38.384 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@49d42faf] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:38.384 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@49d42faf] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:38.384 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@49d42faf] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [-1]
+15:50:38.384 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@49d42faf] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:38.384 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@49d42faf] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 2112194333]
+15:50:38.478 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@1209a0f] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@696174d3]
+15:50:38.478 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@1209a0f] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:38.478 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@1209a0f] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:38.478 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@1209a0f] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:38.478 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@1209a0f] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:38.478 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@1209a0f] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 1718705321]
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.676 s - in com.hmdp.internal.auth.DelegationTokenServiceTest
+[INFO] Running com.hmdp.internal.auth.InternalAuthFilterTest
+15:50:38.597 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@520a95ff] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@30afb481]
+15:50:38.598 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@520a95ff] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:38.598 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@520a95ff] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:38.598 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@520a95ff] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:38.598 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@520a95ff] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:38.598 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@520a95ff] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 1549218345]
+15:50:38.599 [main] WARN com.hmdp.internal.auth.InternalAuthFilter - 内部鉴权失败 traceId= reason=MALFORMED message=委托令牌格式错误
+15:50:38.750 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@714f1a44] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@3c09a350]
+15:50:38.751 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@714f1a44] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:38.751 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@714f1a44] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:38.751 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@714f1a44] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:38.751 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@714f1a44] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:38.751 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@714f1a44] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 1495931010]
+15:50:38.764 [main] WARN com.hmdp.internal.auth.InternalAuthFilter - 内部鉴权失败 traceId= reason=MISSING message=缺少委托令牌
+15:50:38.825 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30c01c37] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@39a7eca5]
+15:50:38.825 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30c01c37] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:38.825 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30c01c37] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:38.825 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30c01c37] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:38.825 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30c01c37] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:38.825 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@30c01c37] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 1170032467]
+15:50:38.913 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'keyPair' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@c11332b] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [java.security.KeyPair@7e5e6573]
+15:50:38.913 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'issuer' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@c11332b] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-java]
+15:50:38.914 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'audience' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@c11332b] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [hmdp-agent-tools]
+15:50:38.914 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@c11332b] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [300]
+15:50:38.914 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'blacklistPrefix' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@c11332b] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [agent:test:blacklist:]
+15:50:38.914 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.auth.DelegationTokenService@c11332b] or target class [class com.hmdp.internal.auth.DelegationTokenService] to value [Mock for StringRedisTemplate, hashCode: 805659195]
+15:50:38.917 [main] WARN com.hmdp.internal.auth.InternalAuthFilter - 内部鉴权越权 traceId= sub=1 requested=2
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.43 s - in com.hmdp.internal.auth.InternalAuthFilterTest
+[INFO] Running com.hmdp.internal.auth.ScopeAuthInterceptorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s - in com.hmdp.internal.auth.ScopeAuthInterceptorTest
+[INFO] Running com.hmdp.internal.read.InternalAgentReadServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.223 s - in com.hmdp.internal.read.InternalAgentReadServiceTest
+[INFO] Running com.hmdp.internal.write.AgentIdempotencyServiceTest
+15:50:39.335 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@510e4d79] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [Mock for StringRedisTemplate, hashCode: 789359490]
+15:50:39.335 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@510e4d79] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [com.fasterxml.jackson.databind.ObjectMapper@7fcc3745]
+15:50:39.335 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@510e4d79] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [86400]
+15:50:39.335 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'lockTtlSeconds' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@510e4d79] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [60]
+15:50:39.432 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@1fb71788] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [Mock for StringRedisTemplate, hashCode: 147550597]
+15:50:39.432 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@1fb71788] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [com.fasterxml.jackson.databind.ObjectMapper@4dac40b]
+15:50:39.432 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@1fb71788] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [86400]
+15:50:39.436 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'lockTtlSeconds' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@1fb71788] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [60]
+15:50:39.437 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@b788dc2] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [Mock for StringRedisTemplate, hashCode: 1491894897]
+15:50:39.437 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@b788dc2] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [com.fasterxml.jackson.databind.ObjectMapper@a44effb]
+15:50:39.438 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@b788dc2] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [86400]
+15:50:39.438 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'lockTtlSeconds' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@b788dc2] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [60]
+15:50:39.458 [main] ERROR com.hmdp.internal.write.AgentIdempotencyService - 幂等存储不可用
+org.springframework.data.redis.RedisConnectionFailureException: down
+	at com.hmdp.internal.write.AgentIdempotencyService.find(AgentIdempotencyService.java:47)
+	at com.hmdp.internal.write.AgentIdempotencyServiceTest.lambda$redisFailureFailsClosed$1(AgentIdempotencyServiceTest.java:79)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:55)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:37)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:2952)
+	at com.hmdp.internal.write.AgentIdempotencyServiceTest.redisFailureFailsClosed(AgentIdempotencyServiceTest.java:78)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:149)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:140)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:84)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(ExecutableInvoker.java:115)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.lambda$invoke$0(ExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$6(TestMethodTestDescriptor.java:212)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:208)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:71)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:135)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:32)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:51)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:220)
+	at org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:188)
+	at org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:202)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:181)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+15:50:39.460 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@77ea960f] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [Mock for StringRedisTemplate, hashCode: 1595305774]
+15:50:39.460 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@77ea960f] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [com.fasterxml.jackson.databind.ObjectMapper@1ef93e01]
+15:50:39.460 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@77ea960f] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [86400]
+15:50:39.460 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'lockTtlSeconds' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@77ea960f] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [60]
+15:50:39.513 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stringRedisTemplate' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@72a33316] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [Mock for StringRedisTemplate, hashCode: 92262027]
+15:50:39.513 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'objectMapper' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@72a33316] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [com.fasterxml.jackson.databind.ObjectMapper@77204651]
+15:50:39.513 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'ttlSeconds' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@72a33316] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [86400]
+15:50:39.513 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'lockTtlSeconds' of type [null] on target object [com.hmdp.internal.write.AgentIdempotencyService@72a33316] or target class [class com.hmdp.internal.write.AgentIdempotencyService] to value [60]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.208 s - in com.hmdp.internal.write.AgentIdempotencyServiceTest
+[INFO] Running com.hmdp.internal.write.VoucherClaimServiceTest
+15:50:39.570 [main] INFO com.hmdp.internal.write.VoucherClaimService - 重复领取 userId=1 voucherId=10
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s - in com.hmdp.internal.write.VoucherClaimServiceTest
+[INFO] Running com.hmdp.mq.constant.MqConstantsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s - in com.hmdp.mq.constant.MqConstantsTest
+[INFO] Running com.hmdp.mq.consumer.AbstractEventConsumerTest
+15:50:39.816 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@43f99817] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [codec]
+15:50:39.816 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'consumeLogService' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@43f99817] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [consumeLogService]
+15:50:39.816 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'transactionTemplate' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@43f99817] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [transactionTemplate]
+15:50:39.817 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@43f99817] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [metrics]
+15:50:39.879 [main] DEBUG com.hmdp.mq.consumer.AbstractEventConsumer - 消息消费成功 group=test-group eventId=01M83P5DZ4BKXWTHGCDZ5T72V4 msgId=msg-1 cost=31ms
+15:50:39.884 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@2a6dbb7c] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [codec]
+15:50:39.884 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'consumeLogService' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@2a6dbb7c] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [consumeLogService]
+15:50:39.884 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'transactionTemplate' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@2a6dbb7c] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [transactionTemplate]
+15:50:39.884 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@2a6dbb7c] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [metrics]
+15:50:39.886 [main] INFO com.hmdp.mq.consumer.AbstractEventConsumer - 重复消息已跳过 group=test-group eventId=01M83P5E0DX1KN75E4P68TEP1S msgId=msg-1 traceId=null
+15:50:39.888 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@7eefaca0] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [codec]
+15:50:39.888 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'consumeLogService' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@7eefaca0] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [consumeLogService]
+15:50:39.888 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'transactionTemplate' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@7eefaca0] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [transactionTemplate]
+15:50:39.888 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer@7eefaca0] or target class [class com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer] to value [metrics]
+15:50:39.892 [main] ERROR com.hmdp.mq.consumer.AbstractEventConsumer - 消息消费失败 group=test-group eventId=01M83P5E0G0VRWDM8MTAMM8GB2 msgId=msg-1 reconsumeTimes=0 traceId=null
+java.lang.IllegalStateException: boom
+	at com.hmdp.mq.consumer.AbstractEventConsumerTest$TestConsumer.handle(AbstractEventConsumerTest.java:132)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.lambda$onMessage$0(AbstractEventConsumer.java:84)
+	at com.hmdp.mq.consumer.AbstractEventConsumerTest.lambda$setUp$0(AbstractEventConsumerTest.java:63)
+	at org.mockito.internal.stubbing.StubbedInvocationMatcher.answer(StubbedInvocationMatcher.java:39)
+	at org.mockito.internal.handler.MockHandlerImpl.handle(MockHandlerImpl.java:96)
+	at org.mockito.internal.handler.NullResultGuardian.handle(NullResultGuardian.java:29)
+	at org.mockito.internal.handler.InvocationNotifierHandler.handle(InvocationNotifierHandler.java:33)
+	at org.mockito.internal.creation.bytebuddy.MockMethodInterceptor.doIntercept(MockMethodInterceptor.java:61)
+	at org.mockito.internal.creation.bytebuddy.MockMethodInterceptor.doIntercept(MockMethodInterceptor.java:49)
+	at org.mockito.internal.creation.bytebuddy.MockMethodInterceptor$DispatcherDefaultingToRealMethod.interceptSuperCallable(MockMethodInterceptor.java:108)
+	at org.springframework.transaction.support.TransactionTemplate$MockitoMock$191228295.execute(Unknown Source)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:79)
+	at com.hmdp.mq.consumer.AbstractEventConsumerTest.lambda$businessFailureMarksFailedAndRethrows$1(AbstractEventConsumerTest.java:98)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:55)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:37)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:2952)
+	at com.hmdp.mq.consumer.AbstractEventConsumerTest.businessFailureMarksFailedAndRethrows(AbstractEventConsumerTest.java:98)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:686)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:149)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:140)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:84)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(ExecutableInvoker.java:115)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.lambda$invoke$0(ExecutableInvoker.java:105)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:104)
+	at org.junit.jupiter.engine.execution.ExecutableInvoker.invoke(ExecutableInvoker.java:98)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$6(TestMethodTestDescriptor.java:212)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:208)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:71)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:135)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:38)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$5(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$7(NodeTestTask.java:125)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:135)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:123)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:122)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:80)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:32)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:51)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:220)
+	at org.junit.platform.launcher.core.DefaultLauncher.lambda$execute$6(DefaultLauncher.java:188)
+	at org.junit.platform.launcher.core.DefaultLauncher.withInterceptedStreams(DefaultLauncher.java:202)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:181)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:128)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:150)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:124)
+	at org.apache.maven.surefire.booter.ForkedBooter.invokeProviderInSameClassLoader(ForkedBooter.java:384)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:345)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:126)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:418)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.153 s - in com.hmdp.mq.consumer.AbstractEventConsumerTest
+[INFO] Running com.hmdp.mq.event.EventEnvelopeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s - in com.hmdp.mq.event.EventEnvelopeTest
+[INFO] Running com.hmdp.mq.event.UlidTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s - in com.hmdp.mq.event.UlidTest
+[INFO] Running com.hmdp.mq.idempotent.MessageConsumeLogServiceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s - in com.hmdp.mq.idempotent.MessageConsumeLogServiceTest
+[INFO] Running com.hmdp.mq.outbox.OutboxPublisherRetryTest
+15:50:40.176 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'outboxMapper' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@24e2355c] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [outboxMapper]
+15:50:40.177 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'eventSender' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@24e2355c] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [com.hmdp.mq.outbox.OutboxPublisherRetryTest$StubSender@65503a26]
+15:50:40.177 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@24e2355c] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [codec]
+15:50:40.177 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'redisMutex' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@24e2355c] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [redisMutex]
+15:50:40.178 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@24e2355c] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [metrics]
+15:50:40.178 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'batchSize' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@24e2355c] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [20]
+15:50:40.178 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'baseRetrySeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@24e2355c] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [10]
+15:50:40.179 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'maxRetrySeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@24e2355c] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [600]
+15:50:40.179 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'maxRetryCount' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@24e2355c] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [3]
+15:50:40.179 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'lockTtlSeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@24e2355c] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [120]
+15:50:40.186 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'outboxMapper' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@12421766] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [outboxMapper]
+15:50:40.186 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'eventSender' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@12421766] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [com.hmdp.mq.outbox.OutboxPublisherRetryTest$StubSender@2e44cb34]
+15:50:40.186 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@12421766] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [codec]
+15:50:40.187 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'redisMutex' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@12421766] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [redisMutex]
+15:50:40.187 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@12421766] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [metrics]
+15:50:40.187 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'batchSize' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@12421766] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [20]
+15:50:40.187 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'baseRetrySeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@12421766] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [10]
+15:50:40.187 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'maxRetrySeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@12421766] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [600]
+15:50:40.187 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'maxRetryCount' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@12421766] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [3]
+15:50:40.187 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'lockTtlSeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@12421766] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [120]
+15:50:40.240 [main] INFO com.hmdp.mq.outbox.OutboxPublisher - outbox 本轮投递 1 条，剩余待发送 0 条
+15:50:40.242 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'outboxMapper' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@c30f26d] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [outboxMapper]
+15:50:40.242 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'eventSender' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@c30f26d] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [com.hmdp.mq.outbox.OutboxPublisherRetryTest$StubSender@5d74507c]
+15:50:40.242 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@c30f26d] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [codec]
+15:50:40.243 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'redisMutex' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@c30f26d] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [redisMutex]
+15:50:40.243 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@c30f26d] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [metrics]
+15:50:40.243 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'batchSize' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@c30f26d] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [20]
+15:50:40.243 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'baseRetrySeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@c30f26d] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [10]
+15:50:40.243 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'maxRetrySeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@c30f26d] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [600]
+15:50:40.243 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'maxRetryCount' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@c30f26d] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [3]
+15:50:40.243 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'lockTtlSeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@c30f26d] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [120]
+15:50:40.244 [main] ERROR com.hmdp.mq.outbox.OutboxPublisher - outbox 事件超过重试上限，停止投递 id=1 eventId=event-1 retry=3 lastOutcome=SendOutcome{status=SEND_FAILED, messageId=null, latencyMs=5, error=rejected}
+15:50:40.244 [main] INFO com.hmdp.mq.outbox.OutboxPublisher - outbox 本轮投递 1 条，剩余待发送 0 条
+15:50:40.246 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'outboxMapper' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@3ef46749] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [outboxMapper]
+15:50:40.246 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'eventSender' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@3ef46749] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [com.hmdp.mq.outbox.OutboxPublisherRetryTest$StubSender@40b54762]
+15:50:40.246 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@3ef46749] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [codec]
+15:50:40.246 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'redisMutex' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@3ef46749] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [redisMutex]
+15:50:40.246 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@3ef46749] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [metrics]
+15:50:40.246 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'batchSize' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@3ef46749] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [20]
+15:50:40.246 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'baseRetrySeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@3ef46749] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [10]
+15:50:40.246 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'maxRetrySeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@3ef46749] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [600]
+15:50:40.246 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'maxRetryCount' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@3ef46749] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [3]
+15:50:40.246 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'lockTtlSeconds' of type [null] on target object [com.hmdp.mq.outbox.OutboxPublisher@3ef46749] or target class [class com.hmdp.mq.outbox.OutboxPublisher] to value [120]
+15:50:40.247 [main] WARN com.hmdp.mq.outbox.OutboxPublisher - outbox 事件投递失败 id=1 eventId=event-1 retry=1 next=2026-11-23T15:50:50.247732 outcome=SendOutcome{status=SEND_UNKNOWN, messageId=null, latencyMs=5, error=broker down}
+15:50:40.248 [main] INFO com.hmdp.mq.outbox.OutboxPublisher - outbox 本轮投递 1 条，剩余待发送 0 条
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.195 s - in com.hmdp.mq.outbox.OutboxPublisherRetryTest
+[INFO] Running com.hmdp.mq.outbox.OutboxPublisherTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s - in com.hmdp.mq.outbox.OutboxPublisherTest
+[INFO] Running com.hmdp.mq.producer.MessageProducerTest
+15:50:40.455 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'rocketMQTemplate' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@1ce6a9bd] or target class [class com.hmdp.mq.producer.MessageProducer] to value [rocketMQTemplate]
+15:50:40.455 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@1ce6a9bd] or target class [class com.hmdp.mq.producer.MessageProducer] to value [com.hmdp.mq.support.MqJsonCodec@5100c143]
+15:50:40.456 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@1ce6a9bd] or target class [class com.hmdp.mq.producer.MessageProducer] to value [metrics]
+15:50:40.478 [main] WARN com.hmdp.mq.producer.MessageProducer - MQ 发送异常 topic=hmdp-user-behavior tag=VIEW key=user:1 traceId=trace-1 outcome=SendOutcome{status=SEND_UNKNOWN, messageId=null, latencyMs=21, error=org.springframework.messaging.MessagingException: timeout; nested exception is org.apache.rocketmq.remoting.exception.RemotingTimeoutException: 127.0.0.1}
+15:50:40.481 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'rocketMQTemplate' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@4caf875c] or target class [class com.hmdp.mq.producer.MessageProducer] to value [rocketMQTemplate]
+15:50:40.481 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@4caf875c] or target class [class com.hmdp.mq.producer.MessageProducer] to value [com.hmdp.mq.support.MqJsonCodec@5d15789f]
+15:50:40.481 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@4caf875c] or target class [class com.hmdp.mq.producer.MessageProducer] to value [metrics]
+15:50:43.409 [main] WARN com.hmdp.mq.producer.MessageProducer - MQ 发送异常 topic=hmdp-user-behavior tag=VIEW key=user:1 traceId=trace-1 outcome=SendOutcome{status=SEND_FAILED, messageId=null, latencyMs=1, error=MQBrokerException:CODE: 1  DESC: rejected
+For more information, please visit the url, http://rocketmq.apache.org/docs/faq/}
+15:50:43.410 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'rocketMQTemplate' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@120d13ae] or target class [class com.hmdp.mq.producer.MessageProducer] to value [rocketMQTemplate]
+15:50:43.410 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@120d13ae] or target class [class com.hmdp.mq.producer.MessageProducer] to value [com.hmdp.mq.support.MqJsonCodec@1aaaabd1]
+15:50:43.411 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@120d13ae] or target class [class com.hmdp.mq.producer.MessageProducer] to value [metrics]
+15:50:43.416 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'rocketMQTemplate' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@111cbcda] or target class [class com.hmdp.mq.producer.MessageProducer] to value [rocketMQTemplate]
+15:50:43.416 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'codec' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@111cbcda] or target class [class com.hmdp.mq.producer.MessageProducer] to value [com.hmdp.mq.support.MqJsonCodec@437c1a87]
+15:50:43.416 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.mq.producer.MessageProducer@111cbcda] or target class [class com.hmdp.mq.producer.MessageProducer] to value [metrics]
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.03 s - in com.hmdp.mq.producer.MessageProducerTest
+[INFO] Running com.hmdp.mq.RocketMqSmokeTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.007 s - in com.hmdp.mq.RocketMqSmokeTest
+[INFO] Running com.hmdp.seckill.SeckillCancelServiceTest
+15:50:43.704 [main] INFO com.hmdp.seckill.SeckillCancelService - 取消未支付订单 orderId=5 voucherId=100 userId=1 reason=PAY_TIMEOUT
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.148 s - in com.hmdp.seckill.SeckillCancelServiceTest
+[INFO] Running com.hmdp.seckill.SeckillReconcileServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s - in com.hmdp.seckill.SeckillReconcileServiceTest
+[INFO] Running com.hmdp.seckill.SeckillRequestStatusTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s - in com.hmdp.seckill.SeckillRequestStatusTest
+[INFO] Running com.hmdp.seckill.SeckillResultServiceTest
+15:50:43.763 [main] DEBUG com.hmdp.seckill.SeckillResultService - 结果查询（缓存） requestId=r-1 cachedStatus=CREATED returned=PAID
+15:50:43.767 [main] DEBUG com.hmdp.seckill.SeckillResultService - 结果查询不存在 requestId=r-4 user=1
+15:50:43.769 [main] DEBUG com.hmdp.seckill.SeckillResultService - 结果查询（DB） requestId=r-2 dbStatus=1 returned=CREATED
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s - in com.hmdp.seckill.SeckillResultServiceTest
+[INFO] Running com.hmdp.seckill.SeckillStockServiceTest
+15:50:43.791 [main] WARN com.hmdp.seckill.SeckillStockService - Redis 库存缺失，已按 MySQL 重建 voucherId=2 stock=7
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s - in com.hmdp.seckill.SeckillStockServiceTest
+[INFO] Running com.hmdp.seckill.VoucherOrderServiceImplTest
+15:50:43.961 [main] DEBUG org.apache.ibatis.logging.LogFactory - Logging initialized using 'class org.apache.ibatis.logging.slf4j.Slf4jImpl' adapter.
+15:50:43.981 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'redisService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@7cbfbcd1] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [redisService]
+15:50:43.981 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'seckillVoucherService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@7cbfbcd1] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [seckillVoucherService]
+15:50:43.981 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'requestService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@7cbfbcd1] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [requestService]
+15:50:43.981 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@7cbfbcd1] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [cacheService]
+15:50:43.981 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stockService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@7cbfbcd1] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [stockService]
+15:50:43.981 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'producer' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@7cbfbcd1] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [producer]
+15:50:43.982 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@7cbfbcd1] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [metrics]
+15:50:44.020 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'redisService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@665b441e] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [redisService]
+15:50:44.020 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'seckillVoucherService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@665b441e] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [seckillVoucherService]
+15:50:44.020 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'requestService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@665b441e] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [requestService]
+15:50:44.021 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@665b441e] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [cacheService]
+15:50:44.021 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stockService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@665b441e] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [stockService]
+15:50:44.021 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'producer' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@665b441e] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [producer]
+15:50:44.021 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@665b441e] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [metrics]
+15:50:44.024 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'redisService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@5db90818] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [redisService]
+15:50:44.025 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'seckillVoucherService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@5db90818] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [seckillVoucherService]
+15:50:44.025 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'requestService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@5db90818] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [requestService]
+15:50:44.025 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@5db90818] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [cacheService]
+15:50:44.025 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stockService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@5db90818] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [stockService]
+15:50:44.025 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'producer' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@5db90818] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [producer]
+15:50:44.026 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@5db90818] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [metrics]
+15:50:44.029 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'redisService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@342394b3] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [redisService]
+15:50:44.029 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'seckillVoucherService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@342394b3] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [seckillVoucherService]
+15:50:44.029 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'requestService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@342394b3] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [requestService]
+15:50:44.030 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@342394b3] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [cacheService]
+15:50:44.030 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stockService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@342394b3] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [stockService]
+15:50:44.030 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'producer' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@342394b3] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [producer]
+15:50:44.030 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@342394b3] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [metrics]
+15:50:44.068 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'redisService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@30333941] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [redisService]
+15:50:44.068 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'seckillVoucherService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@30333941] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [seckillVoucherService]
+15:50:44.068 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'requestService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@30333941] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [requestService]
+15:50:44.068 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@30333941] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [cacheService]
+15:50:44.068 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stockService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@30333941] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [stockService]
+15:50:44.068 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'producer' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@30333941] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [producer]
+15:50:44.068 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@30333941] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [metrics]
+15:50:44.072 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'redisService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@383e6734] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [redisService]
+15:50:44.072 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'seckillVoucherService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@383e6734] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [seckillVoucherService]
+15:50:44.072 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'requestService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@383e6734] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [requestService]
+15:50:44.073 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'cacheService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@383e6734] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [cacheService]
+15:50:44.073 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'stockService' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@383e6734] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [stockService]
+15:50:44.073 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'producer' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@383e6734] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [producer]
+15:50:44.073 [main] DEBUG org.springframework.test.util.ReflectionTestUtils - Setting field 'metrics' of type [null] on target object [com.hmdp.service.impl.VoucherOrderServiceImpl@383e6734] or target class [class com.hmdp.service.impl.VoucherOrderServiceImpl] to value [metrics]
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s - in com.hmdp.seckill.VoucherOrderServiceImplTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 100, Failures: 0, Errors: 0, Skipped: 2
+[INFO] 
+[WARNING] Could not delete temp directory /sessions/intelligent-determined-turing/mnt/hm-dianping/target/surefire because File /sessions/intelligent-determined-turing/mnt/hm-dianping/target/surefire/surefire_07998531160517660338tmp unable to be deleted.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  46.620 s
+[INFO] Finished at: 2026-11-23T15:50:44+08:00
+[INFO] ------------------------------------------------------------------------

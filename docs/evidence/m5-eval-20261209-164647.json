@@ -1,0 +1,674 @@
+{
+  "generatedAt": "2026-12-09T08:47:01.439451+00:00",
+  "config": {
+    "corpus": "D:\\BaiduNetdiskDownload\\资料\\hm-dianping\\agent\\evals\\corpus_m5.json",
+    "golden": "D:\\BaiduNetdiskDownload\\资料\\hm-dianping\\agent\\evals\\golden_m5.jsonl",
+    "corpusSha256": "623e5fd957ab83ef31a531db84c368c81e96f4bf20ed0caf6aa7d56c75e63f95",
+    "goldenSha256": "e6233e0f15811e70a2943b240d03fd1860931dace63145b5f78caf2f5ad99864",
+    "embedding": {
+      "mode": "mock",
+      "dimension": 1024,
+      "model": "mock-hash-1024"
+    },
+    "rerank": {
+      "mode": "mock",
+      "model": "mock-overlap"
+    },
+    "qdrantMode": "remote",
+    "collection": "hmdp_eval_v3_1024_next_1796806019658"
+  },
+  "metrics": {
+    "questions": 60,
+    "inScope": 48,
+    "recallAt5": 0.9792,
+    "mrr": 0.8085,
+    "ndcgAt10": 0.8573,
+    "citationAccuracy": 0.9792,
+    "citationMappingOk": true,
+    "retrievalP95Ms": 15.28,
+    "outOfScopeRefusalRate": 0.9167,
+    "rebuild": {
+      "documents": 48,
+      "chunks": 48,
+      "collection": "hmdp_eval_v3_1024_next_1796806019658",
+      "previousCollection": "hmdp_eval_v3_1024_next",
+      "points": 48,
+      "elapsedMs": 959,
+      "alias": "hmdp_eval_current"
+    }
+  },
+  "thresholds": {
+    "recallAt5": 0.8,
+    "citationAccuracy": 0.95,
+    "retrievalP95Ms": 300.0
+  },
+  "passed": true,
+  "byCategory": {
+    "area_cuisine_budget": {
+      "count": 12,
+      "recallAt5": 0.9167,
+      "mrr": 0.8036,
+      "citationAccuracy": 0.9167
+    },
+    "comparison": {
+      "count": 12,
+      "recallAt5": 1.0,
+      "mrr": 0.4722,
+      "citationAccuracy": 1.0
+    },
+    "signature_dish": {
+      "count": 12,
+      "recallAt5": 1.0,
+      "mrr": 1.0,
+      "citationAccuracy": 1.0
+    },
+    "voucher_rules": {
+      "count": 12,
+      "recallAt5": 1.0,
+      "mrr": 0.9583,
+      "citationAccuracy": 1.0
+    }
+  },
+  "details": [
+    {
+      "id": "m5-a-01",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-a-02",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-a-03",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.63093,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 2
+    },
+    {
+      "id": "m5-a-04",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.63093,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 2
+    },
+    {
+      "id": "m5-a-05",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.63093,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 2
+    },
+    {
+      "id": "m5-a-06",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-a-07",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-a-08",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-a-09",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-a-10",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-a-11",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-a-12",
+      "category": "area_cuisine_budget",
+      "recall_at_5": false,
+      "mrr": 0.14285714285714285,
+      "ndcg_at_10": 0.333333,
+      "citation_hit": false,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 7
+    },
+    {
+      "id": "m5-b-01",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.850345,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-02",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-03",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-04",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-05",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-06",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.806574,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-07",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-08",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-09",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-10",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.919721,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-11",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-b-12",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-c-01",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.693426,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 5,
+      "first_rank": 2
+    },
+    {
+      "id": "m5-c-02",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.650921,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 4,
+      "first_rank": 2
+    },
+    {
+      "id": "m5-c-03",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.3333333333333333,
+      "ndcg_at_10": 0.570642,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 3
+    },
+    {
+      "id": "m5-c-04",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.919721,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 6,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-c-05",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.3333333333333333,
+      "ndcg_at_10": 0.570642,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 3
+    },
+    {
+      "id": "m5-c-06",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.3333333333333333,
+      "ndcg_at_10": 0.524981,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 6,
+      "first_rank": 3
+    },
+    {
+      "id": "m5-c-07",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.693426,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 7,
+      "first_rank": 2
+    },
+    {
+      "id": "m5-c-08",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.650921,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 5,
+      "first_rank": 2
+    },
+    {
+      "id": "m5-c-09",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.60526,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 2
+    },
+    {
+      "id": "m5-c-10",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.3333333333333333,
+      "ndcg_at_10": 0.570642,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 7,
+      "first_rank": 3
+    },
+    {
+      "id": "m5-c-11",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.693426,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 2
+    },
+    {
+      "id": "m5-c-12",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.3333333333333333,
+      "ndcg_at_10": 0.570642,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 6,
+      "first_rank": 3
+    },
+    {
+      "id": "m5-d-01",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 4,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-d-02",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 4,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-d-03",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 1,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-d-04",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 3,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-d-05",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 3,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-d-06",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 3,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-d-07",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 5,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-d-08",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.63093,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 4,
+      "first_rank": 2
+    },
+    {
+      "id": "m5-d-09",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-d-10",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 1,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-d-11",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 1,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-d-12",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 1,
+      "first_rank": 1
+    },
+    {
+      "id": "m5-e-01",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    },
+    {
+      "id": "m5-e-02",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    },
+    {
+      "id": "m5-e-03",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    },
+    {
+      "id": "m5-e-04",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    },
+    {
+      "id": "m5-e-05",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    },
+    {
+      "id": "m5-e-06",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    },
+    {
+      "id": "m5-e-07",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    },
+    {
+      "id": "m5-e-08",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    },
+    {
+      "id": "m5-e-09",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 1
+    },
+    {
+      "id": "m5-e-10",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    },
+    {
+      "id": "m5-e-11",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    },
+    {
+      "id": "m5-e-12",
+      "category": "out_of_scope",
+      "refused": true,
+      "retrieved": 0
+    }
+  ]
+}

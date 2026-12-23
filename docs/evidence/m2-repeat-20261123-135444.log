@@ -1,0 +1,27 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261123135444
+用户名: QUENCHCCCC\86138
+RunAs 用户: QUENCHCCCC\86138
+配置名称: 
+计算机: QUENCHCCCC (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\scripts\verify-m2-g2.ps1 -Group repeat
+进程 ID: 33552
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[INFO] 证据日志：D:\BaiduNetdiskDownload\资料\hm-dianping\docs\evidence\m2-repeat-20261123-135444.log
+[INFO] == 1. 重复点击 ==
+[PASS] 10 次点击返回同一 requestId：01M83FH69ABFCGH3360CC31FTM
+[PASS] 数据库只有 1 个有效订单
+[PASS] Redis 库存 9（只扣一次）
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261123135454
+**********************

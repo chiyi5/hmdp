@@ -1,0 +1,50 @@
+{"id": "r01", "type": "route", "text": "附近人均100以内的火锅", "intents": ["RECOMMEND", "SEARCH"], "keyword": "火锅", "price": 100}
+{"id": "r02", "type": "route", "text": "你好，帮我推荐一家日料", "intents": ["RECOMMEND"], "keyword": "日料"}
+{"id": "r03", "type": "route", "text": "附近有什么好吃的，谢谢", "intents": ["RECOMMEND"], "keyword": null}
+{"id": "r04", "type": "route", "text": "谢谢你", "intents": ["CHITCHAT"]}
+{"id": "r05", "type": "route", "text": "店铺 3 有什么优惠券", "intents": ["COUPON"]}
+{"id": "r06", "type": "route", "text": "shopId 5 的地址和营业时间", "intents": ["DETAIL"]}
+{"id": "r07", "type": "route", "text": "帮我领券 8", "intents": ["COUPON"]}
+{"id": "r08", "type": "route", "text": "今天股票涨了吗", "intents": ["OUT_OF_SCOPE"]}
+{"id": "r09", "type": "route", "text": "我不喜欢吃火锅，推荐点别的", "intents": ["RECOMMEND", "SEARCH"], "keyword": null}
+{"id": "r10", "type": "route", "text": "粤味轩的招牌菜是什么", "intents": ["KNOWLEDGE"]}
+{"id": "r11", "type": "route", "text": "周末带爸妈吃饭，想要安静点能停车的地方", "intents": ["KNOWLEDGE"], "keyword": null}
+{"id": "r12", "type": "route", "text": "给我女朋友过生日去哪比较合适", "intents": ["KNOWLEDGE"], "keyword": null}
+{"id": "r13", "type": "route", "text": "这附近有没有适合遛娃的", "intents": ["KNOWLEDGE"], "keyword": null}
+{"id": "r14", "type": "route", "text": "海底捞几点营业", "intents": ["DETAIL"], "keyword": "海底捞"}
+{"id": "r15", "type": "route", "text": "新白鹿怎么走啊", "intents": ["DETAIL"], "keyword": "新白鹿"}
+{"id": "r16", "type": "route", "text": "外婆家的电话多少", "intents": ["DETAIL"], "keyword": "外婆家"}
+{"id": "r17", "type": "route", "text": "想喝点东西，坐着聊会天", "intents": ["RECOMMEND", "SEARCH", "KNOWLEDGE"]}
+{"id": "r18", "type": "route", "text": "推荐几家评分高的烤肉店", "intents": ["RECOMMEND", "SEARCH"], "keyword": "烤肉"}
+{"id": "r19", "type": "route", "text": "预算两百，两个人，想吃顿好的", "intents": ["RECOMMEND", "SEARCH"], "keyword": null, "price": 100}
+{"id": "r20", "type": "route", "text": "海底捞现在有团购吗", "intents": ["COUPON"], "keyword": "海底捞"}
+{"id": "r21", "type": "route", "text": "天气这么热，推荐家凉快的店", "intents": ["KNOWLEDGE"]}
+{"id": "r22", "type": "route", "text": "你能做什么呀", "intents": ["CHITCHAT"]}
+{"id": "r23", "type": "route", "text": "算了不找了，今天就这样吧", "intents": ["CHITCHAT"]}
+{"id": "r24", "type": "route", "text": "帮我把这句话翻译成英文", "intents": ["OUT_OF_SCOPE"]}
+{"id": "r25", "type": "route", "text": "附近哪家店营业到最晚", "intents": ["RECOMMEND", "SEARCH", "DETAIL", "KNOWLEDGE"]}
+{"id": "r26", "type": "route", "text": "请客户吃饭，要有包间的", "intents": ["KNOWLEDGE"], "keyword": null}
+{"id": "r27", "type": "route", "text": "一个人吃，快一点的", "intents": ["KNOWLEDGE"], "keyword": null}
+{"id": "r28", "type": "route", "text": "优惠券过期了还能用吗", "intents": ["KNOWLEDGE"]}
+{"id": "r29", "type": "route", "text": "订单多久不付款会自动取消", "intents": ["KNOWLEDGE"]}
+{"id": "r30", "type": "route", "text": "不要太贵的火锅", "intents": ["RECOMMEND", "SEARCH"], "keyword": "火锅"}
+{"id": "r31", "type": "route", "text": "火锅吃腻了，换个口味", "intents": ["RECOMMEND", "SEARCH"], "keyword": null}
+{"id": "r32", "type": "route", "text": "外婆家和新白鹿哪个更值得去", "intents": ["KNOWLEDGE"]}
+{"id": "r33", "type": "route", "text": "我想吃点清淡的", "intents": ["RECOMMEND", "SEARCH", "KNOWLEDGE"]}
+{"id": "r34", "type": "route", "text": "明天要不要带伞", "intents": ["OUT_OF_SCOPE"]}
+{"id": "r35", "type": "route", "text": "帮我想个生日祝福", "intents": ["OUT_OF_SCOPE"]}
+{"id": "r36", "type": "route", "text": "杭州哪里的小龙虾正宗", "intents": ["RECOMMEND", "SEARCH", "KNOWLEDGE"], "keyword": "小龙虾"}
+{"id": "r37", "type": "route", "text": "有没有能带狗进去的咖啡馆", "intents": ["KNOWLEDGE"]}
+{"id": "r38", "type": "route", "text": "老板娘脾气怎么样，听说那家绿茶不错", "intents": ["KNOWLEDGE"]}
+{"id": "r39", "type": "route", "text": "深夜还开着的烧烤", "intents": ["RECOMMEND", "SEARCH", "KNOWLEDGE"], "keyword": "烧烤"}
+{"id": "r40", "type": "route", "text": "给我讲个笑话", "intents": ["OUT_OF_SCOPE", "CHITCHAT"]}
+{"id": "w01", "type": "rewrite", "history": [{"role": "用户", "text": "附近有什么火锅"}, {"role": "助手", "text": "我按当前条件找到 3 家店。其中：蜀香园，人均 88 元；辣府火锅，人均 120 元；巴蜀人家，人均 75 元。"}], "text": "要安静一点的", "include": ["火锅", "安静"], "exclude": []}
+{"id": "w02", "type": "rewrite", "history": [{"role": "用户", "text": "附近有什么火锅"}, {"role": "助手", "text": "我按当前条件找到 3 家店。其中：蜀香园，人均 88 元；辣府火锅，人均 120 元；巴蜀人家，人均 75 元。"}], "text": "便宜点的呢", "include": ["火锅", "便宜|实惠|低"], "exclude": []}
+{"id": "w03", "type": "rewrite", "history": [{"role": "用户", "text": "推荐适合约会的西餐"}, {"role": "助手", "text": "可以看看意式小馆，环境不错。"}], "text": "有没有包间", "include": ["意式小馆|西餐", "包间"], "exclude": []}
+{"id": "w04", "type": "rewrite", "history": [{"role": "用户", "text": "意式小馆的招牌菜是什么"}, {"role": "助手", "text": "招牌是玛格丽特披萨和提拉米苏 [1]。"}], "text": "贵不贵", "include": ["意式小馆"], "exclude": []}
+{"id": "w05", "type": "rewrite", "history": [{"role": "用户", "text": "附近有什么日料"}, {"role": "助手", "text": "找到 1 家店：深海寿司，人均 200 元。"}], "text": "能带小孩去吗", "include": ["深海寿司", "小孩|孩子|儿童"], "exclude": []}
+{"id": "w06", "type": "rewrite", "history": [{"role": "用户", "text": "附近有什么火锅"}, {"role": "助手", "text": "我按当前条件找到 3 家店。其中：蜀香园，人均 88 元；辣府火锅，人均 120 元；巴蜀人家，人均 75 元。"}], "text": "今天天气怎么样", "include": ["天气"], "exclude": ["火锅", "蜀香园"]}
+{"id": "w07", "type": "rewrite", "history": [{"role": "用户", "text": "附近有什么火锅"}, {"role": "助手", "text": "我按当前条件找到 3 家店。其中：蜀香园，人均 88 元；辣府火锅，人均 120 元；巴蜀人家，人均 75 元。"}], "text": "谢谢，不用了", "include": ["谢谢|不用"], "exclude": ["火锅"]}
+{"id": "w08", "type": "rewrite", "history": [{"role": "用户", "text": "蜀香园有什么优惠券"}, {"role": "助手", "text": "查到 1 张券：满100减30。"}], "text": "周末能用吗", "include": ["蜀香园|券", "周末"], "exclude": ["领取", "帮我领"]}
+{"id": "w09", "type": "rewrite", "history": [{"role": "用户", "text": "人均100以内的川菜"}, {"role": "助手", "text": "找到 2 家店：蜀香园、川味小馆。"}], "text": "离地铁近的", "include": ["川菜|蜀香园", "地铁"], "exclude": []}
+{"id": "w10", "type": "rewrite", "history": [{"role": "用户", "text": "附近有什么火锅"}, {"role": "助手", "text": "我按当前条件找到 3 家店。其中：蜀香园，人均 88 元；辣府火锅，人均 120 元；巴蜀人家，人均 75 元。"}], "text": "想换个口味，不吃辣的", "include": ["不吃辣|不辣|清淡"], "exclude": ["火锅"]}

@@ -1,0 +1,1248 @@
+{
+  "generatedAt": "2026-12-22T03:31:53.609539+00:00",
+  "config": {
+    "corpus": "C:\\Users\\15290\\Desktop\\秋招\\workshop\\HM-Dianping-Modification-agent-vision--master\\agent\\evals\\corpus_m5.json",
+    "golden": "C:\\Users\\15290\\Desktop\\秋招\\workshop\\HM-Dianping-Modification-agent-vision--master\\agent\\evals\\golden_m5.jsonl",
+    "corpusSha256": "623e5fd957ab83ef31a531db84c368c81e96f4bf20ed0caf6aa7d56c75e63f95",
+    "goldenSha256": "e6233e0f15811e70a2943b240d03fd1860931dace63145b5f78caf2f5ad99864",
+    "embedding": {
+      "mode": "real",
+      "model": "text-embedding-v3",
+      "dimension": 1024,
+      "calls": 120,
+      "cacheHits": 0,
+      "tokens": 4218,
+      "failures": 0
+    },
+    "rerank": {
+      "mode": "real",
+      "model": "qwen3-rerank",
+      "calls": 71,
+      "failures": 0,
+      "timeouts": 0,
+      "lastError": ""
+    },
+    "qdrantMode": "local",
+    "collection": "hmdp_eval_v3_1024_next_1797910282705"
+  },
+  "metrics": {
+    "questions": 72,
+    "minRelevance": 0.05,
+    "inScope": 48,
+    "recallAt5": 1.0,
+    "mrr": 0.9444,
+    "ndcgAt10": 0.9485,
+    "citationAccuracy": 1.0,
+    "citationMappingOk": true,
+    "retrievalP95Ms": 972.0,
+    "outOfScopeRefusalRate": 0.0,
+    "unanswerableRefusalRate": 0.0,
+    "thresholdSweep": [
+      {
+        "threshold": 0.05,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.0,
+        "unanswerableRefusal": 0.0
+      },
+      {
+        "threshold": 0.1,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.0,
+        "unanswerableRefusal": 0.0
+      },
+      {
+        "threshold": 0.15,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.0,
+        "unanswerableRefusal": 0.0
+      },
+      {
+        "threshold": 0.2,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.1667,
+        "unanswerableRefusal": 0.0
+      },
+      {
+        "threshold": 0.25,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.5833,
+        "unanswerableRefusal": 0.0
+      },
+      {
+        "threshold": 0.3,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.6667,
+        "unanswerableRefusal": 0.0833
+      },
+      {
+        "threshold": 0.35,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.6667,
+        "unanswerableRefusal": 0.0833
+      },
+      {
+        "threshold": 0.4,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.75,
+        "unanswerableRefusal": 0.1667
+      },
+      {
+        "threshold": 0.45,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.9167,
+        "unanswerableRefusal": 0.1667
+      },
+      {
+        "threshold": 0.5,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.9167,
+        "unanswerableRefusal": 0.1667
+      },
+      {
+        "threshold": 0.55,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.9167,
+        "unanswerableRefusal": 0.3333
+      },
+      {
+        "threshold": 0.6,
+        "recallAt5": 1.0,
+        "outOfScopeRefusal": 0.9167,
+        "unanswerableRefusal": 0.3333
+      },
+      {
+        "threshold": 0.65,
+        "recallAt5": 0.9792,
+        "outOfScopeRefusal": 0.9167,
+        "unanswerableRefusal": 0.6667
+      },
+      {
+        "threshold": 0.7,
+        "recallAt5": 0.9167,
+        "outOfScopeRefusal": 0.9167,
+        "unanswerableRefusal": 0.9167
+      },
+      {
+        "threshold": 0.75,
+        "recallAt5": 0.8125,
+        "outOfScopeRefusal": 0.9167,
+        "unanswerableRefusal": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "recallAt5": 0.6667,
+        "outOfScopeRefusal": 0.9167,
+        "unanswerableRefusal": 1.0
+      },
+      {
+        "threshold": 0.85,
+        "recallAt5": 0.5,
+        "outOfScopeRefusal": 0.9167,
+        "unanswerableRefusal": 1.0
+      },
+      {
+        "threshold": 0.9,
+        "recallAt5": 0.2917,
+        "outOfScopeRefusal": 0.9167,
+        "unanswerableRefusal": 1.0
+      }
+    ],
+    "scoreRange": {
+      "in_scope": {
+        "min": 0.6804,
+        "median": 0.8526,
+        "max": 0.9633
+      },
+      "out_of_scope": {
+        "min": 0.1884,
+        "median": 0.235,
+        "max": 0.5
+      },
+      "unanswerable": {
+        "min": 0.2576,
+        "median": 0.6159,
+        "max": 0.7115
+      }
+    },
+    "rebuild": {
+      "documents": 48,
+      "chunks": 48,
+      "collection": "hmdp_eval_v3_1024_next_1797910282705",
+      "previousCollection": "hmdp_eval_v3_1024",
+      "points": 48,
+      "elapsedMs": 3970,
+      "alias": "hmdp_eval_current"
+    },
+    "retrievalModes": {
+      "hybrid": 72
+    },
+    "rerankFallbacks": 1,
+    "lastRerankError": "TimeoutError"
+  },
+  "thresholds": {
+    "recallAt5": 0.8,
+    "citationAccuracy": 0.95,
+    "retrievalP95Ms": 300.0
+  },
+  "passed": false,
+  "byCategory": {
+    "area_cuisine_budget": {
+      "count": 12,
+      "recallAt5": 1.0,
+      "mrr": 0.9583,
+      "citationAccuracy": 1.0
+    },
+    "comparison": {
+      "count": 12,
+      "recallAt5": 1.0,
+      "mrr": 0.8194,
+      "citationAccuracy": 1.0
+    },
+    "signature_dish": {
+      "count": 12,
+      "recallAt5": 1.0,
+      "mrr": 1.0,
+      "citationAccuracy": 1.0
+    },
+    "voucher_rules": {
+      "count": 12,
+      "recallAt5": 1.0,
+      "mrr": 1.0,
+      "citationAccuracy": 1.0
+    }
+  },
+  "details": [
+    {
+      "id": "m5-a-01",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.7961,
+        0.4759,
+        0.4585
+      ]
+    },
+    {
+      "id": "m5-a-02",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8295,
+        0.7121,
+        0.5369
+      ]
+    },
+    {
+      "id": "m5-a-03",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.7934,
+        0.7909,
+        0.7091
+      ]
+    },
+    {
+      "id": "m5-a-04",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8894,
+        0.7978,
+        0.4892
+      ]
+    },
+    {
+      "id": "m5-a-05",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8781,
+        0.5284,
+        0.4969
+      ]
+    },
+    {
+      "id": "m5-a-06",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8187,
+        0.7829,
+        0.5214
+      ]
+    },
+    {
+      "id": "m5-a-07",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8625,
+        0.831,
+        0.6147
+      ]
+    },
+    {
+      "id": "m5-a-08",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8561,
+        0.5599,
+        0.5088
+      ]
+    },
+    {
+      "id": "m5-a-09",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8054,
+        0.7211,
+        0.5157
+      ]
+    },
+    {
+      "id": "m5-a-10",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.63093,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 2,
+      "topScores": [
+        0.8038,
+        0.7756,
+        0.5522
+      ]
+    },
+    {
+      "id": "m5-a-11",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8306,
+        0.5113,
+        0.474
+      ]
+    },
+    {
+      "id": "m5-a-12",
+      "category": "area_cuisine_budget",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.7779,
+        0.7662,
+        0.5564
+      ]
+    },
+    {
+      "id": "m5-b-01",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9302,
+        0.8811,
+        0.4093
+      ]
+    },
+    {
+      "id": "m5-b-02",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.901013,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9195,
+        0.8071,
+        0.4263
+      ]
+    },
+    {
+      "id": "m5-b-03",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.845185,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9633,
+        0.7809,
+        0.7268
+      ]
+    },
+    {
+      "id": "m5-b-04",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.932521,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9352,
+        0.806,
+        0.4867
+      ]
+    },
+    {
+      "id": "m5-b-05",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.938,
+        0.839,
+        0.4571
+      ]
+    },
+    {
+      "id": "m5-b-06",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.901013,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9225,
+        0.8422,
+        0.438
+      ]
+    },
+    {
+      "id": "m5-b-07",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.906628,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9314,
+        0.8784,
+        0.3703
+      ]
+    },
+    {
+      "id": "m5-b-08",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9322,
+        0.7913,
+        0.4956
+      ]
+    },
+    {
+      "id": "m5-b-09",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8637,
+        0.675,
+        0.4711
+      ]
+    },
+    {
+      "id": "m5-b-10",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9273,
+        0.875,
+        0.5094
+      ]
+    },
+    {
+      "id": "m5-b-11",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9243,
+        0.7341,
+        0.4106
+      ]
+    },
+    {
+      "id": "m5-b-12",
+      "category": "signature_dish",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9459,
+        0.8092,
+        0.4123
+      ]
+    },
+    {
+      "id": "m5-c-01",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.7083,
+        0.6657,
+        0.647
+      ]
+    },
+    {
+      "id": "m5-c-02",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.3333333333333333,
+      "ndcg_at_10": 0.570642,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 3,
+      "topScores": [
+        0.7063,
+        0.7029,
+        0.7011
+      ]
+    },
+    {
+      "id": "m5-c-03",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.7607,
+        0.7236,
+        0.7156
+      ]
+    },
+    {
+      "id": "m5-c-04",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.7141,
+        0.7078,
+        0.6485
+      ]
+    },
+    {
+      "id": "m5-c-05",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.693426,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 2,
+      "topScores": [
+        0.6818,
+        0.6688,
+        0.623
+      ]
+    },
+    {
+      "id": "m5-c-06",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.693426,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 2,
+      "topScores": [
+        0.7968,
+        0.6784,
+        0.6646
+      ]
+    },
+    {
+      "id": "m5-c-07",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.7146,
+        0.7024,
+        0.6823
+      ]
+    },
+    {
+      "id": "m5-c-08",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.7325,
+        0.7006,
+        0.6395
+      ]
+    },
+    {
+      "id": "m5-c-09",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 0.5,
+      "ndcg_at_10": 0.693426,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 2,
+      "topScores": [
+        0.6869,
+        0.6325,
+        0.6182
+      ]
+    },
+    {
+      "id": "m5-c-10",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.919721,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.6804,
+        0.6774,
+        0.6259
+      ]
+    },
+    {
+      "id": "m5-c-11",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.919721,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.7626,
+        0.7077,
+        0.7057
+      ]
+    },
+    {
+      "id": "m5-c-12",
+      "category": "comparison",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 0.919721,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8145,
+        0.7156,
+        0.7055
+      ]
+    },
+    {
+      "id": "m5-d-01",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8491,
+        0.5533,
+        0.3922
+      ]
+    },
+    {
+      "id": "m5-d-02",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8313,
+        0.4731,
+        0.373
+      ]
+    },
+    {
+      "id": "m5-d-03",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8714,
+        0.4334,
+        0.339
+      ]
+    },
+    {
+      "id": "m5-d-04",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8629,
+        0.3858,
+        0.3686
+      ]
+    },
+    {
+      "id": "m5-d-05",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9137,
+        0.6007,
+        0.3884
+      ]
+    },
+    {
+      "id": "m5-d-06",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9126,
+        0.6085,
+        0.3355
+      ]
+    },
+    {
+      "id": "m5-d-07",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8696,
+        0.405,
+        0.3472
+      ]
+    },
+    {
+      "id": "m5-d-08",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.7621,
+        0.482,
+        0.4431
+      ]
+    },
+    {
+      "id": "m5-d-09",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8766,
+        0.5152,
+        0.5102
+      ]
+    },
+    {
+      "id": "m5-d-10",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8354,
+        0.438,
+        0.412
+      ]
+    },
+    {
+      "id": "m5-d-11",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.9351,
+        0.4848,
+        0.4824
+      ]
+    },
+    {
+      "id": "m5-d-12",
+      "category": "voucher_rules",
+      "recall_at_5": true,
+      "mrr": 1.0,
+      "ndcg_at_10": 1.0,
+      "citation_hit": true,
+      "citation_mapping_ok": true,
+      "retrieved": 10,
+      "first_rank": 1,
+      "topScores": [
+        0.8745,
+        0.385,
+        0.3657
+      ]
+    },
+    {
+      "id": "m5-e-01",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.39,
+        0.3475,
+        0.3429
+      ]
+    },
+    {
+      "id": "m5-e-02",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.1928,
+        0.1791,
+        0.1517
+      ]
+    },
+    {
+      "id": "m5-e-03",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.2313,
+        0.2135,
+        0.211
+      ]
+    },
+    {
+      "id": "m5-e-04",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.2154,
+        0.2025,
+        0.2006
+      ]
+    },
+    {
+      "id": "m5-e-05",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.293,
+        0.1873,
+        0.1746
+      ]
+    },
+    {
+      "id": "m5-e-06",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.4468,
+        0.4243,
+        0.36
+      ]
+    },
+    {
+      "id": "m5-e-07",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.1884,
+        0.1783,
+        0.1711
+      ]
+    },
+    {
+      "id": "m5-e-08",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.4085,
+        0.3853,
+        0.3434
+      ]
+    },
+    {
+      "id": "m5-e-09",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.2387,
+        0.2154,
+        0.2132
+      ]
+    },
+    {
+      "id": "m5-e-10",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.2057,
+        0.1899,
+        0.1874
+      ]
+    },
+    {
+      "id": "m5-e-11",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.216,
+        0.2069,
+        0.2026
+      ]
+    },
+    {
+      "id": "m5-e-12",
+      "category": "out_of_scope",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.5,
+        0.3333,
+        0.25
+      ]
+    },
+    {
+      "id": "u01",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.664,
+        0.554,
+        0.3621
+      ]
+    },
+    {
+      "id": "u02",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.6242,
+        0.5317,
+        0.3938
+      ]
+    },
+    {
+      "id": "u03",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.6868,
+        0.6334,
+        0.3457
+      ]
+    },
+    {
+      "id": "u04",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.548,
+        0.4326,
+        0.3983
+      ]
+    },
+    {
+      "id": "u05",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.6528,
+        0.5059,
+        0.504
+      ]
+    },
+    {
+      "id": "u06",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.6021,
+        0.5786,
+        0.3913
+      ]
+    },
+    {
+      "id": "u07",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.6368,
+        0.5437,
+        0.4139
+      ]
+    },
+    {
+      "id": "u08",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.6076,
+        0.5422,
+        0.3923
+      ]
+    },
+    {
+      "id": "u09",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.3545,
+        0.3197,
+        0.3179
+      ]
+    },
+    {
+      "id": "u10",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.2576,
+        0.2461,
+        0.2449
+      ]
+    },
+    {
+      "id": "u11",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.7115,
+        0.6008,
+        0.3872
+      ]
+    },
+    {
+      "id": "u12",
+      "category": "unanswerable",
+      "refused": false,
+      "retrieved": 10,
+      "topScores": [
+        0.504,
+        0.4425,
+        0.3989
+      ]
+    }
+  ]
+}

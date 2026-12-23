@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://hmdp.local/contracts/sse-events.schema.json",
+  "title": "HMDP Agent SSE Stream Event Contract",
+  "definitions": {
+    "bff_meta": {
+      "type": "object",
+      "required": ["traceId", "sessionId", "messageId"],
+      "properties": {
+        "traceId": { "type": "string", "minLength": 1 },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "messageId": { "type": "string", "minLength": 1 }
+      }
+    },
+    "python_meta": {
+      "type": "object",
+      "required": ["trace_id", "session_id", "user_id", "message_id"],
+      "properties": {
+        "trace_id": { "type": "string", "minLength": 1 },
+        "session_id": { "type": "string", "minLength": 1 },
+        "user_id": { "type": "integer", "minimum": 1 },
+        "message_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "tool_start": {
+      "type": "object",
+      "required": ["tool"],
+      "properties": {
+        "tool": { "type": "string", "minLength": 1 },
+        "arguments": { "type": ["object", "null"] }
+      }
+    },
+    "tool_end": {
+      "type": "object",
+      "required": ["tool", "ok"],
+      "properties": {
+        "tool": { "type": "string", "minLength": 1 },
+        "ok": { "type": "boolean" },
+        "latencyMs": { "type": ["integer", "number", "null"] },
+        "code": { "type": ["string", "null"] }
+      }
+    },
+    "card": {
+      "type": "object",
+      "required": ["cardType"],
+      "properties": {
+        "cardType": {
+          "type": "string",
+          "enum": ["shop_list", "shop_detail", "voucher_list", "voucher_result", "order_status"]
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["index", "title"],
+            "properties": {
+              "index": { "type": "integer", "minimum": 1 },
+              "title": { "type": "string" },
+              "docType": { "type": ["string", "null"] },
+              "url": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "need_confirm": {
+      "type": "object",
+      "required": ["actionId", "tool", "summary", "expiresIn"],
+      "properties": {
+        "actionId": { "type": "string", "minLength": 1 },
+        "tool": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "expiresIn": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "delta": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": { "type": "string" }
+      }
+    },
+    "done": {
+      "type": "object",
+      "required": ["messageId", "finishReason"],
+      "properties": {
+        "messageId": { "type": "string", "minLength": 1 },
+        "finishReason": { "type": "string", "minLength": 1 },
+        "usage": {
+          "type": ["object", "null"],
+          "properties": {
+            "input": { "type": "integer", "minimum": 0 },
+            "output": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["code", "message", "retryable"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "retryable": { "type": "boolean" }
+      }
+    }
+  }
+}

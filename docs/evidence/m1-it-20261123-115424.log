@@ -1,0 +1,332 @@
+﻿mvn.cmd : WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+所在位置 D:\BaiduNetdiskDownload\资料\hm-dianping\scripts\run-m1-it.ps1:106 字符: 15
++     $output = & $mvn test "-Dtest=$TestClass" 2>&1
++               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A term...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C
+:/Program%20Files/JetBrains/IntelliJ%20IDEA%202026.1.3/plugins/maven/lib/maven3/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< com.hmdp:hm-dianping >------------------------
+[INFO] Building hm-dianping 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.1.0:resources (default-resources) @ hm-dianping ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] Copying 8 resources
+[INFO] 
+[INFO] --- compiler:3.8.1:compile (default-compile) @ hm-dianping ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 112 source files to D:\BaiduNetdiskDownload\资料\hm-dianping\target\classes
+[INFO] /D:/BaiduNetdiskDownload/资料/hm-dianping/src/main/java/com/hmdp/mq/dlq/DeadLetterService.java: D:\BaiduNetdiskDownload\资料\hm-dianping\src\main\java\com\hmdp\mq\dlq\DeadLetterService.java使用或覆盖了已过时的 API。
+[INFO] /D:/BaiduNetdiskDownload/资料/hm-dianping/src/main/java/com/hmdp/mq/dlq/DeadLetterService.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /D:/BaiduNetdiskDownload/资料/hm-dianping/src/main/java/com/hmdp/service/impl/ShopServiceImpl.java: D:\BaiduNetdiskDownload\资料\hm-dianping\src\main\java\com\hmdp\service\impl\ShopServiceImpl.java使用了未经检查或不安全的操作。
+[INFO] /D:/BaiduNetdiskDownload/资料/hm-dianping/src/main/java/com/hmdp/service/impl/ShopServiceImpl.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- resources:3.1.0:testResources (default-testResources) @ hm-dianping ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 1 resource
+[INFO] 
+[INFO] --- compiler:3.8.1:testCompile (default-testCompile) @ hm-dianping ---
+[INFO] Changes detected - recompiling the module!
+[INFO] Compiling 14 source files to D:\BaiduNetdiskDownload\资料\hm-dianping\target\test-classes
+[INFO] /D:/BaiduNetdiskDownload/资料/hm-dianping/src/test/java/com/hmdp/mq/it/MqReliabilityIT.java: D:\BaiduNetdiskDownload\资料\hm-dianping\src\test\java\com\hmdp\mq\it\MqReliabilityIT.java使用或覆盖了已过时的 API。
+[INFO] /D:/BaiduNetdiskDownload/资料/hm-dianping/src/test/java/com/hmdp/mq/it/MqReliabilityIT.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /D:/BaiduNetdiskDownload/资料/hm-dianping/src/test/java/com/hmdp/mq/consumer/AbstractEventConsumerTest.java: 某些输入文件使用了未经检查或不安全的操作。
+[INFO] /D:/BaiduNetdiskDownload/资料/hm-dianping/src/test/java/com/hmdp/mq/consumer/AbstractEventConsumerTest.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] --- surefire:2.22.2:test (default-test) @ hm-dianping ---
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.hmdp.mq.it.MqReliabilityIT
+11:54:05.952 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating CacheAwareContextLoaderDelegate from class [org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate]
+11:54:05.960 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating BootstrapContext using constructor [public org.springframework.test.context.support.DefaultBootstrapContext(java.lang.Class,org.springframework.test.context.CacheAwareContextLoaderDelegate)]
+11:54:05.986 [main] DEBUG org.springframework.test.context.BootstrapUtils - Instantiating TestContextBootstrapper for test class [com.hmdp.mq.it.MqReliabilityIT] from class [org.springframework.boot.test.context.SpringBootTestContextBootstrapper]
+11:54:05.997 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.hmdp.mq.it.MqReliabilityIT], using SpringBootContextLoader
+11:54:06.000 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.hmdp.mq.it.MqReliabilityIT]: class path resource [com/hmdp/mq/it/MqReliabilityIT-context.xml] does not exist
+11:54:06.000 [main] DEBUG org.springframework.test.context.support.AbstractContextLoader - Did not detect default resource location for test class [com.hmdp.mq.it.MqReliabilityIT]: class path resource [com/hmdp/mq/it/MqReliabilityITContext.groovy] does not exist
+11:54:06.000 [main] INFO org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.hmdp.mq.it.MqReliabilityIT]: no resource found for suffixes {-context.xml, Context.groovy}.
+11:54:06.006 [main] DEBUG org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Ignoring class [com.hmdp.mq.it.MqReliabilityIT$EventsConsumer]; it must be static, non-private, non-final, and annotated with @Configuration to be considered a default configuration class.
+11:54:06.007 [main] DEBUG org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Ignoring class [com.hmdp.mq.it.MqReliabilityIT$DuplicateConsumer]; it must be static, non-private, non-final, and annotated with @Configuration to be considered a default configuration class.
+11:54:06.007 [main] DEBUG org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Ignoring class [com.hmdp.mq.it.MqReliabilityIT$DlqConsumer]; it must be static, non-private, non-final, and annotated with @Configuration to be considered a default configuration class.
+11:54:06.007 [main] DEBUG org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Ignoring class [com.hmdp.mq.it.MqReliabilityIT$StubSender]; it must be static, non-private, non-final, and annotated with @Configuration to be considered a default configuration class.
+11:54:06.048 [main] DEBUG org.springframework.test.context.support.ActiveProfilesUtils - Could not find an 'annotation declaring class' for annotation type [org.springframework.test.context.ActiveProfiles] and class [com.hmdp.mq.it.MqReliabilityIT]
+11:54:06.109 [main] DEBUG org.springframework.context.annotation.ClassPathScanningCandidateComponentProvider - Identified candidate component class: file [D:\BaiduNetdiskDownload\资料\hm-dianping\target\classes\com\hmdp\HmDianPingApplication.class]
+11:54:06.111 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.hmdp.HmDianPingApplication for test class com.hmdp.mq.it.MqReliabilityIT
+11:54:06.172 [main] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - @TestExecutionListeners is not present for class [com.hmdp.mq.it.MqReliabilityIT]: using defaults.
+11:54:06.173 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+11:54:06.190 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@60410cd, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@44d52de2, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@95e33cc, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@38604b81, org.springframework.test.context.support.DirtiesContextTestExecutionListener@1e44b638, org.springframework.test.context.transaction.TransactionalTestExecutionListener@7393222f, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@babafc2, org.springframework.test.context.event.EventPublishingTestExecutionListener@31add175, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@ae3540e, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@600b9d27, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@3688eb5b, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@69f1a286, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@7922d892, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@457c9034]
+11:54:06.193 [main] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: context [DefaultTestContext@36cda2c2 testClass = MqReliabilityIT, testInstance = [null], testMethod = [null], testException = [null], mergedContextConfiguration = [MergedContextConfiguration@3697186 testClass = MqReliabilityIT, locations = '{}', classes = '{class com.hmdp.HmDianPingApplication, class com.hmdp.mq.it.MqReliabilityIT$Consumers}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@649bec2e, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@31e5415e, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@3514a4c0, org.springframework.boot.test.web.reactive.server.WebTestClientContextCustomizer@101952da, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@71238fc2, org.springframework.test.context.support.DynamicPropertiesContextCustomizer@380826cb, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@3043fe0e], contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map[[empty]]], class annotated with @DirtiesContext [false] with mode [null].
+[KeyGen] 已生成：C:\Users\86138\AppData\Local\Temp\hmdp-it-keys11700146616276197767\jwt_private.pem
+[KeyGen] 已生成：C:\Users\86138\AppData\Local\Temp\hmdp-it-keys11700146616276197767\jwt_public.pem
+11:54:06.796 [NettyClientSelector_1] INFO RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+11:54:06.797 [NettyClientSelector_1] INFO RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+11:54:06.799 [main] DEBUG org.springframework.test.context.support.DependencyInjectionTestExecutionListener - Performing dependency injection for test context [[DefaultTestContext@36cda2c2 testClass = MqReliabilityIT, testInstance = com.hmdp.mq.it.MqReliabilityIT@482d776b, testMethod = [null], testException = [null], mergedContextConfiguration = [MergedContextConfiguration@3697186 testClass = MqReliabilityIT, locations = '{}', classes = '{class com.hmdp.HmDianPingApplication, class com.hmdp.mq.it.MqReliabilityIT$Consumers}', contextInitializerClasses = '[]', activeProfiles = '{}', propertySourceLocations = '{}', propertySourceProperties = '{org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}', contextCustomizers = set[org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@649bec2e, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@31e5415e, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@3514a4c0, org.springframework.boot.test.web.reactive.server.WebTestClientContextCustomizer@101952da, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizerFactory$Customizer@71238fc2, org.springframework.test.context.support.DynamicPropertiesContextCustomizer@380826cb, org.springframework.boot.test.context.SpringBootTestArgs@1, org.springframework.boot.test.context.SpringBootTestWebEnvironment@3043fe0e], contextLoader = 'org.springframework.boot.test.context.SpringBootContextLoader', parent = [null]], attributes = map[[empty]]]].
+11:54:06.813 [main] DEBUG org.springframework.test.context.support.TestPropertySourceUtils - Adding inlined properties to environment: {spring.jmx.enabled=false, org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true}
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::       (v2.3.12.RELEASE)
+
+2026-11-23 11:54:07.075 INFO  [background-preinit] [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 6.1.7.Final
+2026-11-23 11:54:07.085 INFO  [main] [] com.hmdp.mq.it.MqReliabilityIT - Starting MqReliabilityIT on Quenchcccc with PID 13304 (started by 86138 in D:\BaiduNetdiskDownload\资料\hm-dianping)
+2026-11-23 11:54:07.085 DEBUG [main] [] com.hmdp.mq.it.MqReliabilityIT - Running with Spring Boot v2.3.12.RELEASE, Spring v5.2.15.RELEASE
+2026-11-23 11:54:07.086 INFO  [main] [] com.hmdp.mq.it.MqReliabilityIT - No active profile set, falling back to default profiles: default
+2026-11-23 11:54:07.921 INFO  [main] [] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode!
+2026-11-23 11:54:07.923 INFO  [main] [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-11-23 11:54:07.969 INFO  [main] [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 36ms. Found 0 Redis repository interfaces.
+2026-11-23 11:54:08.249 INFO  [main] [] o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration$$EnhancerBySpringCGLIB$$94a95e85] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-11-23 11:54:08.343 INFO  [main] [] o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'createRocketMQMessageConverter' of type [org.apache.rocketmq.spring.support.RocketMQMessageConverter] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-11-23 11:54:08.362 INFO  [main] [] o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'rocketmq-org.apache.rocketmq.spring.autoconfigure.RocketMQProperties' of type [org.apache.rocketmq.spring.autoconfigure.RocketMQProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-11-23 11:54:08.366 INFO  [main] [] o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration$$EnhancerBySpringCGLIB$$ebe35521] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-11-23 11:54:08.445 INFO  [main] [] com.zaxxer.hikari.HikariDataSource - hmdp-pool - Starting...
+2026-11-23 11:54:08.613 INFO  [main] [] com.zaxxer.hikari.HikariDataSource - hmdp-pool - Start completed.
+2026-11-23 11:54:08.637 INFO  [main] [] com.hmdp.config.DbMigrationRunner - 数据库迁移 V1__m1_message_infra 执行完成
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.4.3 
+2026-11-23 11:54:09.434 INFO  [main] [] o.a.r.s.a.RocketMQAutoConfiguration - a producer (hmdp-producer) init on namesrv 127.0.0.1:9876
+2026-11-23 11:54:09.792 INFO  [main] [] o.a.r.s.s.DefaultRocketMQListenerContainer - running container: DefaultRocketMQListenerContainer{consumerGroup='hmdp-it-events-consumer', namespace='', nameServer='127.0.0.1:9876', topic='hmdp-it-events', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-11-23 11:54:09.792 INFO  [main] [] o.a.r.s.a.ListenerContainerConfiguration - Register the listener to container, listenerBeanName:eventsConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_1
+2026-11-23 11:54:09.842 INFO  [main] [] o.a.r.s.s.DefaultRocketMQListenerContainer - running container: DefaultRocketMQListenerContainer{consumerGroup='hmdp-it-duplicate-consumer', namespace='', nameServer='127.0.0.1:9876', topic='hmdp-it-duplicate', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-11-23 11:54:09.842 INFO  [main] [] o.a.r.s.a.ListenerContainerConfiguration - Register the listener to container, listenerBeanName:duplicateConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_2
+2026-11-23 11:54:09.887 INFO  [main] [] o.a.r.s.s.DefaultRocketMQListenerContainer - running container: DefaultRocketMQListenerContainer{consumerGroup='hmdp-it-dlq-consumer', namespace='', nameServer='127.0.0.1:9876', topic='hmdp-it-dlq', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-11-23 11:54:09.887 INFO  [main] [] o.a.r.s.a.ListenerContainerConfiguration - Register the listener to container, listenerBeanName:dlqConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_3
+2026-11-23 11:54:10.278 INFO  [main] [] o.s.s.concurrent.ThreadPoolTaskScheduler - Initializing ExecutorService 'taskScheduler'
+2026-11-23 11:54:10.322 INFO  [main] [] com.hmdp.mq.it.MqReliabilityIT - Started MqReliabilityIT in 3.507 seconds (JVM running for 5.009)
+2026-11-23 11:54:11.157 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:11.157 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:11.718 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:11.718 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:11.779 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECJV87E53G1HPJ172ZN] c.h.m.MessageConsumeLogMapper.insert - ==>  Preparing: INSERT INTO tb_message_consume_log(event_id, consumer_group) VALUES(?, ?)
+2026-11-23 11:54:11.797 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECJV87E53G1HPJ172ZN] c.h.m.MessageConsumeLogMapper.insert - ==> Parameters: 01M838MECJV87E53G1HPJ172ZP(String), hmdp-it-events-consumer(String)
+2026-11-23 11:54:11.799 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECJV87E53G1HPJ172ZN] c.h.m.MessageConsumeLogMapper.insert - <==    Updates: 1
+2026-11-23 11:54:11.803 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECJV87E53G1HPJ172ZN] c.hmdp.mq.consumer.AbstractEventConsumer - 消息消费成功 group=hmdp-it-events-consumer eventId=01M838MECJV87E53G1HPJ172ZP msgId=7F00000133F8105BE20073D9C5950001 cost=64ms
+2026-11-23 11:54:11.804 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECR28P815MSE1WCE674] c.h.m.MessageConsumeLogMapper.insert - ==>  Preparing: INSERT INTO tb_message_consume_log(event_id, consumer_group) VALUES(?, ?)
+2026-11-23 11:54:11.804 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECR28P815MSE1WCE674] c.h.m.MessageConsumeLogMapper.insert - ==> Parameters: 01M838MECR28P815MSE1WCE675(String), hmdp-it-events-consumer(String)
+2026-11-23 11:54:11.805 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECR28P815MSE1WCE674] c.h.m.MessageConsumeLogMapper.insert - <==    Updates: 1
+2026-11-23 11:54:11.807 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECR28P815MSE1WCE674] c.hmdp.mq.consumer.AbstractEventConsumer - 消息消费成功 group=hmdp-it-events-consumer eventId=01M838MECR28P815MSE1WCE675 msgId=7F00000133F8105BE20073D9C5980002 cost=4ms
+2026-11-23 11:54:11.808 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECTQ9NK3EA6HD7C1XQK] c.h.m.MessageConsumeLogMapper.insert - ==>  Preparing: INSERT INTO tb_message_consume_log(event_id, consumer_group) VALUES(?, ?)
+2026-11-23 11:54:11.809 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECTQ9NK3EA6HD7C1XQK] c.h.m.MessageConsumeLogMapper.insert - ==> Parameters: 01M838MECVKKPHQ7GYZJZK1EBH(String), hmdp-it-events-consumer(String)
+2026-11-23 11:54:11.810 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECTQ9NK3EA6HD7C1XQK] c.h.m.MessageConsumeLogMapper.insert - <==    Updates: 1
+2026-11-23 11:54:11.812 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECTQ9NK3EA6HD7C1XQK] c.hmdp.mq.consumer.AbstractEventConsumer - 消息消费成功 group=hmdp-it-events-consumer eventId=01M838MECVKKPHQ7GYZJZK1EBH msgId=7F00000133F8105BE20073D9C59B0003 cost=4ms
+2026-11-23 11:54:11.813 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECY5KDX0CQWQ2MQK4A6] c.h.m.MessageConsumeLogMapper.insert - ==>  Preparing: INSERT INTO tb_message_consume_log(event_id, consumer_group) VALUES(?, ?)
+2026-11-23 11:54:11.814 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECY5KDX0CQWQ2MQK4A6] c.h.m.MessageConsumeLogMapper.insert - ==> Parameters: 01M838MECY5KDX0CQWQ2MQK4A7(String), hmdp-it-events-consumer(String)
+2026-11-23 11:54:11.814 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECY5KDX0CQWQ2MQK4A6] c.h.m.MessageConsumeLogMapper.insert - <==    Updates: 1
+2026-11-23 11:54:11.816 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MECY5KDX0CQWQ2MQK4A6] c.hmdp.mq.consumer.AbstractEventConsumer - 消息消费成功 group=hmdp-it-events-consumer eventId=01M838MECY5KDX0CQWQ2MQK4A7 msgId=7F00000133F8105BE20073D9C59E0004 cost=4ms
+2026-11-23 11:54:11.817 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MED1NEBQV0Q4EXRYBW7X] c.h.m.MessageConsumeLogMapper.insert - ==>  Preparing: INSERT INTO tb_message_consume_log(event_id, consumer_group) VALUES(?, ?)
+2026-11-23 11:54:11.817 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MED1NEBQV0Q4EXRYBW7X] c.h.m.MessageConsumeLogMapper.insert - ==> Parameters: 01M838MED1NEBQV0Q4EXRYBW7Y(String), hmdp-it-events-consumer(String)
+2026-11-23 11:54:11.818 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MED1NEBQV0Q4EXRYBW7X] c.h.m.MessageConsumeLogMapper.insert - <==    Updates: 1
+2026-11-23 11:54:11.820 DEBUG [ConsumeMessageThread_hmdp-it-events-consumer_1] [it-01M838MED1NEBQV0Q4EXRYBW7X] c.hmdp.mq.consumer.AbstractEventConsumer - 消息消费成功 group=hmdp-it-events-consumer eventId=01M838MED1NEBQV0Q4EXRYBW7Y msgId=7F00000133F8105BE20073D9C5A10005 cost=4ms
+2026-11-23 11:54:11.959 DEBUG [ConsumeMessageThread_hmdp-it-duplicate-consumer_1] [it-01M838MEKFFD87FTYQA5PENBM0] c.h.m.MessageConsumeLogMapper.insert - ==>  Preparing: INSERT INTO tb_message_consume_log(event_id, consumer_group) VALUES(?, ?)
+2026-11-23 11:54:11.960 DEBUG [ConsumeMessageThread_hmdp-it-duplicate-consumer_1] [it-01M838MEKFFD87FTYQA5PENBM0] c.h.m.MessageConsumeLogMapper.insert - ==> Parameters: 01M838MEKFFD87FTYQA5PENBM1(String), hmdp-it-duplicate-consumer(String)
+2026-11-23 11:54:11.962 DEBUG [ConsumeMessageThread_hmdp-it-duplicate-consumer_1] [it-01M838MEKFFD87FTYQA5PENBM0] c.h.m.MessageConsumeLogMapper.insert - <==    Updates: 1
+2026-11-23 11:54:11.964 DEBUG [ConsumeMessageThread_hmdp-it-duplicate-consumer_1] [it-01M838MEKFFD87FTYQA5PENBM0] c.hmdp.mq.consumer.AbstractEventConsumer - 消息消费成功 group=hmdp-it-duplicate-consumer eventId=01M838MEKFFD87FTYQA5PENBM1 msgId=7F00000133F8105BE20073D9C6730006 cost=6ms
+2026-11-23 11:54:11.965 DEBUG [ConsumeMessageThread_hmdp-it-duplicate-consumer_1] [it-01M838MEKFFD87FTYQA5PENBM0] c.h.m.MessageConsumeLogMapper.insert - ==>  Preparing: INSERT INTO tb_message_consume_log(event_id, consumer_group) VALUES(?, ?)
+2026-11-23 11:54:11.966 DEBUG [ConsumeMessageThread_hmdp-it-duplicate-consumer_1] [it-01M838MEKFFD87FTYQA5PENBM0] c.h.m.MessageConsumeLogMapper.insert - ==> Parameters: 01M838MEKFFD87FTYQA5PENBM1(String), hmdp-it-duplicate-consumer(String)
+2026-11-23 11:54:12.007 INFO  [ConsumeMessageThread_hmdp-it-duplicate-consumer_1] [it-01M838MEKFFD87FTYQA5PENBM0] c.hmdp.mq.consumer.AbstractEventConsumer - 重复消息已跳过 group=hmdp-it-duplicate-consumer eventId=01M838MEKFFD87FTYQA5PENBM1 msgId=7F00000133F8105BE20073D9C6750007 traceId=it-01M838MEKFFD87FTYQA5PENBM0
+2026-11-23 11:54:13.164 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - ==>  Preparing: SELECT COUNT(1) FROM tb_message_consume_log WHERE event_id = ? AND consumer_group = ?
+2026-11-23 11:54:13.164 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - ==> Parameters: 01M838MEKFFD87FTYQA5PENBM1(String), hmdp-it-duplicate-consumer(String)
+2026-11-23 11:54:13.173 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - <==      Total: 1
+2026-11-23 11:54:13.183 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.insertIgnore - ==>  Preparing: INSERT IGNORE INTO tb_outbox(event_id, topic, tag, payload, status, retry_count) VALUES(?, ?, ?, ?, 0, 0)
+2026-11-23 11:54:13.184 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.insertIgnore - ==> Parameters: 01M838MFSS4AHZJ2JAY91GQZVC(String), hmdp-it-duplicate(String), VIEW(String), {"eventId":"01M838MFSS4AHZJ2JAY91GQZVC","eventType":"USER_BEHAVIOR","version":1,"occurredAt":"2026-11-23T11:54:13.177569900+08:00","traceId":"it-01M838MFSS4AHZJ2JAY91GQZVB","producer":"it","userId":1,"payload":{"shopId":1,"behavior":"VIEW"}}(String)
+2026-11-23 11:54:13.185 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.insertIgnore - <==    Updates: 1
+2026-11-23 11:54:13.374 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.findPending - ==>  Preparing: SELECT * FROM tb_outbox WHERE status = 0 AND (next_retry_at IS NULL OR next_retry_at <= NOW()) ORDER BY id LIMIT ?
+2026-11-23 11:54:13.376 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.findPending - ==> Parameters: 20(Integer)
+2026-11-23 11:54:13.379 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.findPending - <==      Total: 1
+2026-11-23 11:54:13.381 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.scheduleRetry - ==>  Preparing: UPDATE tb_outbox SET status = ?, retry_count = retry_count + 1, next_retry_at = ? WHERE id = ? AND status = 0
+2026-11-23 11:54:13.383 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.scheduleRetry - ==> Parameters: 0(Integer), 2026-11-23T11:54:23.380756600(LocalDateTime), 2(Long)
+2026-11-23 11:54:13.386 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.scheduleRetry - <==    Updates: 1
+2026-11-23 11:54:13.387 WARN  [main] [] com.hmdp.mq.outbox.OutboxPublisher - outbox 事件投递失败 id=2 eventId=01M838MFSS4AHZJ2JAY91GQZVC retry=1 next=2026-11-23T11:54:23.380756600 outcome=SendOutcome{status=SEND_UNKNOWN, messageId=null, latencyMs=1, error=模拟 Broker 不可用}
+2026-11-23 11:54:13.387 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.countPending - ==>  Preparing: SELECT COUNT(1) FROM tb_outbox WHERE status = 0
+2026-11-23 11:54:13.387 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.countPending - ==> Parameters: 
+2026-11-23 11:54:13.388 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.countPending - <==      Total: 1
+2026-11-23 11:54:13.388 INFO  [main] [] com.hmdp.mq.outbox.OutboxPublisher - outbox 本轮投递 1 条，剩余待发送 1 条
+2026-11-23 11:54:13.416 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - ==>  Preparing: SELECT * FROM tb_outbox WHERE event_id = ?
+2026-11-23 11:54:13.417 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - ==> Parameters: 01M838MFSS4AHZJ2JAY91GQZVC(String)
+2026-11-23 11:54:13.418 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - <==      Total: 1
+2026-11-23 11:54:13.425 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.findPending - ==>  Preparing: SELECT * FROM tb_outbox WHERE status = 0 AND (next_retry_at IS NULL OR next_retry_at <= NOW()) ORDER BY id LIMIT ?
+2026-11-23 11:54:13.425 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.findPending - ==> Parameters: 20(Integer)
+2026-11-23 11:54:13.427 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.findPending - <==      Total: 1
+2026-11-23 11:54:13.428 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.scheduleRetry - ==>  Preparing: UPDATE tb_outbox SET status = ?, retry_count = retry_count + 1, next_retry_at = ? WHERE id = ? AND status = 0
+2026-11-23 11:54:13.428 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.scheduleRetry - ==> Parameters: 0(Integer), 2026-11-23T11:54:33.427631400(LocalDateTime), 2(Long)
+2026-11-23 11:54:13.430 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.scheduleRetry - <==    Updates: 1
+2026-11-23 11:54:13.431 WARN  [main] [] com.hmdp.mq.outbox.OutboxPublisher - outbox 事件投递失败 id=2 eventId=01M838MFSS4AHZJ2JAY91GQZVC retry=2 next=2026-11-23T11:54:33.427631400 outcome=SendOutcome{status=SEND_UNKNOWN, messageId=null, latencyMs=1, error=模拟 Broker 不可用}
+2026-11-23 11:54:13.431 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.countPending - ==>  Preparing: SELECT COUNT(1) FROM tb_outbox WHERE status = 0
+2026-11-23 11:54:13.431 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.countPending - ==> Parameters: 
+2026-11-23 11:54:13.432 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.countPending - <==      Total: 1
+2026-11-23 11:54:13.432 INFO  [main] [] com.hmdp.mq.outbox.OutboxPublisher - outbox 本轮投递 1 条，剩余待发送 1 条
+2026-11-23 11:54:13.434 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - ==>  Preparing: SELECT * FROM tb_outbox WHERE event_id = ?
+2026-11-23 11:54:13.434 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - ==> Parameters: 01M838MFSS4AHZJ2JAY91GQZVC(String)
+2026-11-23 11:54:13.435 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - <==      Total: 1
+2026-11-23 11:54:13.438 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.findPending - ==>  Preparing: SELECT * FROM tb_outbox WHERE status = 0 AND (next_retry_at IS NULL OR next_retry_at <= NOW()) ORDER BY id LIMIT ?
+2026-11-23 11:54:13.438 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.findPending - ==> Parameters: 20(Integer)
+2026-11-23 11:54:13.439 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.findPending - <==      Total: 1
+2026-11-23 11:54:13.440 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.markSent - ==>  Preparing: UPDATE tb_outbox SET status = 1 WHERE id = ? AND status = 0
+2026-11-23 11:54:13.440 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.markSent - ==> Parameters: 2(Long)
+2026-11-23 11:54:13.443 DEBUG [main] [] com.hmdp.mapper.OutboxMapper.markSent - <==    Updates: 1
+2026-11-23 11:54:13.443 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.countPending - ==>  Preparing: SELECT COUNT(1) FROM tb_outbox WHERE status = 0
+2026-11-23 11:54:13.443 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.countPending - ==> Parameters: 
+2026-11-23 11:54:13.444 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.countPending - <==      Total: 1
+2026-11-23 11:54:13.444 INFO  [main] [] com.hmdp.mq.outbox.OutboxPublisher - outbox 本轮投递 1 条，剩余待发送 0 条
+2026-11-23 11:54:13.446 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - ==>  Preparing: SELECT * FROM tb_outbox WHERE event_id = ?
+2026-11-23 11:54:13.446 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - ==> Parameters: 01M838MFSS4AHZJ2JAY91GQZVC(String)
+2026-11-23 11:54:13.447 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - <==      Total: 1
+2026-11-23 11:54:13.448 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - ==>  Preparing: SELECT * FROM tb_outbox WHERE event_id = ?
+2026-11-23 11:54:13.448 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - ==> Parameters: 01M838MFSS4AHZJ2JAY91GQZVC(String)
+2026-11-23 11:54:13.449 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - <==      Total: 1
+2026-11-23 11:54:13.449 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - ==>  Preparing: SELECT * FROM tb_outbox WHERE event_id = ?
+2026-11-23 11:54:13.449 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - ==> Parameters: 01M838MFSS4AHZJ2JAY91GQZVC(String)
+2026-11-23 11:54:13.450 DEBUG [main] [] c.hmdp.mapper.OutboxMapper.findByEventId - <==      Total: 1
+2026-11-23 11:54:13.464 DEBUG [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.h.m.MessageConsumeLogMapper.insert - ==>  Preparing: INSERT INTO tb_message_consume_log(event_id, consumer_group) VALUES(?, ?)
+2026-11-23 11:54:13.465 DEBUG [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.h.m.MessageConsumeLogMapper.insert - ==> Parameters: 01M838MG2FG6J34X3FRR5KT0J0(String), hmdp-it-dlq-consumer(String)
+2026-11-23 11:54:13.466 DEBUG [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.h.m.MessageConsumeLogMapper.insert - <==    Updates: 1
+2026-11-23 11:54:13.470 ERROR [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.hmdp.mq.consumer.AbstractEventConsumer - 消息消费失败 group=hmdp-it-dlq-consumer eventId=01M838MG2FG6J34X3FRR5KT0J0 msgId=7F00000133F8105BE20073D9CC520008 reconsumeTimes=0 traceId=it-01M838MG2FG6J34X3FRR5KT0HZ
+java.lang.IllegalStateException: 模拟持续失败，进入死信
+	at com.hmdp.mq.it.MqReliabilityIT$DlqConsumer.handle(MqReliabilityIT.java:534)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.lambda$onMessage$0(AbstractEventConsumer.java:83)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:78)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:31)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer.handleMessage(DefaultRocketMQListenerContainer.java:461)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer.access$100(DefaultRocketMQListenerContainer.java:71)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer$DefaultMessageListenerConcurrently.consumeMessage(DefaultRocketMQListenerContainer.java:421)
+	at org.apache.rocketmq.client.impl.consumer.ConsumeMessageConcurrentlyService$ConsumeRequest.run(ConsumeMessageConcurrentlyService.java:409)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-11-23 11:54:13.470 WARN  [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [] o.a.r.s.s.DefaultRocketMQListenerContainer - consume message failed. messageId:7F00000133F8105BE20073D9CC520008, topic:hmdp-it-dlq, reconsumeTimes:0
+java.lang.IllegalStateException: consume failed: hmdp-it-dlq-consumer
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:108)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:31)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer.handleMessage(DefaultRocketMQListenerContainer.java:461)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer.access$100(DefaultRocketMQListenerContainer.java:71)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer$DefaultMessageListenerConcurrently.consumeMessage(DefaultRocketMQListenerContainer.java:421)
+	at org.apache.rocketmq.client.impl.consumer.ConsumeMessageConcurrentlyService$ConsumeRequest.run(ConsumeMessageConcurrentlyService.java:409)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.IllegalStateException: 模拟持续失败，进入死信
+	at com.hmdp.mq.it.MqReliabilityIT$DlqConsumer.handle(MqReliabilityIT.java:534)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.lambda$onMessage$0(AbstractEventConsumer.java:83)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:78)
+	... 10 common frames omitted
+2026-11-23 11:54:13.516 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:13.516 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:15.552 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:15.553 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:17.608 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:17.608 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:19.651 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:19.652 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:21.688 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:21.688 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:23.511 DEBUG [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.h.m.MessageConsumeLogMapper.insert - ==>  Preparing: INSERT INTO tb_message_consume_log(event_id, consumer_group) VALUES(?, ?)
+2026-11-23 11:54:23.512 DEBUG [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.h.m.MessageConsumeLogMapper.insert - ==> Parameters: 01M838MG2FG6J34X3FRR5KT0J0(String), hmdp-it-dlq-consumer(String)
+2026-11-23 11:54:23.513 DEBUG [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.h.m.MessageConsumeLogMapper.insert - <==    Updates: 1
+2026-11-23 11:54:23.514 ERROR [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.hmdp.mq.consumer.AbstractEventConsumer - 消息消费失败 group=hmdp-it-dlq-consumer eventId=01M838MG2FG6J34X3FRR5KT0J0 msgId=7F00000133F8105BE20073D9CC520008 reconsumeTimes=1 traceId=it-01M838MG2FG6J34X3FRR5KT0HZ
+java.lang.IllegalStateException: 模拟持续失败，进入死信
+	at com.hmdp.mq.it.MqReliabilityIT$DlqConsumer.handle(MqReliabilityIT.java:534)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.lambda$onMessage$0(AbstractEventConsumer.java:83)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:78)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:31)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer.handleMessage(DefaultRocketMQListenerContainer.java:461)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer.access$100(DefaultRocketMQListenerContainer.java:71)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer$DefaultMessageListenerConcurrently.consumeMessage(DefaultRocketMQListenerContainer.java:421)
+	at org.apache.rocketmq.client.impl.consumer.ConsumeMessageConcurrentlyService$ConsumeRequest.run(ConsumeMessageConcurrentlyService.java:409)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-11-23 11:54:23.515 WARN  [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [] o.a.r.s.s.DefaultRocketMQListenerContainer - consume message failed. messageId:7F00000133F8105BE20073D9CC520008, topic:hmdp-it-dlq, reconsumeTimes:1
+java.lang.IllegalStateException: consume failed: hmdp-it-dlq-consumer
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:108)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:31)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer.handleMessage(DefaultRocketMQListenerContainer.java:461)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer.access$100(DefaultRocketMQListenerContainer.java:71)
+	at org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer$DefaultMessageListenerConcurrently.consumeMessage(DefaultRocketMQListenerContainer.java:421)
+	at org.apache.rocketmq.client.impl.consumer.ConsumeMessageConcurrentlyService$ConsumeRequest.run(ConsumeMessageConcurrentlyService.java:409)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:545)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:328)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.IllegalStateException: 模拟持续失败，进入死信
+	at com.hmdp.mq.it.MqReliabilityIT$DlqConsumer.handle(MqReliabilityIT.java:534)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.lambda$onMessage$0(AbstractEventConsumer.java:83)
+	at org.springframework.transaction.support.TransactionTemplate.execute(TransactionTemplate.java:140)
+	at com.hmdp.mq.consumer.AbstractEventConsumer.onMessage(AbstractEventConsumer.java:78)
+	... 10 common frames omitted
+2026-11-23 11:54:23.733 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:23.733 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:23.780 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:23.780 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:23.780 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - ==>  Preparing: SELECT COUNT(1) FROM tb_message_consume_log WHERE event_id = ? AND consumer_group = ?
+2026-11-23 11:54:23.781 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - ==> Parameters: 01M838MG2FG6J34X3FRR5KT0J0(String), hmdp-it-dlq-consumer(String)
+2026-11-23 11:54:23.782 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - <==      Total: 1
+2026-11-23 11:54:23.788 DEBUG [main] [] c.hmdp.mapper.MqAdminAuditMapper.insert - ==>  Preparing: INSERT INTO tb_mq_admin_audit(action, consumer_group, event_id, message_id, operator, trace_id, result) VALUES(?, ?, ?, ?, ?, ?, ?)
+2026-11-23 11:54:23.789 DEBUG [main] [] c.hmdp.mapper.MqAdminAuditMapper.insert - ==> Parameters: DLQ_REPLAY(String), hmdp-it-dlq-consumer(String), 01M838MG2FG6J34X3FRR5KT0J0(String), 7F00000133F8105BE20073D9CC520008(String), it(String), (String), SENT(String)
+2026-11-23 11:54:23.790 DEBUG [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.h.m.MessageConsumeLogMapper.insert - ==>  Preparing: INSERT INTO tb_message_consume_log(event_id, consumer_group) VALUES(?, ?)
+2026-11-23 11:54:23.790 DEBUG [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.h.m.MessageConsumeLogMapper.insert - ==> Parameters: 01M838MG2FG6J34X3FRR5KT0J0(String), hmdp-it-dlq-consumer(String)
+2026-11-23 11:54:23.791 DEBUG [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.h.m.MessageConsumeLogMapper.insert - <==    Updates: 1
+2026-11-23 11:54:23.792 DEBUG [main] [] c.hmdp.mapper.MqAdminAuditMapper.insert - <==    Updates: 1
+2026-11-23 11:54:23.792 INFO  [main] [] com.hmdp.mq.dlq.MqAuditService - MQ 管理操作 action=DLQ_REPLAY group=hmdp-it-dlq-consumer eventId=01M838MG2FG6J34X3FRR5KT0J0 messageId=7F00000133F8105BE20073D9CC520008 operator=it result=SENT traceId=
+2026-11-23 11:54:23.792 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - ==>  Preparing: SELECT COUNT(1) FROM tb_message_consume_log WHERE event_id = ? AND consumer_group = ?
+2026-11-23 11:54:23.792 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - ==> Parameters: 01M838MG2FG6J34X3FRR5KT0J0(String), hmdp-it-dlq-consumer(String)
+2026-11-23 11:54:23.792 DEBUG [ConsumeMessageThread_hmdp-it-dlq-consumer_1] [it-01M838MG2FG6J34X3FRR5KT0HZ] c.hmdp.mq.consumer.AbstractEventConsumer - 消息消费成功 group=hmdp-it-dlq-consumer eventId=01M838MG2FG6J34X3FRR5KT0J0 msgId=7F00000133F8105BE20073D9F4A90009 cost=4ms
+2026-11-23 11:54:23.793 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - <==      Total: 1
+2026-11-23 11:54:23.833 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:23.833 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:23.833 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - ==>  Preparing: SELECT COUNT(1) FROM tb_message_consume_log WHERE event_id = ? AND consumer_group = ?
+2026-11-23 11:54:23.834 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - ==> Parameters: 01M838MG2FG6J34X3FRR5KT0J0(String), hmdp-it-dlq-consumer(String)
+2026-11-23 11:54:23.834 DEBUG [main] [] c.h.mapper.MessageConsumeLogMapper.count - <==      Total: 1
+2026-11-23 11:54:23.835 DEBUG [main] [] c.hmdp.mapper.MqAdminAuditMapper.insert - ==>  Preparing: INSERT INTO tb_mq_admin_audit(action, consumer_group, event_id, message_id, operator, trace_id, result) VALUES(?, ?, ?, ?, ?, ?, ?)
+2026-11-23 11:54:23.836 DEBUG [main] [] c.hmdp.mapper.MqAdminAuditMapper.insert - ==> Parameters: DLQ_REPLAY(String), hmdp-it-dlq-consumer(String), 01M838MG2FG6J34X3FRR5KT0J0(String), 7F00000133F8105BE20073D9CC520008(String), it(String), (String), ALREADY_CONSUMED(String)
+2026-11-23 11:54:23.838 DEBUG [main] [] c.hmdp.mapper.MqAdminAuditMapper.insert - <==    Updates: 1
+2026-11-23 11:54:23.839 INFO  [main] [] com.hmdp.mq.dlq.MqAuditService - MQ 管理操作 action=DLQ_REPLAY group=hmdp-it-dlq-consumer eventId=01M838MG2FG6J34X3FRR5KT0J0 messageId=7F00000133F8105BE20073D9CC520008 operator=it result=ALREADY_CONSUMED traceId=
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.923 s - in com.hmdp.mq.it.MqReliabilityIT
+2026-11-23 11:54:23.871 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:23.871 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:23.877 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:23.878 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:23.883 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:23.883 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:23.887 INFO  [SpringContextShutdownHook] [] o.s.s.concurrent.ThreadPoolTaskScheduler - Shutting down ExecutorService 'taskScheduler'
+2026-11-23 11:54:23.887 INFO  [SpringContextShutdownHook] [] o.a.r.s.s.DefaultRocketMQListenerContainer - container destroyed, DefaultRocketMQListenerContainer{consumerGroup='hmdp-it-dlq-consumer', namespace='', nameServer='127.0.0.1:9876', topic='hmdp-it-dlq', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-11-23 11:54:23.887 INFO  [SpringContextShutdownHook] [] o.a.r.s.s.DefaultRocketMQListenerContainer - container destroyed, DefaultRocketMQListenerContainer{consumerGroup='hmdp-it-duplicate-consumer', namespace='', nameServer='127.0.0.1:9876', topic='hmdp-it-duplicate', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-11-23 11:54:23.887 INFO  [SpringContextShutdownHook] [] o.a.r.s.s.DefaultRocketMQListenerContainer - container destroyed, DefaultRocketMQListenerContainer{consumerGroup='hmdp-it-events-consumer', namespace='', nameServer='127.0.0.1:9876', topic='hmdp-it-events', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-11-23 11:54:23.893 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-11-23 11:54:23.894 INFO  [NettyClientSelector_1] [] RocketmqRemoting - closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-11-23 11:54:24.009 INFO  [SpringContextShutdownHook] [] com.zaxxer.hikari.HikariDataSource - hmdp-pool - Shutdown initiated...
+2026-11-23 11:54:24.010 INFO  [SpringContextShutdownHook] [] com.zaxxer.hikari.HikariDataSource - hmdp-pool - Shutdown completed.
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  33.480 s
+[INFO] Finished at: 2026-11-23T11:54:24+08:00
+[INFO] ------------------------------------------------------------------------

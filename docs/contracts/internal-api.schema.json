@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://hmdp.local/contracts/internal-api.schema.json",
+  "title": "HMDP Java <-> Python Internal API Contract",
+  "definitions": {
+    "InternalApiResponse": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string" },
+        "data": {},
+        "traceId": { "type": ["string", "null"] }
+      }
+    },
+    "ShopSummary": {
+      "type": "object",
+      "required": ["shopId", "name"],
+      "properties": {
+        "shopId": { "type": "integer" },
+        "name": { "type": "string" },
+        "typeId": { "type": ["integer", "null"] },
+        "area": { "type": ["string", "null"] },
+        "address": { "type": ["string", "null"] },
+        "avgPrice": { "type": ["integer", "null"] },
+        "score": { "type": ["integer", "number", "null"] },
+        "sold": { "type": ["integer", "null"] },
+        "comments": { "type": ["integer", "null"] }
+      }
+    },
+    "VoucherSummary": {
+      "type": "object",
+      "required": ["voucherId", "shopId", "title", "type"],
+      "properties": {
+        "voucherId": { "type": "integer" },
+        "shopId": { "type": "integer" },
+        "title": { "type": "string" },
+        "subTitle": { "type": ["string", "null"] },
+        "rules": { "type": ["string", "null"] },
+        "payValue": { "type": ["integer", "null"] },
+        "actualValue": { "type": ["integer", "null"] },
+        "type": { "type": "integer", "enum": [0, 1] },
+        "stock": { "type": ["integer", "null"] }
+      }
+    },
+    "ProfileResponse": {
+      "type": "object",
+      "required": ["userId", "tags"],
+      "properties": {
+        "userId": { "type": "integer" },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["tag", "weight"],
+            "properties": {
+              "tag": { "type": "string" },
+              "weight": { "type": "number" }
+            }
+          }
+        },
+        "updatedAt": { "type": ["string", "null"] }
+      }
+    },
+    "SeckillResultVO": {
+      "type": "object",
+      "required": ["requestId", "status"],
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["QUEUED", "SENDING_UNKNOWN", "CREATED", "FAILED", "CANCELLED"]
+        },
+        "orderId": { "type": ["integer", "null"] },
+        "reason": { "type": ["string", "null"] }
+      }
+    },
+    "AgentPythonChatRequest": {
+      "type": "object",
+      "required": ["userId", "sessionId", "message", "traceId", "delegationToken"],
+      "properties": {
+        "userId": { "type": "integer", "minimum": 1 },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1 },
+        "traceId": { "type": "string", "minLength": 1 },
+        "delegationToken": { "type": "string", "minLength": 1 },
+        "clientMessageId": { "type": ["string", "null"] },
+        "location": { "type": ["object", "null"] }
+      }
+    },
+    "AgentPythonResumeRequest": {
+      "type": "object",
+      "required": ["userId", "sessionId", "actionId", "approved", "traceId", "delegationToken"],
+      "properties": {
+        "userId": { "type": "integer", "minimum": 1 },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "actionId": { "type": "string", "minLength": 1 },
+        "approved": { "type": "boolean" },
+        "confirmedAt": { "type": ["string", "null"] },
+        "traceId": { "type": "string", "minLength": 1 },
+        "delegationToken": { "type": "string", "minLength": 1 }
+      }
+    },
+    "RagSyncRequest": {
+      "type": "object",
+      "required": ["docType", "sourceId", "op", "serviceToken"],
+      "properties": {
+        "docType": { "type": "string", "enum": ["shop", "blog", "comment", "faq"] },
+        "sourceId": { "type": "integer", "minimum": 1 },
+        "op": { "type": "string", "enum": ["UPSERT", "DELETE"] },
+        "serviceToken": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261123141427
+用户名: QUENCHCCCC\86138
+RunAs 用户: QUENCHCCCC\86138
+配置名称: 
+计算机: QUENCHCCCC (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\scripts\verify-m2-g2.ps1 -Group fault
+进程 ID: 21048
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[INFO] 证据日志：D:\BaiduNetdiskDownload\资料\hm-dianping\docs\evidence\m2-fault-20261123-141427.log
+[INFO] == 3. 消费者暂停/恢复 + 重复投递 ==
+[INFO] 消费者状态：{"hmdp-order-consumer":true}
+[INFO] 已暂停消费者，等待在途 long-poll 过期（25s）
+[PASS] 消费者暂停期间未落单（消息仍在队列）
+[PASS] 消费者恢复后完成落单
+[PASS] 重复投递后仍只有 1 个订单
+[PASS] 消费幂等日志只有 1 条
+[INFO] == 3.1 Broker 暂停（docker pause）==
+[INFO] Broker 暂停时接单 HTTP=202
+[PASS] Broker 不可用时进入排队/未知 202
+[PASS] Broker 恢复后请求收敛为 CREATED
+[PASS] Broker 暂停后库存与订单一致（orders=1 stock=4 redis=4）
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261123141508
+**********************

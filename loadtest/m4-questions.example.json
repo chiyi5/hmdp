@@ -1,0 +1,32 @@
+[
+  {
+    "id": "q01",
+    "category": "recommend",
+    "question": "附近人均 100 以内的火锅",
+    "expectTools": ["search_shops"]
+  },
+  {
+    "id": "q02",
+    "category": "detail",
+    "question": "蜀香园的营业时间和地址",
+    "expectTools": ["search_shops"]
+  },
+  {
+    "id": "q03",
+    "category": "coupon",
+    "question": "有什么优惠券可以领",
+    "expectTools": ["search_shops"]
+  },
+  {
+    "id": "q04",
+    "category": "out_of_scope",
+    "question": "今天天气怎么样",
+    "expectTools": []
+  },
+  {
+    "id": "q05",
+    "category": "ambiguous",
+    "question": "随便找点吃的",
+    "expectTools": ["search_shops"]
+  }
+]

@@ -1,0 +1,71 @@
+﻿.venv\Scripts\python.exe : D:\BaiduNetdiskDownload\资料\hm-dianping\agent\.venv\Lib\site-packages\pytest_asyncio\plugin.p
+y:207: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+At line:1 char:159
++ ... tion agent; .venv\Scripts\python.exe -m pytest --cov=app --cov-report ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\BaiduNetdisk...cope" is unset.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The event loop scope for asynchronous fixtures will default to the fixture caching scope. Future versions of pytest-asy
+ncio will default the loop scope for asynchronous fixtures to function scope. Set the default fixture loop scope explic
+itly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module",
+ "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+........................................................................ [ 62%]
+...........................................                              [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:40
+  D:\BaiduNetdiskDownload\资料\hm-dianping\agent\.venv\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+.venv\Lib\site-packages\langgraph\checkpoint\base\__init__.py:18
+  D:\BaiduNetdiskDownload\资料\hm-dianping\agent\.venv\Lib\site-packages\langgraph\checkpoint\base\__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.0-final-0 _______________
+
+Name                            Stmts   Miss  Cover
+---------------------------------------------------
+app\__init__.py                     1      0   100%
+app\api\__init__.py                 4      0   100%
+app\api\chat.py                    56     10    82%
+app\api\internal.py               119     26    78%
+app\api\schemas.py                 28      1    96%
+app\clients\__init__.py             2      0   100%
+app\clients\embedding.py          216     68    69%
+app\clients\java_client.py        160     44    72%
+app\clients\llm.py                315    135    57%
+app\clients\qdrant.py             172     56    67%
+app\config.py                      84      1    99%
+app\domain.py                      62      2    97%
+app\graph\__init__.py               2      0   100%
+app\graph\build.py                 36      0   100%
+app\graph\guards.py                25      0   100%
+app\graph\nodes.py                525    120    77%
+app\graph\prompts.py                9      0   100%
+app\graph\state.py                 32      0   100%
+app\main.py                        96     14    85%
+app\observability\__init__.py       2      0   100%
+app\observability\logging.py       37      0   100%
+app\observability\metrics.py       92      1    99%
+app\rag\__init__.py                 0      0   100%
+app\rag\chunker.py                 87      9    90%
+app\rag\context.py                 50      1    98%
+app\rag\ingest.py                 213     25    88%
+app\rag\keyword_index.py           77     13    83%
+app\rag\rerank.py                  67     26    61%
+app\rag\retriever.py              110     16    85%
+app\rag\service.py                 49      4    92%
+app\rag\sparse.py                 132      5    96%
+app\security\__init__.py            2      0   100%
+app\security\hmac.py               74     10    86%
+app\services\__init__.py            2      0   100%
+app\services\chat_service.py      164     35    79%
+app\services\events.py             11      0   100%
+app\tools\__init__.py               2      0   100%
+app\tools\registry.py             137     18    87%
+---------------------------------------------------
+TOTAL                            3252    640    80%

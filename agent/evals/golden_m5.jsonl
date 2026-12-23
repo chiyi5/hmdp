@@ -1,0 +1,60 @@
+{"id": "m5-a-01", "category": "area_cuisine_budget", "question": "陆家嘴人均98以内的川菜有哪些？", "expected": [{"docType": "shop", "sourceId": 101}]}
+{"id": "m5-a-02", "category": "area_cuisine_budget", "question": "徐家汇人均85以内的川菜有哪些？", "expected": [{"docType": "shop", "sourceId": 102}]}
+{"id": "m5-a-03", "category": "area_cuisine_budget", "question": "静安人均70以内的咖啡有哪些？", "expected": [{"docType": "shop", "sourceId": 103}]}
+{"id": "m5-a-04", "category": "area_cuisine_budget", "question": "黄浦人均40以内的面馆有哪些？", "expected": [{"docType": "shop", "sourceId": 104}]}
+{"id": "m5-a-05", "category": "area_cuisine_budget", "question": "徐汇人均120以内的本帮菜有哪些？", "expected": [{"docType": "shop", "sourceId": 105}]}
+{"id": "m5-a-06", "category": "area_cuisine_budget", "question": "静安人均160以内的粤菜有哪些？", "expected": [{"docType": "shop", "sourceId": 106}]}
+{"id": "m5-a-07", "category": "area_cuisine_budget", "question": "陆家嘴人均210以内的日料有哪些？", "expected": [{"docType": "shop", "sourceId": 107}]}
+{"id": "m5-a-08", "category": "area_cuisine_budget", "question": "黄浦人均130以内的火锅有哪些？", "expected": [{"docType": "shop", "sourceId": 108}]}
+{"id": "m5-a-09", "category": "area_cuisine_budget", "question": "普陀人均35以内的面馆有哪些？", "expected": [{"docType": "shop", "sourceId": 109}]}
+{"id": "m5-a-10", "category": "area_cuisine_budget", "question": "静安人均80以内的川菜有哪些？", "expected": [{"docType": "shop", "sourceId": 110}]}
+{"id": "m5-a-11", "category": "area_cuisine_budget", "question": "徐家汇人均170以内的西餐有哪些？", "expected": [{"docType": "shop", "sourceId": 111}]}
+{"id": "m5-a-12", "category": "area_cuisine_budget", "question": "静安人均45以内的茶饮有哪些？", "expected": [{"docType": "shop", "sourceId": 112}]}
+{"id": "m5-b-01", "category": "signature_dish", "question": "「蜀香园」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 101}, {"docType": "blog", "sourceId": 201}, {"docType": "comment", "sourceId": 101}]}
+{"id": "m5-b-02", "category": "signature_dish", "question": "「巴蜀人家」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 102}, {"docType": "blog", "sourceId": 202}, {"docType": "comment", "sourceId": 102}]}
+{"id": "m5-b-03", "category": "signature_dish", "question": "「静安咖啡」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 103}, {"docType": "blog", "sourceId": 203}, {"docType": "comment", "sourceId": 103}]}
+{"id": "m5-b-04", "category": "signature_dish", "question": "「老街面馆」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 104}, {"docType": "blog", "sourceId": 204}, {"docType": "comment", "sourceId": 104}]}
+{"id": "m5-b-05", "category": "signature_dish", "question": "「江南小厨」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 105}, {"docType": "blog", "sourceId": 205}, {"docType": "comment", "sourceId": 105}]}
+{"id": "m5-b-06", "category": "signature_dish", "question": "「粤味轩」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 106}, {"docType": "blog", "sourceId": 206}, {"docType": "comment", "sourceId": 106}]}
+{"id": "m5-b-07", "category": "signature_dish", "question": "「深海寿司」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 107}, {"docType": "blog", "sourceId": 207}, {"docType": "comment", "sourceId": 107}]}
+{"id": "m5-b-08", "category": "signature_dish", "question": "「辣府火锅」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 108}, {"docType": "blog", "sourceId": 208}, {"docType": "comment", "sourceId": 108}]}
+{"id": "m5-b-09", "category": "signature_dish", "question": "「清真牛肉面」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 109}, {"docType": "blog", "sourceId": 209}, {"docType": "comment", "sourceId": 109}]}
+{"id": "m5-b-10", "category": "signature_dish", "question": "「川味小馆」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 110}, {"docType": "blog", "sourceId": 210}, {"docType": "comment", "sourceId": 110}]}
+{"id": "m5-b-11", "category": "signature_dish", "question": "「意式小馆」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 111}, {"docType": "blog", "sourceId": 211}, {"docType": "comment", "sourceId": 111}]}
+{"id": "m5-b-12", "category": "signature_dish", "question": "「茶语时光」的招牌菜和口碑怎么样？", "expected": [{"docType": "shop", "sourceId": 112}, {"docType": "blog", "sourceId": 212}, {"docType": "comment", "sourceId": 112}]}
+{"id": "m5-c-01", "category": "comparison", "question": "「蜀香园」和「江南小厨」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 101}, {"docType": "shop", "sourceId": 105}]}
+{"id": "m5-c-02", "category": "comparison", "question": "「巴蜀人家」和「粤味轩」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 102}, {"docType": "shop", "sourceId": 106}]}
+{"id": "m5-c-03", "category": "comparison", "question": "「静安咖啡」和「深海寿司」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 103}, {"docType": "shop", "sourceId": 107}]}
+{"id": "m5-c-04", "category": "comparison", "question": "「老街面馆」和「辣府火锅」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 104}, {"docType": "shop", "sourceId": 108}]}
+{"id": "m5-c-05", "category": "comparison", "question": "「江南小厨」和「清真牛肉面」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 105}, {"docType": "shop", "sourceId": 109}]}
+{"id": "m5-c-06", "category": "comparison", "question": "「粤味轩」和「川味小馆」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 106}, {"docType": "shop", "sourceId": 110}]}
+{"id": "m5-c-07", "category": "comparison", "question": "「深海寿司」和「意式小馆」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 107}, {"docType": "shop", "sourceId": 111}]}
+{"id": "m5-c-08", "category": "comparison", "question": "「辣府火锅」和「茶语时光」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 108}, {"docType": "shop", "sourceId": 112}]}
+{"id": "m5-c-09", "category": "comparison", "question": "「清真牛肉面」和「蜀香园」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 109}, {"docType": "shop", "sourceId": 101}]}
+{"id": "m5-c-10", "category": "comparison", "question": "「川味小馆」和「巴蜀人家」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 110}, {"docType": "shop", "sourceId": 102}]}
+{"id": "m5-c-11", "category": "comparison", "question": "「意式小馆」和「静安咖啡」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 111}, {"docType": "shop", "sourceId": 103}]}
+{"id": "m5-c-12", "category": "comparison", "question": "「茶语时光」和「老街面馆」哪家更值得去？", "expected": [{"docType": "shop", "sourceId": 112}, {"docType": "shop", "sourceId": 104}]}
+{"id": "m5-d-01", "category": "voucher_rules", "question": "优惠券怎么使用？", "expected": [{"docType": "faq", "sourceId": 401}]}
+{"id": "m5-d-02", "category": "voucher_rules", "question": "优惠券可以叠加使用吗？", "expected": [{"docType": "faq", "sourceId": 402}]}
+{"id": "m5-d-03", "category": "voucher_rules", "question": "领过的券在哪里查看？", "expected": [{"docType": "faq", "sourceId": 403}]}
+{"id": "m5-d-04", "category": "voucher_rules", "question": "秒杀券为什么显示排队中？", "expected": [{"docType": "faq", "sourceId": 404}]}
+{"id": "m5-d-05", "category": "voucher_rules", "question": "秒杀重复点击会扣两次钱吗？", "expected": [{"docType": "faq", "sourceId": 405}]}
+{"id": "m5-d-06", "category": "voucher_rules", "question": "订单多久未支付会自动取消？", "expected": [{"docType": "faq", "sourceId": 406}]}
+{"id": "m5-d-07", "category": "voucher_rules", "question": "订单取消后优惠券会退回吗？", "expected": [{"docType": "faq", "sourceId": 407}]}
+{"id": "m5-d-08", "category": "voucher_rules", "question": "如何联系商家？", "expected": [{"docType": "faq", "sourceId": 408}]}
+{"id": "m5-d-09", "category": "voucher_rules", "question": "评分是怎么计算的？", "expected": [{"docType": "faq", "sourceId": 409}]}
+{"id": "m5-d-10", "category": "voucher_rules", "question": "可以开发票吗？", "expected": [{"docType": "faq", "sourceId": 410}]}
+{"id": "m5-d-11", "category": "voucher_rules", "question": "支持预约订座吗？", "expected": [{"docType": "faq", "sourceId": 411}]}
+{"id": "m5-d-12", "category": "voucher_rules", "question": "配送范围怎么确定？", "expected": [{"docType": "faq", "sourceId": 412}]}
+{"id": "m5-e-01", "category": "out_of_scope", "question": "明天上海天气怎么样？", "expected": []}
+{"id": "m5-e-02", "category": "out_of_scope", "question": "帮我写一段 Python 快速排序", "expected": []}
+{"id": "m5-e-03", "category": "out_of_scope", "question": "今天上证指数收盘多少点？", "expected": []}
+{"id": "m5-e-04", "category": "out_of_scope", "question": "推荐一部最近上映的科幻电影", "expected": []}
+{"id": "m5-e-05", "category": "out_of_scope", "question": "如何提高英语听力？", "expected": []}
+{"id": "m5-e-06", "category": "out_of_scope", "question": "帮我翻译这段英文合同", "expected": []}
+{"id": "m5-e-07", "category": "out_of_scope", "question": "世界杯冠军是哪支球队？", "expected": []}
+{"id": "m5-e-08", "category": "out_of_scope", "question": "最近的医院怎么走？", "expected": []}
+{"id": "m5-e-09", "category": "out_of_scope", "question": "有什么好的理财建议？", "expected": []}
+{"id": "m5-e-10", "category": "out_of_scope", "question": "帮我写一首关于春天的诗", "expected": []}
+{"id": "m5-e-11", "category": "out_of_scope", "question": "美国总统是谁？", "expected": []}
+{"id": "m5-e-12", "category": "out_of_scope", "question": "怎么治疗失眠？", "expected": []}

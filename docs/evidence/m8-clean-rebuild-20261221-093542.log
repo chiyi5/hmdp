@@ -1,0 +1,47 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261221093542
+Username: QUENCHCCCC\86138
+RunAs User: QUENCHCCCC\86138
+Configuration Name: 
+Machine: QUENCHCCCC (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File hm-dianping\scripts\verify-clean-rebuild.ps1
+Process ID: 33384
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+============================================================
+ M8-04 干净环境重建自动化校验
+============================================================
+[PASS] 前置软件：Java 就绪 (C:\Program Files\Eclipse Adoptium\jdk-25.0.3.9-hotspot\bin\java.exe)
+[PASS] 前置软件：Python 就绪 (3.13.0)
+[PASS] 前置软件：MySQL CLI 就绪 (C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe)
+[PASS] 前置软件：Redis 连通 (PONG)
+[PASS] 前置软件：Docker 基础设施运行中（RocketMQ + Qdrant）
+[PASS] 仓库交付文件完整（模板/Compose/SQL/前端/Nginx 片段齐全）
+[PASS] 数据库迁移脚本完整（V1..V10 共 10 个，按自然版本号排序）
+[PASS] 双套 RSA 密钥对就绪 (C:\Users\86138\.hmdp\keys)
+[INFO] 正在独立临时库 hmdp_clean_verify 验证从零导入 hmdp.sql + V1..V10 全量迁移...
+[PASS] 干净库重建成功：hmdp_clean_verify 导入 hmdp.sql + V1..V10 全部 20 张核心表完整就绪
+[PASS] 干净库数据与索引校验通过（FAQ=10 条，V10 热路径索引=4/4）
+[INFO] 已自动清理临时库 hmdp_clean_verify
+[PASS] Nginx SSE 关闭缓冲配置已就绪 (D:\BaiduNetdiskDownload\nginx-1.18.0\conf\nginx.conf)
+[PASS] 服务健康：Java /actuator/health = UP（X-Trace-Id=53e0b614e66f42f8a500533e3a58cef0）
+[PASS] 服务健康：Python /health?shallow=1 = 200
+[PASS] 服务健康：Qdrant /collections = 200
+[PASS] 核心读链路冒烟：GET /shop/1 返回 200
+
+============================================================
+ M8-04 干净环境重建校验汇总：PASS=15 | WARN=0 | FAIL=0
+ 证据日志：docs\evidence\m8-clean-rebuild-20261221-093542.log
+============================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261221093546
+**********************

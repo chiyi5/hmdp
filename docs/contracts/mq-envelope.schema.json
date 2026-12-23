@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://hmdp.local/contracts/mq-envelope.schema.json",
+  "title": "HMDP RocketMQ EventEnvelope Contract",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "version",
+    "occurredAt",
+    "producer",
+    "traceId",
+    "payload"
+  ],
+  "properties": {
+    "eventId": { "type": "string", "minLength": 8 },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "SECKILL_ORDER_REQUESTED",
+        "ORDER_TIMEOUT_CHECK",
+        "USER_BEHAVIOR",
+        "CONTENT_CHANGED",
+        "AGENT_ACTION_AUDIT"
+      ]
+    },
+    "version": { "type": "integer", "const": 1 },
+    "occurredAt": { "type": "string", "minLength": 10 },
+    "producer": { "type": "string", "minLength": 1 },
+    "traceId": { "type": "string", "minLength": 1 },
+    "userId": { "type": ["integer", "null"] },
+    "payload": { "type": "object" }
+  },
+  "definitions": {
+    "SeckillOrderRequestedEvent": {
+      "type": "object",
+      "required": ["requestId", "userId", "voucherId"],
+      "properties": {
+        "requestId": { "type": "string", "minLength": 1 },
+        "userId": { "type": "integer" },
+        "voucherId": { "type": "integer" },
+        "ip": { "type": ["string", "null"] }
+      }
+    },
+    "OrderTimeoutCheckEvent": {
+      "type": "object",
+      "required": ["orderId", "requestId", "userId", "voucherId"],
+      "properties": {
+        "orderId": { "type": "integer" },
+        "requestId": { "type": "string", "minLength": 1 },
+        "userId": { "type": "integer" },
+        "voucherId": { "type": "integer" }
+      }
+    },
+    "ContentChangedEvent": {
+      "type": "object",
+      "required": ["docType", "sourceId", "op"],
+      "properties": {
+        "docType": { "type": "string", "enum": ["shop", "blog", "comment", "faq"] },
+        "sourceId": { "type": "integer" },
+        "op": { "type": "string", "enum": ["UPSERT", "DELETE"] }
+      }
+    },
+    "UserBehaviorEvent": {
+      "type": "object",
+      "required": ["behavior", "targetType", "targetId"],
+      "properties": {
+        "behavior": { "type": "string", "enum": ["VIEW", "LIKE", "FAVORITE", "CLAIM", "ORDER"] },
+        "targetType": { "type": "string", "minLength": 1 },
+        "targetId": { "type": "integer" },
+        "tags": { "type": ["array", "null"] }
+      }
+    }
+  }
+}

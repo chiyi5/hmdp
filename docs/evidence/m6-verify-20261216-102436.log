@@ -1,0 +1,53 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261216102436
+Username: QUENCHCCCC\86138
+RunAs User: QUENCHCCCC\86138
+Configuration Name: 
+Machine: QUENCHCCCC (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\scripts\verify-m6.ps1 -JavaBaseUrl http://127.0.0.1:18081 -AgentBaseUrl http://127.0.0.1:18090
+Process ID: 31760
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+== M6 端到端验收 java=http://127.0.0.1:18081 agent=http://127.0.0.1:18090 ==
+[PASS] Java health=UP
+[PASS] Python health=ok llm=real
+[PASS] 登录测试用户 A(id=3018) 与 B(id=3019)
+[PASS] M6-01 浏览店铺 1 触发 VIEW 行为事件
+[PASS] M6-01 博客点赞接口调用成功
+[PASS] M6-02 BehaviorConsumer 消费成功，用户画像标签：人均100以内:0.2000, 大关:0.2000, 美食:0.2000
+[PASS] M6-04 显式偏好对话完成 sessionId=s-01M9YAN1CWHYYDSPFYNSF3KFVW
+[PASS] M6-03/04 显式偏好写入且优先级最高：不吃辣,咖啡
+[PASS] M6-10 推荐对话输出 shop_list 结构化卡片
+[PASS] M6-04 画像缓存命中可观测 cacheHits=1
+[PASS] M6-03 画像衰减任务可执行 scanned=5
+[PASS] M6-07 领券触发 interrupt 暂停，输出 need_confirm actionId=act-b9fdb6cfb07f expiresIn=120
+[PASS] M6-07 跨用户尝试确认他人 actionId 返回 403
+[PASS] M6-05/07 确认恢复执行领券成功，返回 voucher_result 卡片 traceId=dee3c3d41edf480b89d4ad9e17f411eb
+[PASS] M6-07 重复确认同一 actionId 返回 409 ACTION_CONFLICT
+[FAIL] M6-09 审计链不完整 toolAudits=0 writeAudits=0
+[PASS] M6-07 过期/不存在 actionId 返回 410 ACTION_EXPIRED
+[PASS] M6-07 拒绝确认后未执行写操作，返回取消提示
+[PASS] M6-09 拒绝操作已单独留痕 write_audit approved=0
+[PASS] M6-06 秒杀确认恢复完成并输出 order_status 卡片
+[PASS] M6-08 每日 token 配额已统计 used=773/200000
+[PASS] M6-08 第 21 次请求触发用户级限流 HTTP 429
+[PASS] M6-10 回答反馈接口落库成功
+[PASS] M6-11 删除会话成功并同步清理 Python checkpoint
+[PASS] M6-11 删除后历史消息不可查（403）
+[PASS] M6-11 清空偏好生效，当前标签数=0
+[PASS] M6-10 前端完整聊天页五类卡片与交互要素齐全
+
+===== M6 验收汇总：PASS=26 / FAIL=1 / SKIP=0 =====
+日志：docs\evidence\m6-verify-20261216-102436.log
+**********************
+Windows PowerShell transcript end
+End time: 20261216102459
+**********************

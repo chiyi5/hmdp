@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hmdp-agent"
+version = "0.1.0"
+description = "城觅探店助手：FastAPI + LangGraph"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "langgraph==0.2.60",
+    "langchain-openai==0.2.14",
+    "qdrant-client==1.12.1",
+    "dashscope>=1.20,<2",
+    "httpx==0.28.1",
+    "redis==5.2.1",
+    "pydantic-settings==2.7.1",
+    "tenacity==9.0.0",
+    "structlog==24.4.0",
+    "jieba==0.42.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "pytest-asyncio==0.25.0",
+    "jsonschema==4.26.0",
+    "ruff==0.8.4",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+exclude = [".venv", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+ignore = ["B008"]  # FastAPI 的 Depends() 默认值
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-q"

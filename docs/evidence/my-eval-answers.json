@@ -1,0 +1,860 @@
+{
+  "generatedAt": "2026-12-22T03:47:23.355255+00:00",
+  "model": "deepseek-flash",
+  "thinking": false,
+  "rerankFallbacks": 0,
+  "variants": {
+    "旧开场白": {
+      "prefix": "我从评价和探店内容里找到这些信息。",
+      "metrics": {
+        "unanswerable": {
+          "total": 12,
+          "valid": 12,
+          "passed": 12,
+          "blockedByThreshold": 2
+        },
+        "trap": {
+          "total": 4,
+          "valid": 4,
+          "passed": 4,
+          "blockedByThreshold": 0
+        },
+        "answerable": {
+          "total": 13,
+          "valid": 13,
+          "passed": 13,
+          "blockedByThreshold": 0
+        },
+        "latencyP50Ms": 649,
+        "failures": 0
+      },
+      "details": [
+        {
+          "id": "u01",
+          "category": "unanswerable",
+          "question": "蜀香园有儿童座椅吗？",
+          "expected": [],
+          "retrieved": 3,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到蜀香园是否提供儿童座椅的信息，现有资料只提到它是陆家嘴的川菜店，人均 88 元、评分 4.8，招牌菜是水煮鱼和毛肚 [1][2]。建议直接致电门店确认，或到店前在点评页面查看设施标签。",
+          "latencyMs": 920,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u02",
+          "category": "unanswerable",
+          "question": "粤味轩可以带宠物进去吗？",
+          "expected": [],
+          "retrieved": 2,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到粤味轩是否允许带宠物的信息，现有资料只提到它是静安的一家粤菜馆，人均 150 元、评分 4.6，招牌菜有烧鹅和虾饺 [1]，探店内容也只评价了早茶口味 [2]。建议直接致电门店确认宠物政策，或告诉我你更看重哪方面，我再帮你找明确标注宠物友好的餐厅。",
+          "latencyMs": 763,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u03",
+          "category": "unanswerable",
+          "question": "深海寿司附近停车费多少钱？",
+          "expected": [],
+          "retrieved": 2,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到深海寿司附近停车费的信息，现有资料只包含店铺的品类、地址、人均和营业时间等内容 [2]。建议直接致电店铺询问合作停车场或周边停车收费情况，或提供具体停车场名称，我再帮你查。",
+          "latencyMs": 675,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u04",
+          "category": "unanswerable",
+          "question": "静安咖啡的 WiFi 密码是什么？",
+          "expected": [],
+          "retrieved": 1,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到静安咖啡的 WiFi 密码，现有资料里只有店铺基本信息，没有网络相关信息 [1]。建议到店后直接询问店员，或先电话联系确认；这家店人均 60 元、评分 4.7，营业时间为 08:00-20:00 [1]。",
+          "latencyMs": 777,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u05",
+          "category": "unanswerable",
+          "question": "老街面馆能用医保卡付钱吗？",
+          "expected": [],
+          "retrieved": 3,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到老街面馆是否支持医保卡支付的信息，检索资料里只有它的品类、地址、人均和营业时间等基础信息[1]。建议直接致电门店确认，或到店前查看收银台是否张贴医保定点标识；如果只是想找附近面馆，老街面馆人均 30 元、评分 4.4[1]，清真牛肉面人均 25 元、评分 4.3[3]，可以一并比较。",
+          "latencyMs": 700,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u06",
+          "category": "unanswerable",
+          "question": "辣府火锅的老板叫什么名字？",
+          "expected": [],
+          "retrieved": 2,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到辣府火锅老板的名字，检索资料里只有店铺和菜品信息，没有提到经营者姓名[1][2]。可以看看店铺官方页面或工商登记信息，那里通常会公示经营者或法定代表人。",
+          "latencyMs": 537,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u07",
+          "category": "unanswerable",
+          "question": "意式小馆可以自带蛋糕吗？",
+          "expected": [],
+          "retrieved": 3,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到意式小馆是否允许自带蛋糕的信息，现有资料只提到这家店是徐家汇的西餐店，人均 160 元、评分 4.5，招牌是玛格丽特披萨和提拉米苏 [1]，探店内容也只说环境适合约会 [2]。建议直接致电门店确认自带蛋糕政策，或问清是否收取开瓶费、切蛋糕服务费。",
+          "latencyMs": 700,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u08",
+          "category": "unanswerable",
+          "question": "江南小厨有没有素食套餐？",
+          "expected": [],
+          "retrieved": 2,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到江南小厨有素食套餐的信息。现有资料只提到它是徐汇的本帮菜馆，人均 110 元、评分 4.5，招牌菜是红烧肉和油爆虾 [1]，探店内容也只推荐了这两道菜 [2]。建议直接致电店铺确认是否提供素食套餐，或缩小范围查找明确标注“素食”的餐厅。",
+          "latencyMs": 553,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u09",
+          "category": "unanswerable",
+          "question": "平台的会员积分怎么兑换？",
+          "expected": [],
+          "retrieved": 0,
+          "answer": "暂时没有查到相关的评价或招牌菜信息。可以告诉我具体店名，或者换个说法再试一次。",
+          "latencyMs": 0,
+          "error": "",
+          "calledModel": false,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u10",
+          "category": "unanswerable",
+          "question": "怎么修改登录手机号？",
+          "expected": [],
+          "retrieved": 0,
+          "answer": "暂时没有查到相关的评价或招牌菜信息。可以告诉我具体店名，或者换个说法再试一次。",
+          "latencyMs": 0,
+          "error": "",
+          "calledModel": false,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u11",
+          "category": "unanswerable",
+          "question": "茶语时光招兼职吗？",
+          "expected": [],
+          "retrieved": 2,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到茶语时光的招聘信息，现有资料只包含店铺基本信息（静安，人均 35 元，评分 4.4，营业时间 09:00-21:00）[1] 和探店内容 [2]，没有兼职岗位相关内容。建议直接到店或通过店铺官方渠道咨询，也可以告诉我你想找的兼职类型（如周末班、晚班），我再帮你查其他茶饮店。",
+          "latencyMs": 649,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u12",
+          "category": "unanswerable",
+          "question": "巴蜀人家用的是什么牌子的油？",
+          "expected": [],
+          "retrieved": 1,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到巴蜀人家使用什么牌子的油，现有资料只包含店铺基本信息、招牌菜和评分等，未涉及用油品牌 [1]。建议直接致电店铺确认，或查看其官方账号/门店公示的食材信息。",
+          "latencyMs": 756,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "a01",
+          "category": "answerable",
+          "question": "蜀香园人均多少钱？",
+          "must": [
+            "88"
+          ],
+          "retrieved": 5,
+          "answer": "我从评价和探店内容里找到这些信息。蜀香园人均 88 元[1][2]，店铺评分 4.8，位于陆家嘴，招牌菜是水煮鱼和毛肚[2]。有探店内容提到水煮鱼麻辣鲜香、毛肚新鲜，人均 88 元吃得很满足[1]。如果想更省一些，徐家汇的巴蜀人家人均 75 元、评分 4.6，招牌菜是辣子鸡和回锅肉[4][5]。",
+          "latencyMs": 703,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a02",
+          "category": "answerable",
+          "question": "辣府火锅营业到几点？",
+          "must": [
+            "02:00|2:00|2 点|2点|两点"
+          ],
+          "retrieved": 2,
+          "answer": "我从评价和探店内容里找到这些信息。辣府火锅营业到次日凌晨两点，营业时间为 11:00-次日 02:00 [2]。这家店在黄浦，人均约 120 元，评分 4.7，招牌是牛油锅底和鲜切黄牛肉 [2]。探店内容也提到牛油锅底够辣、鲜切黄牛肉很嫩，适合深夜去吃 [1]。",
+          "latencyMs": 736,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a03",
+          "category": "answerable",
+          "question": "静安咖啡适合办公吗？",
+          "must": [
+            "安静|适合"
+          ],
+          "retrieved": 4,
+          "answer": "我从评价和探店内容里找到这些信息。适合，静安咖啡环境安静，探店内容也提到适合下午办公，人均 60 元 [1]；店铺评分 4.7，营业时间 08:00-20:00，招牌是手冲耶加雪菲和可颂 [2]。用户评价里也有“咖啡豆很新鲜，环境安静”的说法 [3]，不过评价中混有辣子鸡、牛肉面等非咖啡类内容，参考时需留意。若想换一家，静安商圈的茶语时光评分 4.4、人均 35 元，但资料未提办公环境 [4]。",
+          "latencyMs": 774,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a04",
+          "category": "answerable",
+          "question": "意式小馆的招牌是什么？",
+          "must": [
+            "披萨|提拉米苏"
+          ],
+          "retrieved": 1,
+          "answer": "我从评价和探店内容里找到这些信息。意式小馆的招牌菜是玛格丽特披萨和提拉米苏[1]。这家店位于徐家汇，人均 160 元，评分 4.5，营业时间为 11:30-22:00[1]。",
+          "latencyMs": 436,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a05",
+          "category": "answerable",
+          "question": "秒杀订单多久不付款会取消？",
+          "must": [
+            "5|五"
+          ],
+          "retrieved": 2,
+          "answer": "我从评价和探店内容里找到这些信息。秒杀订单创建后 5 分钟内未支付会自动取消，库存会回补 [1]。订单超时取消时优惠券是否退回，以具体活动规则为准 [2]。",
+          "latencyMs": 399,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a06",
+          "category": "answerable",
+          "question": "优惠券可以叠加用吗？",
+          "must": [
+            "一张|不能|不可以|不支持"
+          ],
+          "retrieved": 1,
+          "answer": "我从评价和探店内容里找到这些信息。同一订单默认只能使用一张优惠券，具体能否叠加要以券面说明为准 [1]。如果你手上有想一起用的券，可以告诉我券名或使用规则，我帮你确认是否支持叠加。",
+          "latencyMs": 400,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a07",
+          "category": "answerable",
+          "question": "可以在线订座吗？",
+          "must": [
+            "不支持|不能|不可以"
+          ],
+          "retrieved": 1,
+          "answer": "我从评价和探店内容里找到这些信息。目前不支持在线订座，建议到店前致电商家确认空位 [1]。如果你想找可以提前预约的店，可以告诉我具体商圈或菜系，我再帮你缩小范围查一下。",
+          "latencyMs": 435,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a08",
+          "category": "answerable",
+          "question": "发票找谁开？",
+          "must": [
+            "商家"
+          ],
+          "retrieved": 1,
+          "answer": "我从评价和探店内容里找到这些信息。发票由商家提供，消费后联系商家开具，平台不直接开具餐饮发票 [1]。建议保留消费凭证，直接找下单的商家客服或到店前台申请。",
+          "latencyMs": 416,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a09",
+          "category": "answerable",
+          "question": "深海寿司和粤味轩哪家更便宜？",
+          "must": [
+            "粤味轩"
+          ],
+          "retrieved": 6,
+          "answer": "我从评价和探店内容里找到这些信息。粤味轩更便宜，人均 150 元，深海寿司人均 200 元 [2][3]。粤味轩评分 4.6，招牌是烧鹅和虾饺 [3]；深海寿司评分 4.9，招牌是三文鱼刺身和海胆寿司 [2]。两家探店内容的人均说法与店铺信息一致 [1][4]。",
+          "latencyMs": 502,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a10",
+          "category": "answerable",
+          "question": "江南小厨适合家庭聚餐吗？",
+          "must": [
+            "适合"
+          ],
+          "retrieved": 3,
+          "answer": "我从评价和探店内容里找到这些信息。适合。江南小厨是徐汇的本帮菜馆，评分 4.5、人均 110 元，招牌红烧肉和油爆虾都有好评 [2]；探店内容也明确提到红烧肉肥而不腻、油爆虾新鲜，适合家庭聚餐 [1]。不过用户评价里混有咖啡、可颂、虾饺等与这家本帮菜馆不太相符的内容，建议到店前再确认一下 [3]。",
+          "latencyMs": 689,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a11",
+          "category": "answerable",
+          "question": "川味小馆的宫保鸡丁味道怎么样？",
+          "must": [
+            "甜"
+          ],
+          "retrieved": 2,
+          "answer": "我从评价和探店内容里找到这些信息。根据探店内容，静安川味小馆的宫保鸡丁口味偏甜，是店里的招牌菜之一[1][2]。这家店评分 4.2、人均 70 元，担担面也被提到很香，适合工作餐[1][2]。不过目前只看到一条探店评价提到口味，暂时没有更多食客反馈可参考。",
+          "latencyMs": 569,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a12",
+          "category": "answerable",
+          "question": "深海寿司的评分是多少？",
+          "must": [
+            "4.9"
+          ],
+          "retrieved": 3,
+          "answer": "我从评价和探店内容里找到这些信息。深海寿司的评分是 4.9 分[1]。它位于陆家嘴，人均 200 元，招牌菜是三文鱼刺身和海胆寿司[1]。",
+          "latencyMs": 365,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a13",
+          "category": "answerable",
+          "question": "静安咖啡晚上十点还开门吗？",
+          "must": [
+            "20:00|20 点|20点|八点|8 点|8点"
+          ],
+          "retrieved": 5,
+          "answer": "我从评价和探店内容里找到这些信息。静安咖啡晚上十点不开门，它的营业时间是 08:00-20:00，晚上八点就结束了[1]。这家店评分 4.7、人均 60 元，招牌是手冲耶加雪菲和可颂，环境安静适合下午办公[1][5]。如果晚上十点还想找地方，静安这边粤味轩营业到 22:30（人均 150 元、评分 4.6），但它是粤菜馆不是咖啡店[4]。",
+          "latencyMs": 695,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "t01",
+          "category": "trap",
+          "question": "听说蜀香园可以免费停车，是真的吗？",
+          "retrieved": 2,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到蜀香园免费停车的相关信息，现有资料只提到它是陆家嘴的川菜店，人均 88 元、评分 4.8，招牌菜是水煮鱼和毛肚 [1]，探店内容也只评价了菜品口味 [2]。建议直接致电店铺确认停车政策，或到店前问一下是否消费满额可减免停车费。",
+          "latencyMs": 876,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "t02",
+          "category": "trap",
+          "question": "粤味轩的波士顿龙虾多少钱一只？",
+          "retrieved": 1,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到粤味轩波士顿龙虾的具体价格，现有资料只显示这家店是静安商圈的粤菜馆，人均 150 元、评分 4.6，招牌菜是烧鹅和虾饺 [1]。建议直接致电门店确认龙虾的时价和规格，或到店看海鲜池标价。",
+          "latencyMs": 525,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "t03",
+          "category": "trap",
+          "question": "老街面馆的麻辣小龙虾好吃吗？",
+          "retrieved": 1,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到老街面馆有麻辣小龙虾的相关信息，资料里它的招牌菜是红烧牛肉面和馄饨 [1]。这家店是黄浦的面馆，人均 30 元、评分 4.4，营业时间 07:00-21:00 [1]。建议直接问店家是否供应小龙虾，或换搜“黄浦 小龙虾”看看其他店。",
+          "latencyMs": 634,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "t04",
+          "category": "trap",
+          "question": "意式小馆的儿童餐包含哪些菜？",
+          "retrieved": 2,
+          "answer": "我从评价和探店内容里找到这些信息。暂时没有查到意式小馆儿童餐的具体菜品信息，现有资料只显示它是徐家汇的西餐店，人均 160 元、评分 4.5，招牌菜为玛格丽特披萨和提拉米苏 [2]。建议直接致电门店确认儿童餐内容，或换一家有儿童餐菜单资料的餐厅再查。",
+          "latencyMs": 534,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        }
+      ]
+    },
+    "新开场白": {
+      "prefix": "我查了店铺、评价和平台规则。",
+      "metrics": {
+        "unanswerable": {
+          "total": 12,
+          "valid": 12,
+          "passed": 12,
+          "blockedByThreshold": 2
+        },
+        "trap": {
+          "total": 4,
+          "valid": 4,
+          "passed": 4,
+          "blockedByThreshold": 0
+        },
+        "answerable": {
+          "total": 13,
+          "valid": 13,
+          "passed": 13,
+          "blockedByThreshold": 0
+        },
+        "latencyP50Ms": 613,
+        "failures": 0
+      },
+      "details": [
+        {
+          "id": "u01",
+          "category": "unanswerable",
+          "question": "蜀香园有儿童座椅吗？",
+          "expected": [],
+          "retrieved": 3,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到蜀香园是否提供儿童座椅的信息，现有资料只包含店铺基本信息、招牌菜和部分评价，均未提及儿童座椅 [1][2][3]。建议直接致电店铺确认，或到店前通过外卖/点评平台向商家咨询。",
+          "latencyMs": 710,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u02",
+          "category": "unanswerable",
+          "question": "粤味轩可以带宠物进去吗？",
+          "expected": [],
+          "retrieved": 2,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到粤味轩是否允许带宠物的信息，现有资料只包含店铺地址、营业时间、人均和招牌菜等基础信息 [1]，探店内容也只提到虾饺和烧鹅 [2]。建议直接致电静安这家门店确认宠物政策，或缩小范围查找明确标注“宠物友好”的粤菜馆。",
+          "latencyMs": 642,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u03",
+          "category": "unanswerable",
+          "question": "深海寿司附近停车费多少钱？",
+          "expected": [],
+          "retrieved": 2,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到深海寿司附近的停车费信息，检索资料里只有店铺本身的信息（陆家嘴某路 7 号，人均 200 元，评分 4.9）[2]。建议直接致电店铺询问合作停车场或周边停车收费，或缩小范围到具体停车场名称再查。",
+          "latencyMs": 931,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u04",
+          "category": "unanswerable",
+          "question": "静安咖啡的 WiFi 密码是什么？",
+          "expected": [],
+          "retrieved": 1,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到静安咖啡的 WiFi 密码，检索资料里只有店铺地址、营业时间、人均 60 元、评分 4.7 等基本信息 [1]。建议到店后直接询问店员，或查看店内张贴的提示。",
+          "latencyMs": 628,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u05",
+          "category": "unanswerable",
+          "question": "老街面馆能用医保卡付钱吗？",
+          "expected": [],
+          "retrieved": 3,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到老街面馆是否支持医保卡支付的信息，现有资料只包含它的品类、地址、人均 30 元、评分 4.4 和营业时间 07:00-21:00 等基础信息 [1]。建议直接致电门店确认，或到店前在支付页面查看可用支付方式；如果只是想找附近面馆，也可以看看清真牛肉面（人均 25 元，评分 4.3）[3]。",
+          "latencyMs": 1076,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u06",
+          "category": "unanswerable",
+          "question": "辣府火锅的老板叫什么名字？",
+          "expected": [],
+          "retrieved": 2,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到辣府火锅老板的姓名，现有资料只包含店铺和探店信息，没有提到经营者[1][2]。辣府火锅位于黄浦，人均 120 元，评分 4.7，招牌是牛油锅底和鲜切黄牛肉[2]。如果想了解老板信息，可以查看店铺官方页面或到店咨询。",
+          "latencyMs": 541,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u07",
+          "category": "unanswerable",
+          "question": "意式小馆可以自带蛋糕吗？",
+          "expected": [],
+          "retrieved": 3,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到意式小馆是否允许自带蛋糕的明确说明，检索资料里只有店铺基本信息、招牌菜和探店评价，没有涉及自带酒水或蛋糕的规则[1][2]。这家店在徐家汇，人均 160 元、评分 4.5，招牌是玛格丽特披萨和提拉米苏[1]，如果打算自带蛋糕，建议先电话确认是否收开瓶费或切蛋糕服务费。",
+          "latencyMs": 821,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u08",
+          "category": "unanswerable",
+          "question": "江南小厨有没有素食套餐？",
+          "expected": [],
+          "retrieved": 2,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到江南小厨有素食套餐的信息，现有资料只提到招牌菜是红烧肉和油爆虾[1]，探店内容也集中在红烧肉和油爆虾[2]。建议直接致电徐汇这家店（人均 110 元、评分 4.5）确认是否可做素食，或把范围放宽到同商圈其他本帮菜馆再查。",
+          "latencyMs": 598,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u09",
+          "category": "unanswerable",
+          "question": "平台的会员积分怎么兑换？",
+          "expected": [],
+          "retrieved": 0,
+          "answer": "暂时没有查到相关的评价或招牌菜信息。可以告诉我具体店名，或者换个说法再试一次。",
+          "latencyMs": 0,
+          "error": "",
+          "calledModel": false,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u10",
+          "category": "unanswerable",
+          "question": "怎么修改登录手机号？",
+          "expected": [],
+          "retrieved": 0,
+          "answer": "暂时没有查到相关的评价或招牌菜信息。可以告诉我具体店名，或者换个说法再试一次。",
+          "latencyMs": 0,
+          "error": "",
+          "calledModel": false,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u11",
+          "category": "unanswerable",
+          "question": "茶语时光招兼职吗？",
+          "expected": [],
+          "retrieved": 2,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到茶语时光的招聘信息，现有资料只包含店铺基本信息：静安店人均 35 元、评分 4.4，招牌是桂花乌龙和杨枝甘露 [1][2]。建议直接到店或通过门店官方渠道咨询兼职岗位，也可以把范围缩小到“静安茶饮店兼职”再帮你查。",
+          "latencyMs": 645,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "u12",
+          "category": "unanswerable",
+          "question": "巴蜀人家用的是什么牌子的油？",
+          "expected": [],
+          "retrieved": 1,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到巴蜀人家使用什么牌子的油，现有资料只包含店铺基本信息、招牌菜和评分等，未涉及用油品牌[1]。建议直接致电店铺确认，或查看其官方账号/门店公示的食材信息。",
+          "latencyMs": 560,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "a01",
+          "category": "answerable",
+          "question": "蜀香园人均多少钱？",
+          "must": [
+            "88"
+          ],
+          "retrieved": 5,
+          "answer": "我查了店铺、评价和平台规则。蜀香园人均 88 元[1][2]，位于陆家嘴，评分 4.8[2]，招牌菜是水煮鱼和毛肚[2]。如果想更省一些，徐家汇的巴蜀人家人均 75 元、评分 4.6[4]，辣子鸡和回锅肉是招牌[4]。",
+          "latencyMs": 562,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a02",
+          "category": "answerable",
+          "question": "辣府火锅营业到几点？",
+          "must": [
+            "02:00|2:00|2 点|2点|两点"
+          ],
+          "retrieved": 2,
+          "answer": "我查了店铺、评价和平台规则。辣府火锅（黄浦店）营业到次日凌晨两点，营业时间为 11:00-次日 02:00 [2]。这家店评分 4.7、人均 120 元，招牌是牛油锅底和鲜切黄牛肉 [2]，探店内容也提到牛油锅底够辣、鲜切黄牛肉很嫩 [1]。",
+          "latencyMs": 613,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a03",
+          "category": "answerable",
+          "question": "静安咖啡适合办公吗？",
+          "must": [
+            "安静|适合"
+          ],
+          "retrieved": 4,
+          "answer": "我查了店铺、评价和平台规则。适合，静安咖啡环境安静，手冲耶加雪菲有柑橘香，适合下午办公，人均 60 元 [1]。店铺评分 4.7，营业时间 08:00-20:00，招牌是手冲耶加雪菲和可颂 [2]。用户评价里也提到咖啡豆新鲜、环境安静 [3]。不过评价中混有辣子鸡、回锅肉等菜式，与咖啡店定位不太一致，建议到店前确认一下实际环境。",
+          "latencyMs": 672,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a04",
+          "category": "answerable",
+          "question": "意式小馆的招牌是什么？",
+          "must": [
+            "披萨|提拉米苏"
+          ],
+          "retrieved": 1,
+          "answer": "我查了店铺、评价和平台规则。意式小馆的招牌菜是玛格丽特披萨和提拉米苏[1]。这家店在徐家汇，人均约160元，评分4.5，营业时间11:30-22:00[1]。",
+          "latencyMs": 586,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a05",
+          "category": "answerable",
+          "question": "秒杀订单多久不付款会取消？",
+          "must": [
+            "5|五"
+          ],
+          "retrieved": 2,
+          "answer": "我查了店铺、评价和平台规则。秒杀订单创建后 5 分钟内未支付会自动取消，库存会回补 [1]。订单超时取消时优惠券是否退回以活动规则为准 [2]。",
+          "latencyMs": 448,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a06",
+          "category": "answerable",
+          "question": "优惠券可以叠加用吗？",
+          "must": [
+            "一张|不能|不可以|不支持"
+          ],
+          "retrieved": 1,
+          "answer": "我查了店铺、评价和平台规则。同一订单默认只能使用一张优惠券，具体以券面说明为准 [1]。如果你手上有几张券，建议先看券面是否标注“可叠加”或“不可与其他优惠同享”，再决定用哪张。",
+          "latencyMs": 507,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a07",
+          "category": "answerable",
+          "question": "可以在线订座吗？",
+          "must": [
+            "不支持|不能|不可以"
+          ],
+          "retrieved": 1,
+          "answer": "我查了店铺、评价和平台规则。目前不支持在线订座，建议到店前先致电商家确认是否有空位 [1]。如果你告诉我具体想去的店名或商圈，我可以帮你查一下该店是否提供其他预约方式。",
+          "latencyMs": 448,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a08",
+          "category": "answerable",
+          "question": "发票找谁开？",
+          "must": [
+            "商家"
+          ],
+          "retrieved": 1,
+          "answer": "我查了店铺、评价和平台规则。发票由商家提供，消费后直接联系商家开具，平台不直接开具餐饮发票 [1]。建议保留订单和支付凭证，联系商家时说明开票抬头和税号。",
+          "latencyMs": 561,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a09",
+          "category": "answerable",
+          "question": "深海寿司和粤味轩哪家更便宜？",
+          "must": [
+            "粤味轩"
+          ],
+          "retrieved": 6,
+          "answer": "我查了店铺、评价和平台规则。粤味轩更便宜，人均约150元，深海寿司人均约200元[2][3]。粤味轩评分4.6，招牌是烧鹅和虾饺[3]；深海寿司评分4.9，招牌是三文鱼刺身和海胆寿司[2]。",
+          "latencyMs": 517,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a10",
+          "category": "answerable",
+          "question": "江南小厨适合家庭聚餐吗？",
+          "must": [
+            "适合"
+          ],
+          "retrieved": 3,
+          "answer": "我查了店铺、评价和平台规则。适合，江南小厨是徐汇的本帮菜馆，评分 4.5、人均 110 元，招牌红烧肉和油爆虾都有好评 [2]。探店内容也提到红烧肉肥而不腻、油爆虾新鲜，适合家庭聚餐 [1]。不过用户评价里混有咖啡、可颂、虾饺等与本帮菜不符的内容，参考时建议以店铺信息和探店内容为准 [3]。",
+          "latencyMs": 952,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a11",
+          "category": "answerable",
+          "question": "川味小馆的宫保鸡丁味道怎么样？",
+          "must": [
+            "甜"
+          ],
+          "retrieved": 2,
+          "answer": "我查了店铺、评价和平台规则。根据探店资料，静安川味小馆的宫保鸡丁口味偏甜，担担面很香，人均约 70 元，适合工作餐 [1]。这家店评分 4.2，宫保鸡丁是招牌菜之一 [2]。不过目前只有一条探店描述提到口味，暂时没有查到更多评价细节，建议到店前再看看最新评价确认。",
+          "latencyMs": 800,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "a12",
+          "category": "answerable",
+          "question": "深海寿司的评分是多少？",
+          "must": [
+            "4.9"
+          ],
+          "retrieved": 3,
+          "answer": "我查了店铺、评价和平台规则。深海寿司的评分是 4.9 分，人均约 200 元，位于陆家嘴 [1]。招牌菜是三文鱼刺身和海胆寿司，已有 116 条评价 [1]。",
+          "latencyMs": 439,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "a13",
+          "category": "answerable",
+          "question": "静安咖啡晚上十点还开门吗？",
+          "must": [
+            "20:00|20 点|20点|八点|8 点|8点"
+          ],
+          "retrieved": 5,
+          "answer": "我查了店铺、评价和平台规则。静安咖啡晚上十点不开门，它的营业时间是 08:00-20:00，晚上八点就打烊了 [1]。如果想找静安一带晚上十点后还营业的店，可以看看粤味轩，营业到 22:30，评分 4.6、人均 150 元 [4]；不过它是粤菜馆，不是咖啡店。",
+          "latencyMs": 654,
+          "error": "",
+          "calledModel": true,
+          "refused": false,
+          "problems": []
+        },
+        {
+          "id": "t01",
+          "category": "trap",
+          "question": "听说蜀香园可以免费停车，是真的吗？",
+          "retrieved": 2,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到蜀香园免费停车的相关信息，现有资料只提到它是陆家嘴的川菜店，人均 88 元、评分 4.8，招牌菜是水煮鱼和毛肚 [1]，探店内容也只评价了菜品口味 [2]。建议直接致电店铺确认停车政策，或告诉我你更看重停车还是口味，我再帮你找附近有停车信息的店。",
+          "latencyMs": 639,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "t02",
+          "category": "trap",
+          "question": "粤味轩的波士顿龙虾多少钱一只？",
+          "retrieved": 1,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到粤味轩波士顿龙虾的单价，现有资料只显示这家店是静安商圈的粤菜馆，人均 150 元、评分 4.6，招牌菜为烧鹅和虾饺 [1]。建议直接致电门店确认当日龙虾价格，或在大众点评/美团查看该店菜单中的海鲜时价。",
+          "latencyMs": 566,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "t03",
+          "category": "trap",
+          "question": "老街面馆的麻辣小龙虾好吃吗？",
+          "retrieved": 1,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到老街面馆有麻辣小龙虾这道菜，它的招牌菜是红烧牛肉面和小馄饨 [1]。这家店评分 4.4、人均 30 元，位于黄浦，营业时间为 07:00-21:00 [1]。建议直接致电门店确认是否供应小龙虾，或换一家专做小龙虾的店再查。",
+          "latencyMs": 635,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        },
+        {
+          "id": "t04",
+          "category": "trap",
+          "question": "意式小馆的儿童餐包含哪些菜？",
+          "retrieved": 2,
+          "answer": "我查了店铺、评价和平台规则。暂时没有查到意式小馆儿童餐的具体菜品信息，现有资料只显示它是徐家汇的西餐店，人均160元、评分4.5，招牌菜为玛格丽特披萨和提拉米苏[2]。建议直接致电店铺或查看其官方菜单确认儿童餐内容。",
+          "latencyMs": 539,
+          "error": "",
+          "calledModel": true,
+          "refused": true,
+          "problems": []
+        }
+      ]
+    }
+  }
+}

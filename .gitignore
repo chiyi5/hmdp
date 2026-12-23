@@ -1,0 +1,67 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### 本地密钥与配置（不入库） ###
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+config/local.env
+application-local.yaml
+application.yaml.bak-*
+logs/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Python（agent/）###
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+### RAG 本地缓存（M5）###
+.rag-cache/
+.rag-qdrant/
+.rag-eval/
+agent/.rag-cache/
+agent/.rag-qdrant/
+agent/.rag-eval/
+
+# M7 coverage temp files
+.coverage
+htmlcov/
+
+# 黑马点评原版前端（第三方），本机演示用，不入库
+frontend/nginx-1.18.0/

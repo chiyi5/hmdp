@@ -1,0 +1,708 @@
+{
+  "generatedAt": "2026-12-22T03:07:12.104296+00:00",
+  "model": "deepseek-flash",
+  "thinking": false,
+  "timeoutSeconds": 3.0,
+  "metrics": {
+    "route": {
+      "total": 40,
+      "byRule": 12,
+      "ruleOnlyCorrect": 31,
+      "correct": 40
+    },
+    "rewrite": {
+      "total": 10,
+      "byRule": 0,
+      "ruleOnlyCorrect": 3,
+      "correct": 10
+    },
+    "llmCalls": 38,
+    "llmFailures": 0,
+    "latencyP50Ms": 594,
+    "latencyP95Ms": 920,
+    "tokens": {
+      "input": 11450,
+      "output": 2409
+    }
+  },
+  "details": [
+    {
+      "id": "r01",
+      "type": "route",
+      "text": "附近人均100以内的火锅",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": "火锅"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r02",
+      "type": "route",
+      "text": "你好，帮我推荐一家日料",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": "日料"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r03",
+      "type": "route",
+      "text": "附近有什么好吃的，谢谢",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r04",
+      "type": "route",
+      "text": "谢谢你",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "CHITCHAT",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r05",
+      "type": "route",
+      "text": "店铺 3 有什么优惠券",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "COUPON",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r06",
+      "type": "route",
+      "text": "shopId 5 的地址和营业时间",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "DETAIL",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r07",
+      "type": "route",
+      "text": "帮我领券 8",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "COUPON",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r08",
+      "type": "route",
+      "text": "今天股票涨了吗",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "OUT_OF_SCOPE",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r09",
+      "type": "route",
+      "text": "我不喜欢吃火锅，推荐点别的",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r10",
+      "type": "route",
+      "text": "粤味轩的招牌菜是什么",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r11",
+      "type": "route",
+      "text": "周末带爸妈吃饭，想要安静点能停车的地方",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 KNOWLEDGE/RECOMMEND"
+      ],
+      "latencyMs": 830.0631999882171,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r12",
+      "type": "route",
+      "text": "给我女朋友过生日去哪比较合适",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 KNOWLEDGE/RECOMMEND"
+      ],
+      "latencyMs": 482.3690999910468,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r13",
+      "type": "route",
+      "text": "这附近有没有适合遛娃的",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 678.9456999977119,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r14",
+      "type": "route",
+      "text": "海底捞几点营业",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 479.8751999915112,
+      "error": "",
+      "result": {
+        "intent": "DETAIL",
+        "keyword": "海底捞"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r15",
+      "type": "route",
+      "text": "新白鹿怎么走啊",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 614.4452000007732,
+      "error": "",
+      "result": {
+        "intent": "DETAIL",
+        "keyword": "新白鹿"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r16",
+      "type": "route",
+      "text": "外婆家的电话多少",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 602.5954999931855,
+      "error": "",
+      "result": {
+        "intent": "DETAIL",
+        "keyword": "外婆家"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r17",
+      "type": "route",
+      "text": "想喝点东西，坐着聊会天",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 683.4401000087382,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r18",
+      "type": "route",
+      "text": "推荐几家评分高的烤肉店",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 527.3798999987775,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": "烤肉"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r19",
+      "type": "route",
+      "text": "预算两百，两个人，想吃顿好的",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 613.9531999942847,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r20",
+      "type": "route",
+      "text": "海底捞现在有团购吗",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 672.3515000048792,
+      "error": "",
+      "result": {
+        "intent": "COUPON",
+        "keyword": "海底捞"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r21",
+      "type": "route",
+      "text": "天气这么热，推荐家凉快的店",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 741.3680999889039,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r22",
+      "type": "route",
+      "text": "你能做什么呀",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 CHITCHAT"
+      ],
+      "latencyMs": 523.8747999974294,
+      "error": "",
+      "result": {
+        "intent": "CHITCHAT",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r23",
+      "type": "route",
+      "text": "算了不找了，今天就这样吧",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 CHITCHAT"
+      ],
+      "latencyMs": 724.8242999921786,
+      "error": "",
+      "result": {
+        "intent": "CHITCHAT",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r24",
+      "type": "route",
+      "text": "帮我把这句话翻译成英文",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "OUT_OF_SCOPE",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r25",
+      "type": "route",
+      "text": "附近哪家店营业到最晚",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 983.242699992843,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r26",
+      "type": "route",
+      "text": "请客户吃饭，要有包间的",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 KNOWLEDGE/RECOMMEND"
+      ],
+      "latencyMs": 585.3370999975596,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r27",
+      "type": "route",
+      "text": "一个人吃，快一点的",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 627.8779999993276,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r28",
+      "type": "route",
+      "text": "优惠券过期了还能用吗",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 512.2917999979109,
+      "error": "",
+      "result": {
+        "intent": "COUPON",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r29",
+      "type": "route",
+      "text": "订单多久不付款会自动取消",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 457.31109999178443,
+      "error": "",
+      "result": {
+        "intent": "ORDER",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r30",
+      "type": "route",
+      "text": "不要太贵的火锅",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 486.97379999794066,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": "火锅"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r31",
+      "type": "route",
+      "text": "火锅吃腻了，换个口味",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 557.4280000000726,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r32",
+      "type": "route",
+      "text": "外婆家和新白鹿哪个更值得去",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 KNOWLEDGE"
+      ],
+      "latencyMs": 627.571999997599,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r33",
+      "type": "route",
+      "text": "我想吃点清淡的",
+      "source": "rule",
+      "ruleOnlyMistakes": [],
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r34",
+      "type": "route",
+      "text": "明天要不要带伞",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 OUT_OF_SCOPE"
+      ],
+      "latencyMs": 681.8055000039749,
+      "error": "",
+      "result": {
+        "intent": "OUT_OF_SCOPE",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r35",
+      "type": "route",
+      "text": "帮我想个生日祝福",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 OUT_OF_SCOPE"
+      ],
+      "latencyMs": 611.9314999959897,
+      "error": "",
+      "result": {
+        "intent": "OUT_OF_SCOPE",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r36",
+      "type": "route",
+      "text": "杭州哪里的小龙虾正宗",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 637.1679000003496,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": "小龙虾"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r37",
+      "type": "route",
+      "text": "有没有能带狗进去的咖啡馆",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 613.347699996666,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": "咖啡馆"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r38",
+      "type": "route",
+      "text": "老板娘脾气怎么样，听说那家绿茶不错",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 658.1756000086898,
+      "error": "",
+      "result": {
+        "intent": "KNOWLEDGE",
+        "keyword": "绿茶"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r39",
+      "type": "route",
+      "text": "深夜还开着的烧烤",
+      "source": "llm",
+      "ruleOnlyMistakes": [],
+      "latencyMs": 919.649000003119,
+      "error": "",
+      "result": {
+        "intent": "RECOMMEND",
+        "keyword": "烧烤"
+      },
+      "mistakes": []
+    },
+    {
+      "id": "r40",
+      "type": "route",
+      "text": "给我讲个笑话",
+      "source": "llm",
+      "ruleOnlyMistakes": [
+        "意图=SEARCH，应为 OUT_OF_SCOPE/CHITCHAT"
+      ],
+      "latencyMs": 873.2880000025034,
+      "error": "",
+      "result": {
+        "intent": "CHITCHAT",
+        "keyword": null
+      },
+      "mistakes": []
+    },
+    {
+      "id": "w01",
+      "type": "rewrite",
+      "text": "要安静一点的",
+      "source": "llm",
+      "latencyMs": 369.4109999923967,
+      "error": "",
+      "result": "附近这 3 家火锅店（蜀香园、辣府火锅、巴蜀人家）里，要安静一点的。",
+      "ruleOnlyMistakes": [
+        "缺少“火锅”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "w02",
+      "type": "rewrite",
+      "text": "便宜点的呢",
+      "source": "llm",
+      "latencyMs": 376.78990000858903,
+      "error": "",
+      "result": "附近火锅店中便宜点的有哪些？",
+      "ruleOnlyMistakes": [
+        "缺少“火锅”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "w03",
+      "type": "rewrite",
+      "text": "有没有包间",
+      "source": "llm",
+      "latencyMs": 268.78020000003744,
+      "error": "",
+      "result": "适合约会的西餐意式小馆有没有包间？",
+      "ruleOnlyMistakes": [
+        "缺少“意式小馆|西餐”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "w04",
+      "type": "rewrite",
+      "text": "贵不贵",
+      "source": "llm",
+      "latencyMs": 530.192199992598,
+      "error": "",
+      "result": "意式小馆的招牌菜玛格丽特披萨和提拉米苏贵不贵？",
+      "ruleOnlyMistakes": [
+        "缺少“意式小馆”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "w05",
+      "type": "rewrite",
+      "text": "能带小孩去吗",
+      "source": "llm",
+      "latencyMs": 293.4456000075443,
+      "error": "",
+      "result": "深海寿司能带小孩去吗？",
+      "ruleOnlyMistakes": [
+        "缺少“深海寿司”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "w06",
+      "type": "rewrite",
+      "text": "今天天气怎么样",
+      "source": "llm",
+      "latencyMs": 347.7777999942191,
+      "error": "",
+      "result": "今天天气怎么样",
+      "ruleOnlyMistakes": [],
+      "mistakes": []
+    },
+    {
+      "id": "w07",
+      "type": "rewrite",
+      "text": "谢谢，不用了",
+      "source": "llm",
+      "latencyMs": 445.12819999363273,
+      "error": "",
+      "result": "谢谢，不用了",
+      "ruleOnlyMistakes": [],
+      "mistakes": []
+    },
+    {
+      "id": "w08",
+      "type": "rewrite",
+      "text": "周末能用吗",
+      "source": "llm",
+      "latencyMs": 397.5901999947382,
+      "error": "",
+      "result": "蜀香园的满100减30优惠券周末能用吗？",
+      "ruleOnlyMistakes": [
+        "缺少“蜀香园|券”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "w09",
+      "type": "rewrite",
+      "text": "离地铁近的",
+      "source": "llm",
+      "latencyMs": 403.3854000008432,
+      "error": "",
+      "result": "人均100以内的川菜中，离地铁近的有哪些？",
+      "ruleOnlyMistakes": [
+        "缺少“川菜|蜀香园”"
+      ],
+      "mistakes": []
+    },
+    {
+      "id": "w10",
+      "type": "rewrite",
+      "text": "想换个口味，不吃辣的",
+      "source": "llm",
+      "latencyMs": 390.820700005861,
+      "error": "",
+      "result": "附近有什么不辣的火锅？",
+      "ruleOnlyMistakes": [],
+      "mistakes": []
+    }
+  ]
+}

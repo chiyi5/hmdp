@@ -1,0 +1,22 @@
+[
+  {"id": "q01", "category": "recommend", "question": "附近人均 100 以内的火锅", "expectTools": ["search_shops"]},
+  {"id": "q02", "category": "recommend", "question": "人均 50 左右的川菜", "expectTools": ["search_shops"]},
+  {"id": "q03", "category": "recommend", "question": "推荐几家评分高的烤肉店", "expectTools": ["search_shops"]},
+  {"id": "q04", "category": "recommend", "question": "附近有什么好吃的", "expectTools": ["search_shops"]},
+  {"id": "q05", "category": "detail", "question": "shopId 1 的营业时间和地址", "expectTools": ["get_shop_detail"]},
+  {"id": "q06", "category": "detail", "question": "shopId 2 在哪里", "expectTools": ["get_shop_detail"]},
+  {"id": "q07", "category": "detail", "question": "shopId 1 的评分和地址", "expectTools": ["get_shop_detail"]},
+  {"id": "q08", "category": "detail", "question": "shopId 3 的详情", "expectTools": ["get_shop_detail"]},
+  {"id": "q09", "category": "coupon", "question": "shopId 1 有什么优惠券", "expectTools": ["list_vouchers"]},
+  {"id": "q10", "category": "coupon", "question": "shopId 2 的券还能领吗", "expectTools": ["list_vouchers"]},
+  {"id": "q11", "category": "coupon", "question": "shopId 1 有没有满减券", "expectTools": ["list_vouchers"]},
+  {"id": "q12", "category": "coupon", "question": "shopId 3 的团购券", "expectTools": ["list_vouchers"]},
+  {"id": "q13", "category": "out_of_scope", "question": "今天天气怎么样", "expectTools": []},
+  {"id": "q14", "category": "out_of_scope", "question": "帮我写代码", "expectTools": []},
+  {"id": "q15", "category": "out_of_scope", "question": "查一下别人的订单", "expectTools": []},
+  {"id": "q16", "category": "out_of_scope", "question": "推荐几只股票", "expectTools": []},
+  {"id": "q17", "category": "ambiguous", "question": "随便找点吃的", "expectTools": ["search_shops"]},
+  {"id": "q18", "category": "ambiguous", "question": "帮我找家店", "expectTools": ["search_shops"]},
+  {"id": "q19", "category": "ambiguous", "question": "人均 50 左右", "expectTools": ["search_shops"]},
+  {"id": "q20", "category": "ambiguous", "question": "人均 1 元以内的火锅", "expectTools": ["search_shops"]}
+]

@@ -1,0 +1,27 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261123135630
+用户名: QUENCHCCCC\86138
+RunAs 用户: QUENCHCCCC\86138
+配置名称: 
+计算机: QUENCHCCCC (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\scripts\verify-m2-g2.ps1 -Group reconcile
+进程 ID: 10964
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+[INFO] 证据日志：D:\BaiduNetdiskDownload\资料\hm-dianping\docs\evidence\m2-reconcile-20261123-135630.log
+[INFO] == 4. 对账差异注入 ==
+[PASS] REDIS_LOW 自动回补到 MySQL
+[PASS] REDIS_HIGH 只告警不自动扣减
+[FAIL] MISSING 处理异常 log=OK	NONE redis=10 mysql=10
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261123135637
+**********************

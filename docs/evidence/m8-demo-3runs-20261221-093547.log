@@ -1,0 +1,71 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261221093548
+Username: QUENCHCCCC\86138
+RunAs User: QUENCHCCCC\86138
+Configuration Name: 
+Machine: QUENCHCCCC (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File hm-dianping\scripts\run-demo-m8.ps1 -Repeat 3
+Process ID: 14672
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+============================================================
+ M8-01 五分钟演示全链路演练（计划连续执行 3 轮）
+ Java=http://127.0.0.1:8081 | Agent=http://127.0.0.1:8090 | Nginx=http://127.0.0.1:8080
+============================================================
+[PASS] 前置检查：Java health=UP
+[PASS] 前置检查：Python health=ok llmMode=real
+PS>TerminatingError(ConvertFrom-Json): "Invalid JSON primitive: ."
+[PASS] 前置检查：Nginx 聊天页 /chat.html 可达 (200)
+
+-------------------- 第 1 / 3 轮演示 --------------------
+[PASS] R1-0 数据一键重置完成（normalVoucherId=1 seckillVoucherId=50 ragPoints=31）
+[PASS] R1-1 登录成功（phone=13800138800 userId=3275）
+[PASS] R1-2 推荐对话成功（tools=1 shop_list=2 家 sessionId=s-01MAB3V8Z05AXDX8AE9F0J5WZ6）
+[PASS] R1-3 RAG 评价问答成功（sources=6 条，正文含 [n] 可追溯引用）
+[PASS] R1-4 领券确认流成功（actionId=act-06a1622f9b42 ok=true traceId=284503bdade04a27b2fed091581109f9）
+[PASS] R1-5 秒杀确认排队并落单成功（requestId=01MAB3VEP9F9VWAFKPJN0YF8F2 orderId=2134825167342407680 status=CREATED）
+[PASS] R1-6a 重复点击秒杀幂等命中：返回同一 requestId=01MAB3VEP9F9VWAFKPJN0YF8F2（HTTP 202）
+[PASS] R1-6b 日志关联核对通过（requestId 命中 4 行，traceId 命中 11 行）
+[PASS] R1-6c 秒杀三方一致性核对通过（voucherId=50）
+第 1 轮耗时：12.1s（全步绿灯）
+
+-------------------- 第 2 / 3 轮演示 --------------------
+[PASS] R2-0 数据一键重置完成（normalVoucherId=1 seckillVoucherId=50 ragPoints=31）
+[PASS] R2-1 登录成功（phone=13800138800 userId=3275）
+[PASS] R2-2 推荐对话成功（tools=1 shop_list=2 家 sessionId=s-01MAB3VME8KJ462SA68NQW0QJS）
+[PASS] R2-3 RAG 评价问答成功（sources=6 条，正文含 [n] 可追溯引用）
+[PASS] R2-4 领券确认流成功（actionId=act-df3c74980535 ok=true traceId=069c0be47bd44b298818e816e2859ba6）
+[PASS] R2-5 秒杀确认排队并落单成功（requestId=01MAB3VWAY8H5TPXVS5B79WWWT orderId=2134825225811005440 status=CREATED）
+[PASS] R2-6a 重复点击秒杀幂等命中：返回同一 requestId=01MAB3VWAY8H5TPXVS5B79WWWT（HTTP 202）
+[PASS] R2-6b 日志关联核对通过（requestId 命中 4 行，traceId 命中 11 行）
+[PASS] R2-6c 秒杀三方一致性核对通过（voucherId=50）
+第 2 轮耗时：14.1s（全步绿灯）
+
+-------------------- 第 3 / 3 轮演示 --------------------
+[PASS] R3-0 数据一键重置完成（normalVoucherId=1 seckillVoucherId=50 ragPoints=31）
+[PASS] R3-1 登录成功（phone=13800138800 userId=3275）
+[PASS] R3-2 推荐对话成功（tools=1 shop_list=2 家 sessionId=s-01MAB3W25KHWBFT2K1644ZHDMF）
+[PASS] R3-3 RAG 评价问答成功（sources=6 条，正文含 [n] 可追溯引用）
+[PASS] R3-4 领券确认流成功（actionId=act-8d47b38def41 ok=true traceId=cb5f931ccbd74f18b5298a1e02dcf97a）
+[PASS] R3-5 秒杀确认排队并落单成功（requestId=01MAB3W6TRSAKCTBRGMEGQ6MS0 orderId=2134825270882996224 status=CREATED）
+[PASS] R3-6a 重复点击秒杀幂等命中：返回同一 requestId=01MAB3W6TRSAKCTBRGMEGQ6MS0（HTTP 202）
+[PASS] R3-6b 日志关联核对通过（requestId 命中 4 行，traceId 命中 11 行）
+[PASS] R3-6c 秒杀三方一致性核对通过（voucherId=50）
+第 3 轮耗时：10.9s（全步绿灯）
+
+============================================================
+ M8-01 演示演练汇总：轮次=3 | 失败轮次=0 | PASS=30 | FAIL=0
+ 证据日志：docs\evidence\m8-demo-3runs-20261221-093547.log
+============================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261221093625
+**********************

@@ -1,0 +1,44 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261220112200
+Username: QUENCHCCCC\86138
+RunAs User: QUENCHCCCC\86138
+Configuration Name: 
+Machine: QUENCHCCCC (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\scripts\run-m7-it.ps1
+Process ID: 2412
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+PS>TerminatingError(): "The pipeline has been stopped."
+
+==== [STAGE] Component=MQ-Consumer+MySQL+Redis (MqReliabilityIT) ====
+
+[PASS] Component=MQ-Consumer+MySQL+Redis (MqReliabilityIT) (81.9s)
+
+==== [STAGE] Component=Contract-Java+Python (M7-03) ====
+
+
+[PASS] Component=Contract-Java+Python (M7-03) (14.0s)
+
+==== [STAGE] Component=RAG-Index+Retrieve (Qdrant/BM25/Fallback) ====
+
+[PASS] Component=RAG-Index+Retrieve (Qdrant/BM25/Fallback) (5.4s)
+
+==== [STAGE] Component=Agent-ConfirmResume+Security (Java+Python) ====
+
+
+[PASS] Component=Agent-ConfirmResume+Security (Java+Python) (17.2s)
+
+===== M7-02 集成测试汇总：PASS=4 / FAIL=0 =====
+日志：docs\evidence\m7-it-20261220-112200.log
+**********************
+Windows PowerShell transcript end
+End time: 20261220112359
+**********************
