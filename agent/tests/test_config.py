@@ -17,10 +17,18 @@ def test_mock_mode_without_key_is_allowed():
     assert settings.checkpoint_backend == "memory"
 
 
-def test_redis_checkpointer_is_explicitly_rejected():
+def test_redis_checkpointer_is_supported_and_validates_url():
+    settings = Settings(
+        llm_mode="mock",
+        checkpoint_backend="redis",
+        checkpoint_redis_url="redis://127.0.0.1:6379/0",
+    )
+    assert settings.checkpoint_backend == "redis"
+    assert settings.checkpoint_ttl_seconds == 86400
+
     with pytest.raises(ValidationError) as exc:
-        Settings(llm_mode="mock", checkpoint_backend="redis")
-    assert "MemorySaver" in str(exc.value)
+        Settings(llm_mode="mock", checkpoint_backend="redis", checkpoint_redis_url="   ")
+    assert "CHECKPOINT_REDIS_URL" in str(exc.value)
 
 
 def test_deepseek_uses_current_model_without_thinking():

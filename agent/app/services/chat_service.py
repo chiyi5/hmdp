@@ -10,9 +10,10 @@ from collections.abc import AsyncIterator
 from typing import Any
 
 import structlog
-from langgraph.checkpoint.memory import MemorySaver
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.types import Command
 
+from ..checkpoint import create_checkpointer
 from ..clients.java_client import JavaToolClient
 from ..clients.llm import LLMProvider
 from ..config import Settings
@@ -35,22 +36,30 @@ class ChatService:
         client: JavaToolClient,
         graph: Any | None = None,
         rag: Any | None = None,
+        checkpointer: BaseCheckpointSaver[str] | None = None,
     ) -> None:
         self._settings = settings
         self._llm = llm
         self._client = client
         self._rag = rag
-        self._checkpointer = MemorySaver()
+        self._owns_checkpointer = checkpointer is None
+        self._checkpointer = checkpointer if checkpointer is not None else create_checkpointer(settings)
         self._registry = ToolRegistry(client, default_timeout=settings.tool_timeout_seconds)
         self._graph = graph or build_graph(
             AgentNodes(llm, self._registry, settings, rag),
             checkpointer=self._checkpointer,
         )
 
+    @property
+    def checkpoint_backend(self) -> str:
+        return getattr(self._checkpointer, "backend_name", self._settings.checkpoint_backend)
+
     async def aclose(self) -> None:
         await self._client.aclose()
         if self._rag is not None:
             await self._rag.aclose()
+        if self._owns_checkpointer and hasattr(self._checkpointer, "aclose"):
+            await self._checkpointer.aclose()
 
     def thread_id(self, user_id: int, session_id: str) -> str:
         return f"{user_id}:{session_id}"

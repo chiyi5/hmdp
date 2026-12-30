@@ -28,6 +28,7 @@ def test_context_numbers_documents_and_sources_one_to_one():
     assert "[1] 蜀香园" in context
     assert "[2] 评价" in context
     assert [item["n"] for item in sources] == [1, 2]
+    assert [item["index"] for item in sources] == [1, 2]
     assert sources[0]["url"] == "/shop/12"
     assert sources[1]["url"] == "/shop/12#comments"
     assert sources[0]["snippet"].startswith("蜀香园")

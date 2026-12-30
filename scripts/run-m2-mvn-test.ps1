@@ -12,13 +12,29 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
+function Test-MavenExecutable([string]$Candidate) {
+    if (-not $Candidate -or -not (Test-Path $Candidate)) { return $false }
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        & $Candidate -v 2>&1 | Out-Null
+        return ($LASTEXITCODE -eq 0)
+    } catch {
+        return $false
+    } finally {
+        $ErrorActionPreference = $old
+    }
+}
+
 function Resolve-Maven {
     $cmd = Get-Command mvn -ErrorAction SilentlyContinue
-    if ($cmd) { return $cmd.Source }
+    if ($cmd -and (Test-MavenExecutable $cmd.Source)) { return $cmd.Source }
     $toolsMvn = Get-ChildItem (Join-Path $env:USERPROFILE ".hmdp\tools") -Recurse -Filter mvn.cmd -ErrorAction SilentlyContinue |
+        Where-Object { Test-MavenExecutable $_.FullName } |
         Select-Object -First 1
     if ($toolsMvn) { return $toolsMvn.FullName }
     $idea = Get-ChildItem "C:\Program Files\JetBrains" -Recurse -Filter mvn.cmd -ErrorAction SilentlyContinue |
+        Where-Object { Test-MavenExecutable $_.FullName } |
         Select-Object -First 1
     if ($idea) { return $idea.FullName }
     return $null

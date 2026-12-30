@@ -45,4 +45,5 @@ ignore = ["B008"]  # FastAPI 的 Depends() 默认值
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 addopts = "-q"

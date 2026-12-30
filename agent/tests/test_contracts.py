@@ -20,6 +20,7 @@ from app.api.schemas import ChatRequest, ResumeRequest
 from app.clients.llm import MockProvider
 from app.config import Settings
 from app.main import create_app
+from app.rag.context import build_context
 from app.services.chat_service import ChatService
 from tests.fakes import FakeJavaClient
 
@@ -31,9 +32,21 @@ class _StubRagService:
     retriever = _Retriever()
 
     async def retrieve_for_chat(self, question: str, slots=None):
-        docs = [{"id": "doc-1", "score": 0.9, "payload": {"title": "蜀香园探店", "text": "招牌菜是毛肚"}}]
-        sources = [{"index": 1, "title": "蜀香园探店", "docType": "blog", "url": "/blog-detail.html?id=1"}]
-        return docs, "[1] 蜀香园招牌菜是毛肚", sources
+        docs = [
+            {
+                "id": "doc-1",
+                "score": 0.9,
+                "source": "qdrant",
+                "payload": {
+                    "doc_type": "blog",
+                    "source_id": 1,
+                    "title": "蜀香园探店",
+                    "text": "招牌菜是毛肚",
+                },
+            }
+        ]
+        context, sources = build_context(docs)
+        return docs, context, sources
 
     async def aclose(self) -> None:
         return None

@@ -36,8 +36,8 @@
 
 | 编号 | 限制 / 遗留项 | 具体表现与真机证据 | 影响范围 | 解决方向 |
 | :--- | :--- | :--- | :--- | :--- |
-| **T-01** | **RAG 真实语义基线未归档** | M5 60 题评测（Recall@5=0.9792, P95=15.28ms）与 M7 50 QPS 压测（P95=242.5ms）在真实 Qdrant 上运行，但受限于本机未配 `DASHSCOPE_API_KEY`，采用 `embedding=mock`（确定性哈希向量） | 验证的是**切分→索引→RRF→重排→引用管道**，**不能代表真实语义召回与真实 `gte-rerank` 阈值** | 填入 `DASHSCOPE_API_KEY` 重跑 `agent/scripts/eval_rag.py --qdrant-mode remote`，重新标定 `RAG_MIN_RELEVANCE` 并归档 `embedding=real` 报告 |
-| **T-02** | **Checkpointer 为进程内 `MemorySaver`** | M0-05 决策默认 `CHECKPOINT_BACKEND=memory`，单进程演示足够，但 Python 重启会丢挂起的 `interrupt()` 状态，且**不支持 Python 多实例共享挂起态** | 单进程无影响；**多实例或滚动重启会阻断跨实例确认恢复** | 启用 `docker-compose` 6380 端口 `redis-stack-server`（或 Redis 8），将 `CHECKPOINT_BACKEND` 切换为 `redis` |
+| **T-01** | **RAG 评测语料规模与公网重排延迟边界** | 已完成真实 `text-embedding-v3` + `qwen3-rerank` 72 题标定（`my-eval-real-v3.json`：阈值 `0.5`，Recall@5=1.0、MRR=0.9444、越界拒答率=1.0），但 ① 语料为 48 篇合成文档且阈值标定与评测共用同一题集；② 公网调用 Embedding+Rerank 使检索 P95 升至 **450.9ms**（高于本地 300ms 目标）；③ 店内未提及细节题在检索层仅拦 2/12，依赖生成层二道拒答 | 评测指标在自建小规模语料上偏乐观；公网 API 抖动会影响检索尾延迟；重排超时降级为 RRF 时相关性阈值不生效 | 扩充脱敏真实评价独立留出集，对高频热门问题增加语义结果短缓存或私有化部署轻量 Reranker |
+| **T-02** | **本地默认 `MemorySaver`，多实例需显式切 `redis`** | 已实现基于标准 Redis（无需额外 `redis-stack` 模块）的 `RedisCheckpointSaver`（`CHECKPOINT_BACKEND=redis`，支持 24h TTL 与跨 Worker `interrupt/resume`），但为保持本地零配置开箱体验，默认仍为 `memory` | 默认单进程重启会丢挂起 `interrupt()`；开启 `uvicorn --workers N` 或多实例前**必须**显式开启 `CHECKPOINT_BACKEND=redis` | 生产启动模板固定注入 `CHECKPOINT_BACKEND=redis` 与 `HMAC_NONCE_REDIS_URL` |
 | **T-03** | **旧基座依赖 CVE 警告（M7-06 唯一 WARN）** | 项目延续原黑马点评的 **Spring Boot 2.3.12 + Java 8 目标**（`mysql-connector-java 5.1.47`、`fastjson 1.2.83`、`spring-webmvc 5.2.15` 等均已 EOL） | 安全自查存在 1 条已知 WARN（无明文密钥、无 PII 日志、越权/注入全拦，但底层老版本 jar 需升级） | 生产化必须整体升级至 **JDK 17/21 + Spring Boot 3.2+ + `mysql-connector-j 8.x` + Jackson 替代 Fastjson** |
 | **T-04** | **单机 Windows 压测延迟边界** | M7 秒杀 2,000 并发吞吐达 872–1,087 req/s、P50=147.6ms、0 5xx、0 超卖，但本机同跑 MySQL+Redis+Docker+Java+Python+压测器导致 **P99 出现 1,020–1,268ms 毛刺**；100 并发 SSE 突发下**单进程 uvicorn** 事件循环排队使 TTFT 升至 4.77s（单请求 84.9ms） | 单机演示环境硬件争抢导致尾部延迟未达理想生产 P99（<100ms / <2s） | 压测机与被测机物理分离、Python 改为多 worker（gunicorn/uvicorn workers）并水平扩容 |
 | **T-05** | **BM25 统计与全量重建的内存/单机限制** | `RagIndexer.rebuild` 将所有文档载入内存再分批写入，`KeywordIndex` 与 `Bm25Encoder` 落本地 JSON 文件（M7 已加每 50 次增量自动防漂移重算） | 万级文档以内运行极快且无压力；10^5+ 文档重建有 OOM 风险且多实例不共享本地 BM25 文件 | 重建改为分页流式消费，Embedding 缓存全面切 `EMBEDDING_CACHE_REDIS_URL`，BM25 统计外置至共享存储 |
@@ -51,19 +51,19 @@
 
 ```mermaid
 flowchart LR
-  P0["阶段 P0：生产安全与高可用\nJDK 17+/SB 3.x 升级\nRedis Stack Checkpointer\nMySQL/Redis/MQ 高可用\nHTTPS + KMS + CI/CD"]
-  P1["阶段 P1：RAG 真实语义与规模化\nDashScope real 语义标定\n流式全量重建 + Redis 缓存\nPython 多 Worker 扩容\nPrometheus + Grafana 看板"]
+  P0["阶段 P0：生产安全与高可用\nJDK 17+/SB 3.x 升级\n默认开启 Redis Checkpointer\nMySQL/Redis/MQ 高可用\nHTTPS + KMS + CI/CD"]
+  P1["阶段 P1：RAG 规模化与延迟治理\n真实大规模留出集评测\n流式全量重建 + 共享 BM25\nPython 多 Worker 扩容\nPrometheus + Grafana 看板"]
   P2["阶段 P2：业务闭环与体验升级\n真实支付/退款/核销状态机\n管理端 Web + RBAC\n多城市分片 + 热点库存分桶\n多模态探店（图/语音）"]
   P0 --> P1 --> P2
 ```
 
 ### 优先级 P0（上线生产前必须完成）
 1. **消除安全与依赖债**：升级至 JDK 17/21 + Spring Boot 3.x，移除 `fastjson` 1.x 与旧版 MySQL 驱动；全站切 HTTPS；密钥交由 KMS/Vault 托管并支持轮转。
-2. **打通 Python 多实例共享状态**：开启 `CHECKPOINT_BACKEND=redis`（6380 `redis-stack` 或 Redis 8）+ `HMAC_NONCE_REDIS_URL`（M7 已就绪），实现无状态多实例水平扩容。
+2. **启用 Python 多实例共享状态配置**：生产配置固定开启已实现的 `CHECKPOINT_BACKEND=redis` + `HMAC_NONCE_REDIS_URL`（共用标准高可用 Redis），实现多 Worker / 多实例无粘性水平扩容。
 3. **基础设施高可用**：RocketMQ 切主从同步刷盘（`SYNC_MASTER`/`SYNC_FLUSH`），MySQL 主从分离，Redis Cluster/Sentinel，数据库迁移改为发版前置任务（Flyway）避免多实例并发迁移。
 
 ### 优先级 P1（规模增长 5–10 倍时推进）
-1. **RAG 真实语义标定与流式化**：配置 `DASHSCOPE_API_KEY` 跑完 60 题 `embedding=real` 评测并重新标定 `RAG_MIN_RELEVANCE`；全量重建改为流式分页，Embedding 缓存与 BM25 外置共享。
+1. **RAG 大规模留出集与流式化**：扩充万级真实探店评测留出集，压缩公网 Rerank 尾延迟；全量重建改为流式分页，Embedding 缓存与 BM25 词频统计外置共享。
 2. **接入生产可观测集群**：复用现有 Micrometer 与 Python `/metrics?format=prometheus`，直接接入 Prometheus + Grafana + Alertmanager，接入 OpenTelemetry/Langfuse 做全链路 Trace 采样分析。
 3. **秒杀分桶与高并发治理**：将热点秒杀券库存做 Redis/MySQL 分桶消除单行行锁竞争，BFF SSE 网关独立化。
 

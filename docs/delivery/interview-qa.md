@@ -214,7 +214,7 @@
 - **结论**：短期会话、长期画像、持久化历史三层分离，按需注入而非全量塞进 Prompt。
 - **机制**：
   - 持久化历史：`tb_agent_session` / `tb_agent_message` 落 MySQL 供页面刷新与审计；
-  - 短期图状态：LangGraph checkpointer 按会话保存最近 6 轮消息，以及上一轮展示的店铺、券、当前店铺和搜索条件（当前单机用 `MemorySaver`，重启会丢；多实例需先补上 Redis 实现）；
+  - 短期图状态：LangGraph checkpointer 按会话保存最近 6 轮消息，以及上一轮展示的店铺、券、当前店铺和搜索条件（支持单机默认 `MemorySaver` 与多实例标准 Redis `RedisCheckpointSaver`，带 24h TTL 与 `adelete_thread` O(K) 索引清理）；
   - 长期用户画像：浏览/点赞/收藏/领券/下单异步发 `USER_BEHAVIOR`，`BehaviorConsumer` 更新 `tb_user_preference`，每日按 30 天半衰期衰减、显式偏好（`EXPLICIT=1.0`）压制弱行为（`WEAK=0.3`），读取只取 Top 8 标签并做 5 分钟 Redis 缓存、彻底剥离手机号等 PII。
   - 隐私删除：`DELETE /agent/sessions/{id}` 事务删 MySQL 同时调 Python 清理 checkpointer 线程；`DELETE /agent/preferences` 同步清 DB 与 Redis 缓存。
 
@@ -502,11 +502,11 @@
   3. **会话与确认态**：JWT 无状态、黑名单/限流/配额/`agent:confirm:{actionId}`/单会话并发锁全在 Redis，天然支持多实例水平扩展；
   4. **数据库迁移**：当前 `DbMigrationRunner` 在启动时执行，多实例并发启动需加 Redis 迁移锁或改由 CI/CD 发布前单次执行 Flyway/Liquibase。
 
-#### Q42：Python Agent 扩成多实例 / 多 worker，现有代码有哪些单机状态必须改造？
-- **诚实盘点 4 个点（其中 1 个 M7 已解决，3 个需改造）**：
-  1. **HMAC Nonce 防重放（M7 已解决）**：`HmacVerifier` 已实现 `HMAC_NONCE_REDIS_URL` Redis `SET NX EX` 模式，M7 真机已验证 `hmacNonceBackend=redis`，多实例共享防重放；
-  2. **LangGraph Checkpointer（必改）**：当前单机用进程内 `MemorySaver`，若 A 实例挂起 `interrupt()`、用户点击确认打到 B 实例会找不到挂起态 → 必须将 `CHECKPOINT_BACKEND` 切换为 `redis`（连 6380 `redis-stack` 或 Redis 8）实现跨实例共享 checkpoint；
-  3. **BM25 与关键词降级索引（必改）**：当前 `Bm25Encoder` 与 `KeywordIndex` 存在进程内/本地文件，多实例增量同步时其他实例看不到新词频 → 需将关键词索引与 BM25 统计外置到共享存储或由定时刷新拉取；
+#### Q42：Python Agent 扩成多实例 / 多 worker，现有代码有哪些单机状态已解决、哪些仍需改造？
+- **诚实盘点 4 个点（其中 2 个核心状态已解决，2 个规模化时演进）**：
+  1. **HMAC Nonce 防重放（已解决）**：`HmacVerifier` 已实现 `HMAC_NONCE_REDIS_URL` Redis `SET NX EX` 模式，M7 真机已验证 `hmacNonceBackend=redis`，多实例共享防重放；
+  2. **LangGraph Checkpointer（已解决）**：`agent/app/checkpoint/redis_saver.py` 已实现基于标准 Redis（无需额外部署 `redis-stack`）的 `RedisCheckpointSaver`，开启 `CHECKPOINT_BACKEND=redis` 后，A 实例挂起 `interrupt()`、B 实例处理 `/chat/resume` 可直接跨实例恢复写操作并同步删除会话状态；
+  3. **BM25 与关键词降级索引（规模化待演进）**：当前 `Bm25Encoder` 与 `KeywordIndex` 存在进程内/本地文件，多实例增量同步时其他实例看不到新词频 → 规模化时需将关键词索引与 BM25 统计外置到共享存储或由定时刷新拉取；
   4. **单工具熔断器（可选）**：当前按进程独立熔断，各实例各自熔断其实具备天然隔离性；如需全局联动熔断可迁至 Redis 滑动窗口。
 
 #### Q43：多实例下 Nginx / 网关层的 SSE 长连接和健康检查怎么配？

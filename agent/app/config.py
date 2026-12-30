@@ -4,7 +4,7 @@
 - 密钥只从环境变量 / 本地 .env 读取，日志中不打印；
 - Java 与 Python 共用 `%USERPROFILE%\\.hmdp\\hmdp.env`（start-hmdp.ps1 注入）；
 - `llm_mode=real` 时启动校验 DeepSeek Key，缺失直接给出可读错误；mock 模式不要求 Key；
-- M4 的 checkpointer 固定 MemorySaver，Redis Stack 留到后续阶段。
+- Checkpointer 支持 `memory`（单进程默认）与 `redis`（基于标准 Redis 的多 Worker / 多实例共享状态）。
 """
 
 from __future__ import annotations
@@ -112,9 +112,11 @@ class Settings(BaseSettings):
     output_max_chars: int = 2000
     tool_timeout_seconds: float = 1.5
 
-    # M0-05 决策：先 MemorySaver；需要跨重启恢复时再切 redis（6380 Redis Stack）
+    # Checkpointer：默认 MemorySaver（零外部依赖）；多 Worker / 多实例部署切 redis（兼容标准 Redis 6379/6380）
     checkpoint_backend: Literal["memory", "redis"] = "memory"
-    checkpoint_redis_url: str = "redis://127.0.0.1:6380/0"
+    checkpoint_redis_url: str = "redis://127.0.0.1:6379/0"
+    checkpoint_key_prefix: str = "agent:ckpt"
+    checkpoint_ttl_seconds: int = 86400
 
     @model_validator(mode="after")
     def _validate(self) -> Settings:
@@ -123,8 +125,8 @@ class Settings(BaseSettings):
                 "LLM_MODE=real 但 DEEPSEEK_API_KEY 为空："
                 "请在 %USERPROFILE%\\.hmdp\\hmdp.env 填写 Key，或设置 LLM_MODE=mock 跑离线链路"
             )
-        if self.checkpoint_backend != "memory":
-            raise ValueError("M4 只支持 MemorySaver（CHECKPOINT_BACKEND=memory）；Redis Stack 留到后续阶段")
+        if self.checkpoint_backend == "redis" and not self.checkpoint_redis_url.strip():
+            raise ValueError("CHECKPOINT_BACKEND=redis 但 CHECKPOINT_REDIS_URL 为空")
         return self
 
 

@@ -281,10 +281,22 @@
       font-size: 12px;
       color: var(--primary-dark);
       text-decoration: none;
+      cursor: pointer;
       max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+    .source-snippet-box {
+      margin-top: 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 94%;
     }
     .welcome {
       margin: auto;
@@ -873,19 +885,57 @@
   }
 
   /* ---- 4) 来源胶囊 ---- */
+  function resolveSourceHref(src) {
+    var raw = String((src && src.url) || "").trim();
+    if (/^\/help\/faq\//.test(raw) || (src && src.docType === "faq")) {
+      return "";
+    }
+    var shopMatch = raw.match(/^\/shop\/(\d+)(#.*)?$/);
+    if (shopMatch) return "/shop-detail.html?id=" + shopMatch[1];
+    var blogMatch = raw.match(/^\/blog\/(\d+)(#.*)?$/);
+    if (blogMatch) return "/blog-detail.html?id=" + blogMatch[1];
+    if (src && (src.docType === "shop" || src.docType === "comment") && src.sourceId) {
+      return "/shop-detail.html?id=" + encodeURIComponent(src.sourceId);
+    }
+    if (src && src.docType === "blog" && src.sourceId) {
+      return "/blog-detail.html?id=" + encodeURIComponent(src.sourceId);
+    }
+    return safeUrl(raw);
+  }
+
   function renderSources(row, payload) {
     var items = (payload && payload.items) || [];
     if (!items.length) return;
     var wrap = document.createElement("div");
     wrap.className = "sources-wrap";
-    items.forEach(function (src) {
-      var a = document.createElement("a");
-      a.className = "source-pill";
-      a.href = safeUrl(src.url);
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.textContent = "[" + src.index + "] " + (src.title || src.docType || "来源");
-      wrap.appendChild(a);
+    var snippetBox = null;
+    items.forEach(function (src, idx) {
+      var num = src.index != null ? src.index : (src.n != null ? src.n : (idx + 1));
+      var label = "[" + num + "] " + (src.title || src.docType || "来源");
+      var href = resolveSourceHref(src);
+      var pill;
+      if (href && href !== "#") {
+        pill = document.createElement("a");
+        pill.href = href;
+        pill.target = "_blank";
+        pill.rel = "noopener noreferrer";
+      } else {
+        pill = document.createElement("button");
+        pill.type = "button";
+        pill.addEventListener("click", function () {
+          if (!snippetBox) {
+            snippetBox = document.createElement("div");
+            snippetBox.className = "source-snippet-box";
+            row.appendChild(snippetBox);
+          }
+          snippetBox.textContent = label + "：" + (src.snippet || "平台规则摘要");
+          scrollToBottom(false);
+        });
+      }
+      pill.className = "source-pill";
+      if (src.snippet) pill.title = src.snippet;
+      pill.textContent = label;
+      wrap.appendChild(pill);
     });
     row.appendChild(wrap);
     scrollToBottom(false);

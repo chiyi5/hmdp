@@ -27,10 +27,57 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Proj    = Split-Path -Parent $MyInvocation.MyCommand.Definition
-$Nginx   = if ($env:NGINX_HOME) { $env:NGINX_HOME } else { "D:\BaiduNetdiskDownload\nginx-1.18.0" }
-$JdkHome = "C:\Program Files\Eclipse Adoptium\jdk-25.0.3.9-hotspot"
+$HomeDir = Join-Path $env:USERPROFILE ".hmdp"
+$EnvFile = Join-Path $HomeDir "hmdp.env"
+$KeyDir  = Join-Path $HomeDir "keys"
+
+function Resolve-NginxHome {
+    if ($env:NGINX_HOME -and (Test-Path (Join-Path $env:NGINX_HOME "nginx.exe"))) { return $env:NGINX_HOME }
+    $repoNginx = Join-Path $Proj "frontend\nginx-1.18.0"
+    if (Test-Path (Join-Path $repoNginx "nginx.exe")) { return $repoNginx }
+    return "D:\BaiduNetdiskDownload\nginx-1.18.0"
+}
+
+function Resolve-JdkHome {
+    if ($env:JAVA_HOME -and (Test-Path (Join-Path $env:JAVA_HOME "bin\javac.exe"))) {
+        return $env:JAVA_HOME
+    }
+    $javacCmd = Get-Command javac -ErrorAction SilentlyContinue
+    if ($javacCmd) {
+        $binDir = Split-Path -Parent $javacCmd.Source
+        $candidate = Split-Path -Parent $binDir
+        if (Test-Path (Join-Path $candidate "bin\java.exe")) { return $candidate }
+    }
+    foreach ($root in @("C:\Program Files\Eclipse Adoptium", "C:\Program Files\Java")) {
+        if (Test-Path $root) {
+            $found = Get-ChildItem -Path $root -Directory -Filter "jdk*" -ErrorAction SilentlyContinue |
+                Sort-Object Name -Descending |
+                Where-Object { Test-Path (Join-Path $_.FullName "bin\javac.exe") } |
+                Select-Object -First 1
+            if ($found) { return $found.FullName }
+        }
+    }
+    throw "未找到 JDK（需包含 javac 与 java），请设置 JAVA_HOME 或将 JDK bin 加入 PATH"
+}
+
+function Get-JavaMajorVersion([string]$JavacExe) {
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $verText = (& $JavacExe -version 2>&1 | Out-String).Trim()
+        if ($verText -match 'javac\s+1\.(\d+)') { return [int]$matches[1] }
+        if ($verText -match 'javac\s+(\d+)') { return [int]$matches[1] }
+        return 8
+    } finally {
+        $ErrorActionPreference = $old
+    }
+}
+
+$Nginx   = Resolve-NginxHome
+$JdkHome = Resolve-JdkHome
 $Javac   = Join-Path $JdkHome "bin\javac.exe"
 $Java    = Join-Path $JdkHome "bin\java.exe"
+$JavaMajor = Get-JavaMajorVersion $Javac
 $Lombok  = Join-Path $env:USERPROFILE ".m2\repository\org\projectlombok\lombok\1.18.46\lombok-1.18.46.jar"
 $CpFile  = Join-Path $Proj "target\run-classpath.txt"
 $LogDir  = Join-Path $Proj "target\logs"
@@ -38,9 +85,6 @@ $JavaLog = Join-Path $LogDir "hmdp-stdout.log"
 $JavaErr = Join-Path $LogDir "hmdp-stderr.log"
 $AgentLog = Join-Path $LogDir "agent.log"
 $AgentErr = Join-Path $LogDir "agent-err.log"
-$HomeDir = Join-Path $env:USERPROFILE ".hmdp"
-$EnvFile = Join-Path $HomeDir "hmdp.env"
-$KeyDir  = Join-Path $HomeDir "keys"
 
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
 
@@ -121,16 +165,30 @@ function Invoke-NativeCommand([string]$FilePath, [string[]]$Arguments, [string[]
     }
 }
 
+function Test-MavenExecutable([string]$Candidate) {
+    if (-not $Candidate -or -not (Test-Path $Candidate)) { return $false }
+    $old = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        & $Candidate -v 2>&1 | Out-Null
+        return ($LASTEXITCODE -eq 0)
+    } catch {
+        return $false
+    } finally {
+        $ErrorActionPreference = $old
+    }
+}
+
 function Resolve-Maven {
     $cmd = Get-Command mvn -ErrorAction SilentlyContinue
-    if ($cmd) { return $cmd.Source }
+    if ($cmd -and (Test-MavenExecutable $cmd.Source)) { return $cmd.Source }
 
     # IDEA 自带 Maven
     $ideaRoot = "C:\Program Files\JetBrains"
     if (Test-Path $ideaRoot) {
         $ideaMvn = Get-ChildItem -Path $ideaRoot -Directory -ErrorAction SilentlyContinue |
             ForEach-Object { Join-Path $_.FullName "plugins\maven\lib\maven3\bin\mvn.cmd" } |
-            Where-Object { Test-Path $_ } |
+            Where-Object { Test-MavenExecutable $_ } |
             Select-Object -First 1
         if ($ideaMvn) { return $ideaMvn }
     }
@@ -138,7 +196,7 @@ function Resolve-Maven {
     $toolsDir = Join-Path $env:USERPROFILE ".hmdp\tools"
     $mavenHome = Join-Path $toolsDir "apache-maven-3.9.9"
     $mvnCmd = Join-Path $mavenHome "bin\mvn.cmd"
-    if (Test-Path $mvnCmd) { return $mvnCmd }
+    if (Test-MavenExecutable $mvnCmd) { return $mvnCmd }
 
     if (-not (Test-Path $toolsDir)) {
         New-Item -ItemType Directory -Path $toolsDir | Out-Null
@@ -254,8 +312,15 @@ elseif (-not $env:DB_PASSWORD) {
 if (-not $env:DB_PASSWORD) {
     throw "DB_PASSWORD 未设置：请编辑 $EnvFile，或使用 scripts\init-env.ps1 -DbPassword ***"
 }
-if (-not $env:IMAGE_UPLOAD_DIR) {
-    $env:IMAGE_UPLOAD_DIR = "D:/BaiduNetdiskDownload/nginx-1.18.0/html/hmdp/imgs"
+if (-not $env:IMAGE_UPLOAD_DIR -or -not (Test-Path (Split-Path -Parent $env:IMAGE_UPLOAD_DIR))) {
+    $nginxImgs = Join-Path $Nginx "html\hmdp\imgs"
+    if (Test-Path $nginxImgs) {
+        $env:IMAGE_UPLOAD_DIR = $nginxImgs.Replace("\", "/")
+    } else {
+        $fallbackUploads = Join-Path $HomeDir "uploads"
+        New-Item -ItemType Directory -Force -Path $fallbackUploads | Out-Null
+        $env:IMAGE_UPLOAD_DIR = $fallbackUploads.Replace("\", "/")
+    }
 }
 Write-Host "   配置来源：$EnvFile" -ForegroundColor Green
 
@@ -311,9 +376,12 @@ if ($Rebuild -or -not (Test-Path $MainClass)) {
     $srcFiles = Get-ChildItem (Join-Path $Proj "src\main\java") -Recurse -Filter *.java |
         ForEach-Object { '"' + $_.FullName.Replace("\", "/") + '"' }
     [System.IO.File]::WriteAllLines($srcList, $srcFiles, (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host "   编译源码中 ..."
-    $javacArgs = @(
-        "-proc:full",
+    Write-Host "   编译源码中 (JDK ${JavaMajor}: $JdkHome) ..."
+    $javacArgs = @()
+    if ($JavaMajor -ge 23) {
+        $javacArgs += "-proc:full"
+    }
+    $javacArgs += @(
         "-processorpath", "$Lombok",
         "-cp", "$deps",
         "-source", "1.8",
@@ -383,11 +451,16 @@ if (Test-Path $dbPingClass) {
     }
 }
 
-$javaArgs = @(
-    "--add-opens", "java.base/java.lang=ALL-UNNAMED",
-    "--add-opens", "java.base/java.util=ALL-UNNAMED",
-    "--add-opens", "java.base/java.lang.reflect=ALL-UNNAMED",
-    "--add-opens", "java.base/java.io=ALL-UNNAMED",
+$javaArgs = @()
+if ($JavaMajor -ge 9) {
+    $javaArgs += @(
+        "--add-opens", "java.base/java.lang=ALL-UNNAMED",
+        "--add-opens", "java.base/java.util=ALL-UNNAMED",
+        "--add-opens", "java.base/java.lang.reflect=ALL-UNNAMED",
+        "--add-opens", "java.base/java.io=ALL-UNNAMED"
+    )
+}
+$javaArgs += @(
     "-Dfile.encoding=UTF-8",
     "-cp", $runCp,
     "com.hmdp.HmDianPingApplication"

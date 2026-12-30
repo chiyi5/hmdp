@@ -206,7 +206,7 @@ stateDiagram-v2
 - `load_context` 只加载 Top 8 偏好标签（5 分钟 Redis 缓存，不传原始对话和手机号等 PII）；
 - `route_intent` 把流量分到直答、RAG 知识问答、只读工具反思循环、写操作确认四条路径；
 - 整个图受外部硬预算兜底：**最多 8 步、6 次工具调用、4 次 LLM 调用、20 秒墙钟超时**，工具结果强制 Top 5 且 4KB 裁剪；
-- RAG 侧采用 **Qdrant 1024 维稠密向量 + jieba BM25 稀疏向量**双路各 Top 40 召回 → **RRF 融合 Top 20** → `gte-rerank` 精排 Top 6，用最低相关度阈值防越界编造，每条事实都带 `[n]` 可追溯引用。索引同步也不是让 Python 直连 RocketMQ，而是 Java 消费 `CONTENT_CHANGED` 事件后通过 HTTP 触发 Python 增量索引（30 秒内可见），并支持‘建时间戳新集合 → 校验点数 → Qdrant 别名原子切换’的零停机重建与秒级回滚。”
+- RAG 侧采用 **Qdrant 1024 维稠密向量 + jieba BM25 稀疏向量**双路各 Top 40 召回 → **RRF 融合 Top 20** → `qwen3-rerank` 精排 Top 6，用标定后的最低相关度阈值（`0.5`）配合生成层接地约束做双层拒答，每条事实都带 `[n]` 可追溯引用。索引同步也不是让 Python 直连 RocketMQ，而是 Java 消费 `CONTENT_CHANGED` 事件后通过 HTTP 触发 Python 增量索引（30 秒内可见），并支持‘建时间戳新集合 → 校验点数 → Qdrant 别名原子切换’的零停机重建与秒级回滚。”
 
 #### 边界三：RocketMQ 守住异步削峰与事件分级边界
 “我们规划了 5 类统一信封（ULID `eventId` + `version` + `traceId`）的业务事件，但**刻意没有对所有消息做一刀切的可靠性**：
@@ -260,7 +260,7 @@ stateDiagram-v2
 2. **取舍二：秒杀用‘预扣 + 三态发送 + 核查 + 对账’，而不是 RocketMQ 事务消息**。因为预扣在 Redis、落单在 MySQL，不在同一个本地数据库事务里，事务消息解决不了跨资源原子性；而数据库变更类的 `CONTENT_CHANGED` 才用本地消息表 Outbox。
 3. **取舍三：克制组件数量，刻意不引入 ES、Milvus、Nacos、Sentinel、K8s**。当前十万级向量和单体规模下，Qdrant 混合检索 + MySQL 索引 + Redis Lua 限流已经足够且排障成本低；所有接口和集合别名已解耦，量级涨 10 倍可以平滑迁移。
 
-同时我们也很坦诚项目的边界：这是一个面向工程验证的项目，未实现真实支付退款闭环和管理端前端页面；RAG 的 60 题评测目前在真机 Qdrant + `embedding=mock` 跑出 Recall@5=0.9792（验证的是管道正确性），真实语义基线需配置 `DASHSCOPE_API_KEY` 后重跑标定；单进程 `MemorySaver` 在多实例部署时需要切换到 6380 的 Redis Stack。”
+同时我们也很坦诚项目的边界：这是一个面向工程验证的项目，未实现真实支付退款闭环和管理端前端页面；RAG 已跑通真实 `text-embedding-v3` + `qwen3-rerank` 72 题评测（Recall@5=1.0、MRR=0.9444、越界拒答率=1.0，见 `my-eval-real-v3.json`），但语料为 48 篇合成数据且公网双接口调用使检索 P95 在 450.9ms；图状态已支持 `CHECKPOINT_BACKEND=redis` 跨实例恢复，多实例下 BM25 本地词频文件仍需在规模化阶段外置共享。”
 
 ---
 
@@ -271,7 +271,7 @@ stateDiagram-v2
 3. **两个最硬亮点（60s）**：
    - 秒杀三态发送（`SEND_UNKNOWN` 严禁盲补）+ 同事务消费幂等 + 生成列唯一约束 + CAS 超时取消 + 安全对账；
    - 写操作密码学级双重防线（`/chat` 不给 `tools:write`，`/resume` 验 `actionId` 403/409/410 后才签发）+ 同一 `actionId` 作 `Idempotency-Key`。
-4. **真机成绩单（50s）**：Java 155 单测（核心覆盖 70.4%）/ Python 115 单测（80%）；2,000 并发秒杀 100/100 零超卖三方一致（吞吐翻倍至 872–1,087 req/s）；100 并发 SSE 100/100 无截断；RAG 50 QPS P95=242.5ms；F1–F10 故障演练 10/10 通过并真机修掉 4 个真实坑（双向探活风暴、F3 `RemotingConnectException` 误分类、恢复时 `traceId` 漂移、MyBatis PII 日志）。
+4. **真机成绩单（50s）**：Java 173 单测（核心覆盖 70.4%）/ Python 210 单测（80%+）；真实 `text-embedding-v3` + `qwen3-rerank` 72 题 Recall@5=1.0、MRR=0.9444、越界拒答 1.0；2,000 并发秒杀 100/100 零超卖三方一致（吞吐翻倍至 872–1,087 req/s）；100 并发 SSE 100/100 无截断；RAG 50 QPS P95=242.5ms；F1–F10 故障演练 10/10 通过并真机修掉 4 个真实坑（双向探活风暴、F3 `RemotingConnectException` 误分类、恢复时 `traceId` 漂移、MyBatis PII 日志）。
 
 ---
 
@@ -281,5 +281,5 @@ stateDiagram-v2
 | :--- | :--- |
 | **三条边界** | ① Java = 唯一业务与信任边界（Python 无 DB/MQ 凭证）；② Python = 理解/编排/RAG 边界（显式图 + 硬预算）；③ MQ = 异步削峰与事件分级边界（交易强可靠 / 内容 Outbox / 行为弱可靠） |
 | **三个取舍** | ① 独立 Python + Java BFF（而非 Spring AI 或直连）；② 预扣+三态+核查+对账（而非事务消息）；③ 克制不引 ES/Milvus/Nacos/Sentinel/K8s |
-| **四组硬数字** | ① 单测覆盖：Java 155（70.4%）/ Python 115（80%）；② 秒杀 2,000 并发：100/100 零超卖、872–1,087 req/s、P50=147.6ms；③ SSE 100 并发 100/100 + RAG 50 QPS P95=242.5ms；④ F1–F10 10/10 + 安全自查 0 FAIL |
+| **四组硬数字** | ① 单测覆盖：Java 173（70.4%）/ Python 210（80%+）；② 秒杀 2,000 并发：100/100 零超卖、872–1,087 req/s、P50=147.6ms；③ 真实语义 RAG 72 题 Recall@5=1.0 / MRR=0.9444 + 50 QPS P95=242.5ms；④ SSE 100 并发 100/100 + F1–F10 10/10 + 安全自查 0 FAIL |
 | **四个真机踩坑** | ① 双向健康探活风暴；② F3 `RemotingConnectException` 三态误分类；③ `interrupt()` 恢复 `traceId` 漂移；④ MyBatis DEBUG 打印明文手机号 + `updateById` 覆盖 `ON UPDATE` |

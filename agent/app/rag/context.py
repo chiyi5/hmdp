@@ -27,6 +27,7 @@ class Citation:
 
     def to_dict(self) -> dict[str, Any]:
         return {
+            "index": self.n,
             "n": self.n,
             "docType": self.doc_type,
             "sourceId": self.source_id,

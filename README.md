@@ -12,7 +12,7 @@
 | 模块 | 核心设计与实现 |
 | :--- | :--- |
 | **高并发与一致性（Java + RocketMQ）** | 令牌桶限流、Redis Lua 原子预扣/防幽灵库存补偿、库存与去重 Set 联动自愈、发送三态（`SEND_OK`/`SEND_FAILED`/`SEND_UNKNOWN`）精确分类、`tb_message_consume_log` 同事务幂等消费、Outbox 本地消息表（分布式锁续租 + 指数退避）、5 分钟延迟取消 + 兜底扫描、三方保守对账、死信队列查询重放、全链路 `X-Trace-Id` |
-| **AI Agent 与混合 RAG（Python + LangGraph + Qdrant）** | LangGraph 显式状态机（输入防护 / 偏好加载 / 多轮追问改写 / 意图路由 / 规划与并行工具调用 / 反思重试 / 写操作 `interrupt()` 人工确认 / 步数·耗时·Token 硬预算熔断）、DeepSeek 真实与 Mock 双模式、Qdrant 1024 维稠密（`text-embedding-v3`）+ 稀疏（jieba + 餐饮单字白名单 BM25）RRF 混合检索 + `qwen3-rerank` 精排 + 双量纲拒答阈值 + `[n]` 引用、30s 内容变更增量同步与零停机别名重建/回滚 |
+| **AI Agent 与混合 RAG（Python + LangGraph + Qdrant）** | LangGraph 显式状态机（输入防护 / 偏好加载 / 多轮追问改写 / 意图路由 / 规划与并行工具调用 / 反思重试 / 写操作 `interrupt()` 人工确认 / 步数·耗时·Token 硬预算熔断）、支持 `MemorySaver` 与标准 Redis Checkpointer（多实例共享图状态与跨 Worker 确认恢复）、DeepSeek 真实与 Mock 双模式、Qdrant 1024 维稠密（`text-embedding-v3`）+ 稀疏（jieba + 餐饮单字白名单 BM25）RRF 混合检索 + `qwen3-rerank` 精排 + 双量纲拒答阈值 + `[n]` 引用、30s 内容变更增量同步与零停机别名重建/回滚 |
 | **跨栈信任边界与安全** | Python 仅监听回环内网、不直连 MySQL/Redis/MQ；Java BFF 签发独立 RSA 委托令牌（`/agent/chat` 仅授 `tools:read + tools:profile`，`/agent/chat/resume` 一次性核销 `actionId` 后才签发绑定 `(act, wtool, wtgt)` 的交易级 `tools:write` 令牌）；内网 HMAC 时间窗 + Redis Nonce 防重放；`Idempotency-Key` 幂等；用户配额限流与写操作 fail-closed；90 天写审计与隐私一键清理 |
 
 ---
@@ -107,14 +107,15 @@ flowchart LR
 
 | 验证维度 | 实测结果 | 证据与脚本 |
 | :--- | :--- | :--- |
-| **单元测试与静态检查** | Java **173** 项单测全绿（核心覆盖 70.4%+）；Python **202** 项 `pytest` 全绿（覆盖 80%+）且 `ruff` 0 报错；Java ↔ Python 共享 JSON Schema 双向契约 **6/6 PASS** | `mvn test` · `pytest` · `ruff` · [contracts/](docs/contracts/) |
+| **单元测试与静态检查** | Java **173** 项单测全绿（核心覆盖 70.4%+）；Python **210** 项 `pytest` 全绿（覆盖 80%+，含跨实例 Redis `interrupt/resume` 恢复）且 `ruff` 0 报错；Java ↔ Python 共享 JSON Schema 双向契约 **6/6 PASS** | `mvn test` · `pytest` · `ruff` · [contracts/](docs/contracts/) |
+| **真实模型 RAG / 路由 / 生成评测** | 真实 `text-embedding-v3` + `qwen3-rerank` 72 题评测：**Recall@5 = 1.0、Coverage@5 = 1.0、MRR = 0.9444、nDCG@10 = 0.9567、引用准确率 = 1.0、越界拒答率 = 1.0**（P50 = 249.2ms / P95 = 450.9ms）；`deepseek-flash` 留出集路由 **28/28**、追问改写 **10/10**；回答评测未提及细节拒答 **17/17**、冲突陷阱 **7/7** | [my-eval-real-v3.json](docs/evidence/my-eval-real-v3.json) · [routing-holdout-v2.json](docs/evidence/routing-holdout-v2.json) · [my-eval-answers-v2.json](docs/evidence/my-eval-answers-v2.json) |
 | **高并发压测** | 秒杀 2,000 并发 **100/100 落单零超卖**、三方一致，吞吐 872–1,087 req/s；SSE 100 并发 **100/100 无截断**；RAG 50 QPS **P95 = 242.5ms** | [m2-summary.md](docs/evidence/m2-summary.md) · [m7-summary.md](docs/evidence/m7-summary.md) |
 | **故障注入与可靠性** | **F1–F10 故障演练 10/10 PASS**（重复投递、消费者宕机、Broker 停服/挂起、Redis 清空、Qdrant/Rerank 故障、LLM 超时、越权矩阵）；`MqReliabilityIT` **5/5 PASS** | [fault-m7-suite.ps1](scripts/fault-m7-suite.ps1) · [run-m7-it.ps1](scripts/run-m7-it.ps1) |
 | **端到端与干净环境校验** | 真实 DeepSeek 连续 3 轮端到端演示 **30/30 PASS**；独立空库 `hmdp.sql` → `V1`–`V10` 重建校验 **15/15 PASS**；安全自查 **0 FAIL** | [m8-summary.md](docs/evidence/m8-summary.md) · [security-audit-m7.ps1](scripts/security-audit-m7.ps1) |
 
 > **指标口径说明**：
 > - M4 20 题回归首字 P95（492ms）口径为首个 `delta` 片段（含基于工具结果的确定性开场）；纯大模型首 token（TTFT）受公网与模型端影响，实测在 1.0–3.8s 波动。
-> - M5 60 题离线评测（Recall@5 = 0.9792 / P95 = 15.28ms）在真实 Qdrant 上以 `embedding=mock` 验证索引、RRF、重排与引用管道；配置 `DASHSCOPE_API_KEY` 后可直接运行 `agent/scripts/eval_rag.py` 采集真实语义基线。
+> - RAG 评测严格区分两套口径：离线管道基线（`embedding=mock` + 真实 Qdrant，Recall@5 = 0.9792 / P95 = 15.28ms）用于无 Key CI 回归；真实语义基线（`text-embedding-v3` + `qwen3-rerank`，阈值标定 `minRelevance=0.5`，Recall@5 = 1.0 / MRR = 0.9444 / P95 = 450.9ms）见 `docs/evidence/my-eval-real-v3.json`。店内未提及细节题（如“是否有儿童座椅”）在检索层仅拦截 2/12，由生成层 Prompt 约束实现二道防线 17/17 诚实拒答。
 
 ---
 
@@ -138,7 +139,7 @@ flowchart LR
 │   ├── app/                                  # API、状态机、工具注册表、混合 RAG 管道、HMAC Nonce、指标采集
 │   ├── evals/                                # 48 篇合成语料 + 60 题评测集 + 路由评测集
 │   ├── scripts/                              # RAG / 路由 / 回答评测脚本
-│   └── tests/                                # 202 项 pytest 单测套件
+│   └── tests/                                # 210 项 pytest 单测套件
 ├── frontend/                                 # H5 前端改造页面（shop-detail.html、chat.html）与演示 Nginx 配置
 ├── infra/                                    # RocketMQ broker.conf 与 Nginx 网关参考配置片段
 ├── config/hmdp.env.example                   # 环境变量模板（无明文密钥）
@@ -190,7 +191,7 @@ curl http://127.0.0.1:6333/collections
 # Java 单元测试（173 项）
 mvn test
 
-# Python 静态检查与单元测试（202 项）
+# Python 静态检查与单元测试（210 项）
 cd agent; ruff check app tests scripts; pytest -q
 
 # 集成测试 / 压测 / 故障演练 / 安全自查 / 可观测检查

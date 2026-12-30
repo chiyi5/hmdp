@@ -133,7 +133,7 @@ def create_app(settings: Settings | None = None, chat_service: ChatService | Non
                 "service": settings.app_name,
                 "env": settings.env,
                 "llmMode": settings.llm_mode,
-                "checkpoint": settings.checkpoint_backend,
+                "checkpoint": getattr(service, "checkpoint_backend", settings.checkpoint_backend),
                 "hmacNonceBackend": verifier.nonce_backend,
             }
         now = time.monotonic()
@@ -154,7 +154,7 @@ def create_app(settings: Settings | None = None, chat_service: ChatService | Non
             "service": settings.app_name,
             "env": settings.env,
             "llmMode": settings.llm_mode,
-            "checkpoint": settings.checkpoint_backend,
+            "checkpoint": getattr(service, "checkpoint_backend", settings.checkpoint_backend),
             "hmacNonceBackend": verifier.nonce_backend,
             "dependencies": {"java": java_status},
         }
